@@ -17,7 +17,7 @@
 
 ## 架构框图
 
-![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/arch.jpg)
+![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/sdk-arch.png)
 
 ## 目录和文件组成
 
