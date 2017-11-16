@@ -17,40 +17,7 @@
 
 ## 架构框图
 
-    +---------------------------+         +---------------------------+
-    |                           |         |                           | =>  构建完成后产生:
-    |  IoT SDK Example Program  |         | sample/mqtt|coap|ota/*.c  |
-    |                           |         |                           |     output/release/bin/*-example
-    +---------------------------+         +---------------------------+
-    |                           |         |                           | =>  SDK提供功能的API, 都在这里声明
-    |  IoT SDK Interface Layer  |         | src/sdk-impl/iot_export.h | =>  构建完成后产生:
-    |                           |         |                           |
-    |     IOT_XXX_YYY() APIs    |         |  Has all APIs' prototype  |     output/release/include/
-    |                           |         |                           |         iot-sdk/iot_export.h
-    |                           |         |                           |         iot-sdk/exports/*.h
-    +---------------------------+         +---------------------------+
-    |                           |         |                           | =>  SDK提供功能的API, 都在这里实现
-    |                           |         | src/utils: utilities      | =>  构建完成后产生:
-    |                           |  +--->  | src/log: logging          |
-    |                           |         | src/tls: security         |
-    |  IoT SDK Core Implements  |         | src/guider: authenticate  |     output/release/lib/
-    |  : =>                     |  <---+  | src/system: device mgmt   |         libiot_sdk.a
-    |  : You SHOULD NOT Focus   |         | src/mqtt: MQTT client     |
-    |  : on this unless         |         | src/coap: CoAP client     |
-    |  : you're debugging bugs  |         | src/http: HTTP client     |
-    |                           |         | src/shadow: device shadow |
-    |                           |         | src/ota: OTA channel      |
-    |                           |         |                           |
-    +---------------------------+         +---------------------------+
-    |                           |         |                           | =>  SDK仅含有示例代码, 移植时需二次开发
-    |  Hardware Abstract Layer  |         | src/sdk-impl/iot_import.h | =>  构建完成后产生:
-    |                           |         | : =>                      |
-    |     HAL_XXX_YYY() APIs    |         | : HAL_*() declarations    |     output/release/lib/
-    |                           |         |                           |         libiot_platform.a
-    |  : You MUST Implement     |         | src/platform/*/*/*.c      |     output/release/include/
-    |  : this part for your     |         | : =>                      |         iot-sdk/iot_import.h
-    |  : target device first    |         | : HAL_*() example impls   |         iot-sdk/imports/*.h
-    +---------------------------+         +---------------------------+
+![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/arch.jpg)
 
 ## 目录和文件组成
 
@@ -86,55 +53,124 @@
         +-- tls                 : 基础模块, 实现TLS/DTLS, 来自裁剪过的开源软件mbedtls
         +-- utils               : 基础模块, 实现工具函数, 如连接鉴权时的SHA1摘要计算, 或NTP服务器的epoch对时等
 
+# 设备端SDK的使用
+
+根据所编译目标硬件平台的不同, SDK编译的产物也会不同, 但是大体上都一致的呈现如下的结构
+
+    output/release/
+    +-- bin
+    +-- include
+    |   +-- exports
+    |   |   +-- iot_export_coap.h
+    |   |   +-- iot_export_errno.h
+    |   |   +-- iot_export_http.h
+    |   |   +-- iot_export_mqtt.h
+    |   |   +-- iot_export_ota.h
+    |   |   +-- iot_export_shadow.h
+    |   +-- imports
+    |   |   +-- iot_import_coap.h
+    |   |   +-- iot_import_config.h
+    |   |   +-- iot_import_dtls.h
+    |   |   +-- iot_import_ota.h
+    |   +-- iot_export.h
+    |   +-- iot_import.h
+    +-- lib
+    |   +-- libiot_sdk.a
+    +-- src
+        +-- coap-example.c
+        +-- http-example.c
+        +-- Makefile
+        +-- mqtt-example.c
+
+**概要说明如下:**
+
+- `include/iot_import.h`: 这个头文件中列出为SDK适配新硬件平台时, 需要实现的平台抽象层函数, 以`HAL_*()`的方式命名; 编写平台抽象层实现时, 包含此头文件即可
+- `include/imports/iot_import_*.h`: 这组头文件按功能模块分列各模块依赖的平台抽象层函数, 例如`iot_import_coap.h`中列出用CoAP协议通信需要实现的那些, 若不使用CoAP, 可直接忽略该文件
+- `include/iot_export.h`: 这个头文件中列出SDK能提供的所有用户级别API, 也就是供用户调用编写业务应用程序的函数
+- `include/exports/iot_export_*.h`: 这组头文件按功能模块分列各模块提供的用户级别API, 例如`iot_export_coap.h`中列出用CoAP协议通信时可用的那些, 若不使用CoAP, 可直接忽略该文件
+- `lib/libiot_sdk.a`: 这个二进制的压缩库文件就是编译好的所谓**"物联网套件设备端SDK"**, 它配合上面的`include/iot_export.h`文件, 分别提供API的接口实现和接口声明, 供用户link到自己的业务应用程序中
+- `src/Makefile`: 示例用Makefile, 演示得到`lib/libiot_sdk.a`之后, 如何在SDK之外链接它使用起来
+
+## SDK提供的API说明
+
+以下为华东2站点V2.0+版本的C-SDK提供的功能和对应的API, 用于让用户编写业务逻辑, 封装AT命令时, 也是基于这些API
+
+具体的API列表和对每个API的说明, 可以访问[API参考手册](https://github.com/aliyun/iotkit-embedded/wiki/API-Reference)页面
+
+更加准确详细和权威的描述, 以代码`output/release/include/iot_export.h`, 以及`output/release/include/exports/*.h`中的注释为准
+
+如何使用这些API编写应用逻辑, 以代码`sample/*/*.c`的示例程序为准
+
+## SDK提供的裁剪开关说明
+
+SDK顶层目录的`make.settings`文件, 列出了对功能进行裁剪时可以选择打开或者关闭的开关, 可以说明如下:
+
+    $ cat make.settings 
+    FEATURE_MQTT_COMM_ENABLED   = y
+    FEATURE_MQTT_DIRECT         = y
+    FEATURE_MQTT_DIRECT_NOTLS   = n
+    FEATURE_COAP_COMM_ENABLED   = y
+    FEATURE_HTTP_COMM_ENABLED   = y
+
+它们的含义是:
+
+| 配置选项                    | 含义                                                            |
+|-----------------------------|-----------------------------------------------------------------|
+| FEATURE_MQTT_COMM_ENABLED   | 是否使能MQTT通道功能的总开关                                    |
+| FEATURE_MQTT_DIRECT         | 是否用MQTT直连模式代替HTTPS三方认证模式做设备认证               |
+| FEATURE_MQTT_DIRECT_NOTLS   | 使用MQTT直连模式做设备认证时, 是否要关闭MQTT over TLS           |
+| FEATURE_COAP_COMM_ENABLED   | 是否使能CoAP通道功能的总开关                                    |
+| FEATURE_HTTP_COMM_ENABLED   | 是否使能Https通道功能的总开关                                   |
+
+可以编辑`make.settings`文件, 把不需要的功能模块关闭, 来减小最终编译出`output/release/lib/libiot_sdk.a`库文件的大小, 来节省嵌入式设备上的资源
+
+例如只需要以`MQTT`的方式连接, 不需要`CoAP`和`HTTP`的通道, 可以将默认的`make.settings`改动为:
+
+    FEATURE_MQTT_COMM_ENABLED   = y
+    FEATURE_MQTT_DIRECT         = y
+    FEATURE_MQTT_DIRECT_NOTLS   = n
+    FEATURE_COAP_COMM_ENABLED   = n
+    FEATURE_HTTP_COMM_ENABLED   = n
+
+又比如所使用的嵌入式硬件平台资源非常有限, 不能够运行`TLS`加密通道甚至根本没有`TLS/DTLS`加解密库, 打算以`MQTT over TCP`的方式连接, 则可改动为:
+
+    FEATURE_MQTT_COMM_ENABLED   = y
+    FEATURE_MQTT_DIRECT         = y
+    FEATURE_MQTT_DIRECT_NOTLS   = y
+
+以上列出的只是功能开关的其中一部分, SDK被编译完成之后, 会显示所有的功能开关和当前配置, 以`y`表示打开, 以`n`表示关闭, 例如:
+
+    $ make
+    ...
+    ...
+    =========================================================================
+    o BUILD COMPLETE WITH FOLLOWING SWITCHES:
+    ----
+        FEATURE_MQTT_COMM_ENABLED    : y
+        FEATURE_MQTT_SHADOW          : y
+        FEATURE_MQTT_DIRECT          : y
+        FEATURE_MQTT_DIRECT_NOTLS    : n
+        FEATURE_COAP_COMM_ENABLED    : y
+        FEATURE_COAP_DTLS_SUPPORT    : y
+        FEATURE_OTA_ENABLED          : y
+        FEATURE_OTA_SIGNAL_CHANNEL   : MQTT
+        FEATURE_OTA_FETCH_CHANNEL    : HTTP
+        FEATURE_MQTT_ID2_AUTH        : n
+        FEATURE_MQTT_ID2_CRYPTO      : n
+        FEATURE_MQTT_ID2_ENV         : online
+        FEATURE_HTTP_COMM_ENABLED    : y
+
 # 设备端SDK的更新历史
 
-# 版本V2.02
+设备端SDK大约每个月都会迭代更新一次, 可访问[迭代历史](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Changelog)页面查看更新历史
 
-- 发布日期: 2017/11/20
-- 开发语言: C语言
-- 开发环境: 64位Linux, GNU Make
-- 下载链接: [RELEASED_V2_02_20171120.zip](https://github.com/aliyun/iotkit-embedded/archive/RELEASED_V2_02_20171120.zip)
-- 更新内容:
-    - **正式的多平台支持:** 使用`make reconfig`可弹出和选择`Ubuntu16.04`以外的已适配平台
-    - **新增SIM7000C版本:** 支持用armcc编译`SIM7000C`开发板版本的库, 用于NBIoT通信, 详细可访问页面*[SIM7000C](https://github.com/aliyun/iotkit-embedded/wiki/SIM7000C)*
-    - **新增Windows版本:** 支持用mingw32编译`Win7`版本的库和例程, 详细可访问页面*[Windows_mingw32](https://github.com/aliyun/iotkit-embedded/wiki/Windows_mingw32)*
-    - **新增OpenSSL适配:** 新增了配合`openssl-0.9.x`+`Windows`版本的HAL参考实现, 详细可访问页面*[Windows_VC60](https://github.com/aliyun/iotkit-embedded/wiki/Windows_VC60)*
-    - **优化HTTP接口:** HTTP通道方面接口优化, 支持发送报文而不断开TLS连接
-    - **自包含的安全库:** 新增裁剪版本的安全库`mbedtls`, 目前已适配`Linux`和`Windows`平台
+# 设备端SDK的编译
 
-# 版本V2.01
+## 在Ubuntu上编译主机版本
 
-- 发布日期: 2017/10/10
-- 开发语言: C语言
-- 开发环境: 64位Linux, GNU Make
-- 下载链接: [RELEASED_V2_01_20171010.zip](https://github.com/aliyun/iotkit-embedded/archive/RELEASED_V2_01_20171010.zip)
-- 更新内容:
-    - **新增CoAP+OTA:** 允许配置成基于CoAP通知方式的OTA
-    - **新增HTTP+TLS:** 在MQTT/CoAP之外, 新增HTTP的通道
-    - **细化OTA状态:** 优化OTA部分代码, 使云端可以更细化的区分设备的OTA固件下载状态
-    - **ArmCC支持:** 修正了SDK在ArmCC编译器编译时会出现的报错
+## 交叉编译到已适配硬件平台
 
-# 版本V2.00
-
-- 发布日期: 2017/08/21
-- 开发语言: C语言
-- 开发环境: 64位Linux, GNU Make
-- 下载链接: [RELEASED_V2_00_20170818.zip](https://github.com/aliyun/iotkit-embedded/archive/RELEASED_V2_00_20170818.zip)
-- 更新内容:
-    - **新增MQTT直连:** 支持更快更轻的连接IoT套件, 去掉对HTTPS/HTTP的依赖, 可看[公告](https://help.aliyun.com/document_detail/57164.html?spm=5176.doc53930.6.638.LNVRIp)
-    - **新增CoAP通道:** 基于UDP, 在纯上报数据场景更节省资源, 可看[公告](https://help.aliyun.com/document_detail/57566.html?spm=5176.doc57164.6.637.tXyBoU)
-    - **新增OTA通道:** 提供一系列OTA相关的API, 可查询/触发/下载用户自主上传的固件
-    - **升级构建系统:** 支持更灵活的组织和配置SDK
-
-# 版本V1.0.1
-
-- 发布日期: 2017/06/29
-- 开发语言: C语言
-- 开发环境: 64位Linux, GNU Make
-- 下载链接: [RELEASED_V1_0_1_20170629.zip](https://github.com/aliyun/iotkit-embedded/archive/RELEASED_V1_0_1_20170629.zip)
-- 更新内容:
-    - **华东2站点:** 第一个正式配合华东2站点的设备端SDK, 全源码发布
-    - **新增设备影子功能:** 具体可参看[设备影子介绍页面](https://help.aliyun.com/document_detail/53930.html)
+## 交叉编译到未适配硬件平台
 
 # 设备端SDK的分部介绍
 
@@ -174,20 +210,6 @@
 ## 例子程序
 
 - sample
-
-# 设备端SDK的编译
-
-## 在Ubuntu上编译主机版本
-
-## 交叉编译到已适配硬件平台
-
-## 交叉编译到未适配硬件平台
-
-# 设备端SDK的运行
-
-## SDK提供的API说明
-
-## API的使用方式
 
 # 设备端SDK的FAQ
 

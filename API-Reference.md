@@ -1,38 +1,4 @@
-## 详细技术说明文档, 请访问[官方WiKi](https://github.com/aliyun/iotkit-embedded/wiki)
-
-## 编译配置项说明
-
-**请先下载最新版本设备端C语言SDK** [SDK下载](https://help.aliyun.com/document_detail/42648.html)
-
-解压之后, 打开编译配置文件`make.settings`, 根据需要编辑配置项:
-
-    FEATURE_MQTT_COMM_ENABLED   = y     # 是否打开MQTT通道的总开关
-    FEATURE_MQTT_DIRECT         = y     # 是否打开MQTT直连的分开关
-    FEATURE_MQTT_DIRECT_NOTLS   = n     # 是否打开MQTT直连无TLS的分开关
-    FEATURE_COAP_COMM_ENABLED   = y     # 是否打开CoAP通道的总开关
-    FEATURE_HTTP_COMM_ENABLED   = y     # 是否打开HTTP通道的总开关
-
-具体含义参见下表:
-
-| 配置选项                    | 含义                                                            |
-|-----------------------------|-----------------------------------------------------------------|
-| FEATURE_MQTT_COMM_ENABLED   | 是否使能MQTT通道功能的总开关                                    |
-| FEATURE_MQTT_DIRECT         | 是否用MQTT直连模式代替HTTPS三方认证模式做设备认证               |
-| FEATURE_MQTT_DIRECT_NOTLS   | 使用MQTT直连模式做设备认证时, 是否要关闭MQTT over TLS           |
-| FEATURE_COAP_COMM_ENABLED   | 是否使能CoAP通道功能的总开关                                    |
-| FEATURE_HTTP_COMM_ENABLED   | 是否使能Https通道功能的总开关                                   |
-
-
-## 编译 & 运行
-请参考[README.md](https://github.com/aliyun/iotkit-embedded/blob/master/README.md)
-
 ## C-SDK提供的功能API说明
-
-以下为华东2站点V2.0+版本的C-SDK提供的功能和对应的API, 用于让用户编写业务逻辑, 封装AT命令时, 也是基于这些API
-
-更加准确详细和权威的描述, 以代码`src/sdk-impl/iot_export.h`, 以及`src/sdk-impl/exports/*.h`中的注释为准
-
-如何使用这些API编写应用逻辑, 以代码`sample/*/*.c`的示例程序为准
 
 ### **API列表**
 用如下命令, 可以列出当前SDK代码提供的所有面向用户的API函数:
