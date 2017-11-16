@@ -6,9 +6,9 @@
 - 下载链接: [RELEASED_V2_02_20171120.zip](https://github.com/aliyun/iotkit-embedded/archive/RELEASED_V2_02_20171120.zip)
 - 更新内容:
     - **正式的多平台支持:** 使用`make reconfig`可弹出和选择`Ubuntu16.04`以外的已适配平台
-    - **新增SIM7000C版本:** 支持用armcc编译`SIM7000C`开发板版本的库, 用于NBIoT通信, 详细可访问页面**[SIM7000C](https://github.com/aliyun/iotkit-embedded/wiki/SIM7000C)**
-    - **新增Windows版本:** 支持用mingw32编译`Win7`版本的库和例程, 详细可访问页面**[Windows_mingw32](https://github.com/aliyun/iotkit-embedded/wiki/Windows_mingw32)**
-    - **新增OpenSSL适配:** 新增了配合`openssl-0.9.x`+`Windows`版本的HAL参考实现, 详细可访问页面**[Windows_VC60](https://github.com/aliyun/iotkit-embedded/wiki/Windows_VC60)**
+    - **新增SIM7000C版本:** 支持用armcc编译`SIM7000C`开发板版本的库, 用于NBIoT通信, 详细可访问页面[SIM7000C](https://github.com/aliyun/iotkit-embedded/wiki/SIM7000C)
+    - **新增Windows版本:** 支持用mingw32编译`Win7`版本的库和例程, 详细可访问页面[Windows_mingw32](https://github.com/aliyun/iotkit-embedded/wiki/Windows_mingw32)
+    - **新增OpenSSL适配:** 新增了配合`openssl-0.9.x`+`Windows`版本的HAL参考实现, 详细可访问页面[Windows_VC60](https://github.com/aliyun/iotkit-embedded/wiki/Windows_VC60)
     - **优化HTTP接口:** HTTP通道方面接口优化, 支持发送报文而不断开TLS连接
     - **自包含的安全库:** 新增裁剪版本的安全库`mbedtls`, 目前已适配`Linux`和`Windows`平台
 

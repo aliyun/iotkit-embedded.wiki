@@ -59,59 +59,16 @@
 
 # 设备端SDK的更新历史
 
-设备端SDK大约每个月都会迭代更新一次, 可访问[迭代历史](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Changelog)页面查看更新历史
+设备端SDK大约每个月都会迭代更新一次, 可访问[SDK的迭代历史](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Changelog)页面, 查看更新历史
 
 # 设备端SDK的编译
 
-## 在Ubuntu上编译主机版本
-
-## 交叉编译到已适配硬件平台
-
-## 交叉编译到未适配硬件平台
+设备端SDK以`64位Ubuntu`+`GNU Make`作为主要的主机开发环境, 可访问[SDK的编译](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Build)页面, 了解如何编译
 
 # 设备端SDK的分部介绍
 
-## 编译构建系统
-
-- src/configs
-- src/scripts
-- layout.mk
-- make.settings
-- makefile
-- build-rules/
-
-## 基础模块
-
-- src/log
-- src/tls
-- src/utils
-- src/system
-
-## 硬件平台抽象层
-
-- src/platform/os
-- src/platform/ssl
-
-## 通信模块
-
-- src/mqtt
-- src/guider
-- src/coap
-- src/http
-
-## 服务模块
-
-- src/shadow
-- src/ota
-
-## 例子程序
-
-- sample
+有兴趣深入了解设备端SDK每个部分的读者, 可访问[SDK的分部介绍](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Components)页面, 了解模块细节
 
 # 设备端SDK的FAQ
 
-## 硬件平台相关
-
-## 编译相关
-
-## 运行相关
+最后, 我们收集了长期以来, 来自广大使用设备端SDK客户群的比较有共性的问题, 可访问[SDK的常见问题](https://github.com/aliyun/iotkit-embedded/wiki/SDK-FAQs)页面查看
