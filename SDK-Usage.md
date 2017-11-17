@@ -186,7 +186,7 @@
 
 SDK顶层目录的`make.settings`文件, 列出了对功能进行裁剪时可以选择打开或者关闭的开关, 可以说明如下:
 
-    $ cat make.settings 
+    $ cat make.settings
     FEATURE_MQTT_COMM_ENABLED   = y
     FEATURE_MQTT_DIRECT         = y
     FEATURE_MQTT_DIRECT_NOTLS   = n
