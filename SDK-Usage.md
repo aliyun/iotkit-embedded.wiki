@@ -38,22 +38,79 @@
 
 **概要说明如下:**
 
-- `include/iot_import.h`: 这个头文件中列出为SDK适配新硬件平台时, 需要实现的平台抽象层函数, 以`HAL_*()`的方式命名; 编写平台抽象层实现时, 包含此头文件即可
-- `include/imports/iot_import_*.h`: 这组头文件按功能模块分列各模块依赖的平台抽象层函数, 例如`iot_import_coap.h`中列出用CoAP协议通信需要实现的那些, 若不使用CoAP, 可直接忽略该文件
-- `include/iot_export.h`: 这个头文件中列出SDK能提供的所有用户级别API, 也就是供用户调用编写业务应用程序的函数
-- `include/exports/iot_export_*.h`: 这组头文件按功能模块分列各模块提供的用户级别API, 例如`iot_export_coap.h`中列出用CoAP协议通信时可用的那些, 若不使用CoAP, 可直接忽略该文件
-- `lib/libiot_sdk.a`: 这个二进制的压缩库文件就是编译好的所谓**"物联网套件设备端SDK"**, 它配合上面的`include/iot_export.h`文件, 分别提供API的接口实现和接口声明, 供用户link到自己的业务应用程序中
-- `src/Makefile`: 示例用Makefile, 演示得到`lib/libiot_sdk.a`之后, 如何在SDK之外链接它使用起来
+| 文件 | 说明 |
+|------|------|
+| `include/iot_import.h` | 这个头文件中列出为SDK适配新硬件平台时, 需要实现的平台抽象层函数, 以`HAL_*()`的方式命名; 编写平台抽象层实现时, 包含此头文件即可 |
+| `include/imports/iot_import_*.h` | 这组头文件按功能模块分列各模块依赖的平台抽象层函数, 例如`iot_import_coap.h`中列出用CoAP协议通信需要实现的那些, 若不使用CoAP, 可直接忽略该文件 |
+| `include/iot_export.h` | 这个头文件中列出SDK能提供的所有用户级别API, 以`IOT_*()`的方式命名, 也就是供用户调用编写业务应用程序的函数 |
+| `include/exports/iot_export_*.h` | 这组头文件按功能模块分列各模块提供的用户级别API, 例如`iot_export_coap.h`中列出用CoAP协议通信时可用的那些, 若不使用CoAP, 可直接忽略该文件 |
+| `lib/libiot_sdk.a` | 这个二进制的压缩库文件就是编译好的所谓**"物联网套件设备端SDK"**, 它配合上面的`include/iot_export.h`文件, 分别提供API的接口实现和接口声明, 供用户link到自己的业务应用程序中 |
+| `src/Makefile` | 示例用Makefile, 演示得到`lib/libiot_sdk.a`之后, 如何在SDK之外链接它使用起来 |
+
+## SDK提供的裁剪开关说明
+
+SDK顶层目录的`make.settings`文件, 列出了对功能进行裁剪时可以选择打开或者关闭的开关, 可以说明如下:
+
+    $ cat make.settings
+    FEATURE_MQTT_COMM_ENABLED   = y
+    FEATURE_MQTT_DIRECT         = y
+    FEATURE_MQTT_DIRECT_NOTLS   = n
+    FEATURE_COAP_COMM_ENABLED   = y
+    FEATURE_HTTP_COMM_ENABLED   = y
+
+它们的含义是:
+
+| 配置选项                      | 含义                                                            |
+|-------------------------------|-----------------------------------------------------------------|
+| `FEATURE_MQTT_COMM_ENABLED`   | 是否使能MQTT通道功能的总开关                                    |
+| `FEATURE_MQTT_DIRECT`         | 是否用MQTT直连模式代替HTTPS三方认证模式做设备认证               |
+| `FEATURE_MQTT_DIRECT_NOTLS`   | 使用MQTT直连模式做设备认证时, 是否要关闭MQTT over TLS           |
+| `FEATURE_COAP_COMM_ENABLED`   | 是否使能CoAP通道功能的总开关                                    |
+| `FEATURE_HTTP_COMM_ENABLED`   | 是否使能Https通道功能的总开关                                   |
+
+可以编辑`make.settings`文件, 把不需要的功能模块关闭, 来减小最终编译出`output/release/lib/libiot_sdk.a`库文件的大小, 来节省嵌入式设备上的资源
+
+例如只需要以`MQTT`的方式连接, 不需要`CoAP`和`HTTP`的通道, 可以将默认的`make.settings`改动为:
+
+    FEATURE_MQTT_COMM_ENABLED   = y
+    FEATURE_MQTT_DIRECT         = y
+    FEATURE_MQTT_DIRECT_NOTLS   = n
+    FEATURE_COAP_COMM_ENABLED   = n
+    FEATURE_HTTP_COMM_ENABLED   = n
+
+又比如所使用的嵌入式硬件平台资源非常有限, 不能够运行`TLS`加密通道甚至根本没有`TLS/DTLS`加解密库, 打算以`MQTT over TCP`的方式连接, 则可改动为:
+
+    FEATURE_MQTT_COMM_ENABLED   = y
+    FEATURE_MQTT_DIRECT         = y
+    FEATURE_MQTT_DIRECT_NOTLS   = y
+
+以上列出的只是功能开关的其中一部分, SDK被编译完成之后, 会显示所有的功能开关和当前配置, 以`y`表示打开, 以`n`表示关闭, 例如:
+
+    $ make
+    ...
+    ...
+    =========================================================================
+    o BUILD COMPLETE WITH FOLLOWING SWITCHES:
+    ----
+        FEATURE_MQTT_COMM_ENABLED    : y
+        FEATURE_MQTT_SHADOW          : y
+        FEATURE_MQTT_DIRECT          : y
+        FEATURE_MQTT_DIRECT_NOTLS    : n
+        FEATURE_COAP_COMM_ENABLED    : y
+        FEATURE_COAP_DTLS_SUPPORT    : y
+        FEATURE_OTA_ENABLED          : y
+        FEATURE_OTA_SIGNAL_CHANNEL   : MQTT
+        FEATURE_OTA_FETCH_CHANNEL    : HTTP
+        FEATURE_MQTT_ID2_AUTH        : n
+        FEATURE_MQTT_ID2_CRYPTO      : n
+        FEATURE_MQTT_ID2_ENV         : online
+        FEATURE_HTTP_COMM_ENABLED    : y
 
 ## SDK提供的API说明
 
 以下为华东2站点V2.0+版本的C-SDK提供的功能和对应的API, 用于让用户编写业务逻辑, 封装AT命令时, 也是基于这些API
 
 具体的API列表和对每个API的说明如下:
-
-更加准确详细和权威的描述, 以代码`output/release/include/iot_export.h`, 以及`output/release/include/exports/*.h`中的注释为准
-
-如何使用这些API编写应用逻辑, 以代码`sample/*/*.c`的示例程序为准
 
 ### **API列表**
 用如下命令, 可以列出当前SDK代码提供的所有面向用户的API函数:
@@ -182,61 +239,6 @@
 | 10    | IOT_Shadow_DeleteAttribute      | 删除一个已被成功注册的数据属性                                                  |
 | 11    | IOT_Shadow_Yield                | MQTT的主循环函数, 调用后接受服务端的下推消息, 更新本地的数据属性                |
 
-## SDK提供的裁剪开关说明
+更加准确详细和权威的描述, 以代码`output/release/include/iot_export.h`, 以及`output/release/include/exports/*.h`中的注释为准
 
-SDK顶层目录的`make.settings`文件, 列出了对功能进行裁剪时可以选择打开或者关闭的开关, 可以说明如下:
-
-    $ cat make.settings
-    FEATURE_MQTT_COMM_ENABLED   = y
-    FEATURE_MQTT_DIRECT         = y
-    FEATURE_MQTT_DIRECT_NOTLS   = n
-    FEATURE_COAP_COMM_ENABLED   = y
-    FEATURE_HTTP_COMM_ENABLED   = y
-
-它们的含义是:
-
-| 配置选项                    | 含义                                                            |
-|-----------------------------|-----------------------------------------------------------------|
-| FEATURE_MQTT_COMM_ENABLED   | 是否使能MQTT通道功能的总开关                                    |
-| FEATURE_MQTT_DIRECT         | 是否用MQTT直连模式代替HTTPS三方认证模式做设备认证               |
-| FEATURE_MQTT_DIRECT_NOTLS   | 使用MQTT直连模式做设备认证时, 是否要关闭MQTT over TLS           |
-| FEATURE_COAP_COMM_ENABLED   | 是否使能CoAP通道功能的总开关                                    |
-| FEATURE_HTTP_COMM_ENABLED   | 是否使能Https通道功能的总开关                                   |
-
-可以编辑`make.settings`文件, 把不需要的功能模块关闭, 来减小最终编译出`output/release/lib/libiot_sdk.a`库文件的大小, 来节省嵌入式设备上的资源
-
-例如只需要以`MQTT`的方式连接, 不需要`CoAP`和`HTTP`的通道, 可以将默认的`make.settings`改动为:
-
-    FEATURE_MQTT_COMM_ENABLED   = y
-    FEATURE_MQTT_DIRECT         = y
-    FEATURE_MQTT_DIRECT_NOTLS   = n
-    FEATURE_COAP_COMM_ENABLED   = n
-    FEATURE_HTTP_COMM_ENABLED   = n
-
-又比如所使用的嵌入式硬件平台资源非常有限, 不能够运行`TLS`加密通道甚至根本没有`TLS/DTLS`加解密库, 打算以`MQTT over TCP`的方式连接, 则可改动为:
-
-    FEATURE_MQTT_COMM_ENABLED   = y
-    FEATURE_MQTT_DIRECT         = y
-    FEATURE_MQTT_DIRECT_NOTLS   = y
-
-以上列出的只是功能开关的其中一部分, SDK被编译完成之后, 会显示所有的功能开关和当前配置, 以`y`表示打开, 以`n`表示关闭, 例如:
-
-    $ make
-    ...
-    ...
-    =========================================================================
-    o BUILD COMPLETE WITH FOLLOWING SWITCHES:
-    ----
-        FEATURE_MQTT_COMM_ENABLED    : y
-        FEATURE_MQTT_SHADOW          : y
-        FEATURE_MQTT_DIRECT          : y
-        FEATURE_MQTT_DIRECT_NOTLS    : n
-        FEATURE_COAP_COMM_ENABLED    : y
-        FEATURE_COAP_DTLS_SUPPORT    : y
-        FEATURE_OTA_ENABLED          : y
-        FEATURE_OTA_SIGNAL_CHANNEL   : MQTT
-        FEATURE_OTA_FETCH_CHANNEL    : HTTP
-        FEATURE_MQTT_ID2_AUTH        : n
-        FEATURE_MQTT_ID2_CRYPTO      : n
-        FEATURE_MQTT_ID2_ENV         : online
-        FEATURE_HTTP_COMM_ENABLED    : y
+如何使用这些API编写应用逻辑, 以代码`sample/*/*.c`的示例程序为准
