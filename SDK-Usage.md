@@ -68,7 +68,7 @@ SDK顶层目录的`make.settings`文件, 列出了对功能进行裁剪时可以
 | `FEATURE_COAP_COMM_ENABLED`   | 是否使能CoAP通道功能的总开关                                    |
 | `FEATURE_HTTP_COMM_ENABLED`   | 是否使能Https通道功能的总开关                                   |
 
-可以编辑`make.settings`文件, 把不需要的功能模块关闭, 来减小最终编译出`output/release/lib/libiot_sdk.a`库文件的大小, 来节省嵌入式设备上的资源
+可以编辑`make.settings`文件, 把不需要的功能模块关闭, 来减小最终编译出`libiot_sdk.a`库文件的大小, 以节省嵌入式设备上的资源
 
 例如只需要以`MQTT`的方式连接, 不需要`CoAP`和`HTTP`的通道, 可以将默认的`make.settings`改动为:
 
