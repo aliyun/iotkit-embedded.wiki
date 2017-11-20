@@ -38,32 +38,32 @@ CMake是一种高级编译配置工具，它可以根据不同平台和编译器
 ### 2 配置/编译 ###
 - visual studio community 2017:
   - 打开工程->cmake->选择iotx-sdk-c目录下CMakeLists.txt文件，编译和调试均在IDE执行
-    ![vs_openproj](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\vs_openproj.PNG)
+    ![vs_openproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/4b3b351ce776d7cc4eaede205b3478c6/image.png)
 
 - qt creator:
 
   - 选择Open Project->选择iotx-sdk-c目录下CMakeList.txt文件并打开，编译和调试均在IDE执行
-    ![qt_openproj](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\qt_openproj.png)
+    ![qt_openproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/f807b701dba6f4e1e827ae8d2f7ca6cf/image.png)
 
 - cmake-gui
   - 点击Brouse Source选择iotx-sdk-c目录，并新建folder如vs_mingw_build点击Brouse Build选择之，点击Configure，例如选择MinGW Makefiles(Use default native compilers)，之后点击generate按钮开始生成。如果选择的是visual studio 2017工程，可以点击Open Project按钮打开。编译方法参见cmd或者visual studio community 2017方式
-    ![cmake-gui_openproj](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\cmake-gui_openproj.PNG)
-
+    ![cmake-gui_openproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/b86014671656d16515ff1bd1ac9cdf2b/image.png)
     generator选择界面，选择native compiler即可
-    ![cmake-gui-MinGW_Makefilse](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\cmake-gui-MinGW_Makefilse.png)
+
+    ![cmake-gui-MinGW_Makefilse](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/b0daf5ed6ef28f1f04319fc0a62c7bf6/image.png)
 - cmd
   - win+r打开cmd窗口，进入工程目录，新建build folder并进入，输入命令cmake -G"MinGW Makefiles" ../
-    ![win_cmd_gen_mingwproj](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\win_cmd_gen_mingwproj.PNG)
+    ![win_cmd_gen_mingwproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/f52e9d9dfa5b7d91f364fc0605f85030/image.png)
   - 输入mingw32-make并回车，开始编译生成项目target，请耐心等待
-    ![win_cmd_make_mingwproj](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\win_cmd_make_mingwproj.PNG)
+    ![win_cmd_make_mingwproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/c5068e66704b71cc52f5df04dec62250/image.png)
   - 生成结果如图，lib_iot_sdk.a及各examples.exe
-    ![win_cmd_make_result_mingwproj](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\win_cmd_make_result_mingwproj.PNG)
+    ![win_cmd_make_result_mingwproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/a6709cd164bb09f8c6f616a98c95fab5/image.png)
 ### 3 在线debug ###
 - 以qt creator，target http-example为例，visual studio community 2017类似，不再赘述
 - 在项目配置中，选择运行配置http-example
-  ![qt_run_config](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\qt_run_config.png)
+  ![qt_run_config](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/ea2f174a4a492903fd94a22e6fdc919c/image.png)
 - 可以设置断点，点击开始调试并使程序中断，并可以在右侧查看变量值等
-  ![qt_debug](C:\Users\wenlong.awl\Desktop\iotx-sdk-c-cmake.md.imag\qt_debug.png)
+  ![qt_debug](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/414718a1aba0756a1528f108ddfc9e0e/image.png)
 ## iotx-sdk-c的linux平台编译指南 ##
 ### 1 环境安装 ###
 - 建议使用ubuntu16.04
@@ -72,8 +72,8 @@ CMake是一种高级编译配置工具，它可以根据不同平台和编译器
 ### 2 配置/编译 ###
 - 使用shell方式
   - 新建build folder并进入，键入cmake ../开始配置过程
-```
 
+```
   wenlong@wenlong-ubuntu:~/source_code/iotx-sdk-c$ cd build
   wenlong@wenlong-ubuntu:~/source_code/iotx-sdk-c/build$ cmake ../
   -- The C compiler identification is GNU 5.4.0
@@ -91,8 +91,6 @@ CMake是一种高级编译配置工具，它可以根据不同平台和编译器
   -- Detecting CXX compile features
   -- Detecting CXX compile features - done
 
-------
-
   -- project name：iotx-sdk-c
   -- source dir：/home/wenlong/source_code/iotx-sdk-c
   -- binary dir：/home/wenlong/source_code/iotx-sdk-c/build
@@ -102,8 +100,6 @@ CMake是一种高级编译配置工具，它可以根据不同平台和编译器
   -- c compiler options:  -march=native -Wall -Wno-comment -Wno-write-strings -Wno-format-extra-args -Winline -Wno-unused-result -Wno-format
   -- linux compiling...
   -- iotx sdk version: 1.1.0
-
-------
 
   Cloning into '/home/wenlong/source_code/iotx-sdk-c/src/packages/LITE-log'...
   done.
@@ -115,7 +111,9 @@ CMake是一种高级编译配置工具，它可以根据不同平台和编译器
   -- Generating done
   -- Build files have been written to: /home/wenlong/source_code/iotx-sdk-c/build
 ```
+
 输入make，开始编译
+
 ```
 wenlong@wenlong-ubuntu:~/source_code/iotx-sdk-c/build$ make
 Scanning dependencies of target iot_http
