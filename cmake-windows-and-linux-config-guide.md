@@ -68,6 +68,7 @@ CMake是一种高级编译配置工具，它可以根据不同平台和编译器
     ![win_cmd_make_mingwproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/c5068e66704b71cc52f5df04dec62250/image.png)
 
   - 生成结果如图，lib_iot_sdk.a及各examples.exe
+
     ![win_cmd_make_result_mingwproj](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/yusheng.yx/iotkit-mirror/a6709cd164bb09f8c6f616a98c95fab5/image.png)
 
 ### 3 在线debug ###
