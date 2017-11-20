@@ -2,14 +2,26 @@
 
 # IOT-SDK编译篇
 ## 第一步:下载IoT-SDK
-可以从Github获取设备端SDK(2.02及以后版本)，[https://github.com/aliyun/iotkit-embedded?spm=5176.doc42648.2.4.GVQOl4](https://github.com/aliyun/iotkit-embedded?spm=5176.doc42648.2.4.GVQOl4)
+可以从Github获取设备端SDK(2.02及以后版本)，[https://github.com/aliyun/iotkit-embedded](https://github.com/aliyun/iotkit-embedded)
 
 ## 第二步:编译
-- 首先需要在`ubuntu16.04`安装交叉编译工具链`armcc`,参考页面[https://github.com/SIMComHub/sim7000c_DAM_demo](https://github.com/SIMComHub/sim7000c_DAM_demo)
+- 首先需要在`ubuntu16.04`安装交叉编译工具链`armcc`,参考页面[https://github.com/SIMComHub/sim7000c_DAM_demo](https://github.com/SIMComHub/sim7000c_DAM_demo), 确保armcc可以运行
+
+        $ armcc
+        Warning: C9931W: Your license for feature compiler5 will expire ...
+        Product: ARM Compiler 5.06
+        Component: ARM Compiler 5.06 update 5 (build 528)
+        Tool: armcc [4d3621]
+        For evaluation purposes only
+        Software supplied by: ARM Limited
+
+        Usage:         armcc [options] file1 file2 ... filen
+        Main options:
+
 - 然后运行`make reconfig`命令选择`config.mdm9206.sim7000c`配置文件并编译 
 
 		SELECT A CONFIGURATION:
-	
+
 		1) config.mdm9206.sim7000c  3) config.win7.mingw32
 		2) config.ubuntu.x86
 		#? 1
@@ -18,7 +30,6 @@
 		
 		VENDOR :   mdm9206
 		MODEL  :   sim7000c
-		
 		
 		CONFIGURE .............................. [sample]
 		CONFIGURE .............................. [src/coap]
@@ -35,6 +46,7 @@
 		CONFIGURE .............................. [src/tfs]
 		CONFIGURE .............................. [src/tls]
 		CONFIGURE .............................. [src/utils]
+
 - 将编译的产生的`output/release/lib/libiot_sdk.a`二进制库拷贝到sim7000c的SDK中
 
 # sim7000c_demo移植篇
@@ -44,34 +56,35 @@
 ## SDK移植
 - 进入IoT-SDK目录`src/import/mdm9206/example`，将`example/`下所有文件拷贝至sim7000c开发包`src/app/src/iotkit`目录下
 - 将IoT-SDK目录`src/sdk-impl/`所有文件拷贝至sim7000c开发包`src/app/inc/iotkit`目录下
-	
-		目录结构
-		└── src
-		    ├── app
-		    │   ├── inc
-		    │   │   ├── iotkit
-		    │   │   │   ├── exports
-		    │   │   │   │   ├── iot_export_coap.h
-		    │   │   │   │   ├── iot_export_errno.h
-		    │   │   │   │   ├── iot_export_http.h
-		    │   │   │   │   ├── iot_export_mqtt.h
-		    │   │   │   │   ├── iot_export_ota.h
-		    │   │   │   │   └── iot_export_shadow.h
-		    │   │   │   ├── imports
-		    │   │   │   │   ├── iot_import_coap.h
-		    │   │   │   │   ├── iot_import_config.h
-		    │   │   │   │   ├── iot_import_dtls.h
-		    │   │   │   │   └── iot_import_ota.h
-		    │   │   │   ├── iot_export.h
-		    │   │   │   ├── iot_import.h
-		    │   │   │   ├── sdk-impl.c
-		    │   │   │   └── sdk-impl_internal.h
-		    │   └── src
-		    │       ├── iotkit
-		    │       │   ├── iotkit_demo.c
-		                └── iotkit_hal.c
+
+        目录结构
+        └── src
+            ├── app
+            │   ├── inc
+            │   │   ├── iotkit
+            │   │   │   ├── exports
+            │   │   │   │   ├── iot_export_coap.h
+            │   │   │   │   ├── iot_export_errno.h
+            │   │   │   │   ├── iot_export_http.h
+            │   │   │   │   ├── iot_export_mqtt.h
+            │   │   │   │   ├── iot_export_ota.h
+            │   │   │   │   └── iot_export_shadow.h
+            │   │   │   ├── imports
+            │   │   │   │   ├── iot_import_coap.h
+            │   │   │   │   ├── iot_import_config.h
+            │   │   │   │   ├── iot_import_dtls.h
+            │   │   │   │   └── iot_import_ota.h
+            │   │   │   ├── iot_export.h
+            │   │   │   ├── iot_import.h
+            │   │   │   ├── sdk-impl.c
+            │   │   │   └── sdk-impl_internal.h
+            │   └── src
+            │          ├── iotkit
+            │          │   ├── iotkit_demo.c
+                           └── iotkit_hal.c
+
 - 修改`src/app/src/pal_module.c`文件,`Initialize_Samples()`函数中初始化`Initialize_IoTKit_Demo()`
-	
+
 		--- a/src/app/src/pal_module.c
 		+++ b/src/app/src/pal_module.c
 		@@ -101,6 +101,7 @@ void QCLI_Thread(void *Param);
@@ -130,35 +143,35 @@
 - 输入mqtt 及 http可查看使用说明
 
 		IoTKit> mqtt
-		4: mqtt a <key> <name> <secret> or a #auth
-	       c <keepalive> <clean> <timeout> or c #config
-	       p <topic> <message>  #publish
-	       s <topic> #subscribe
-	       u <topic> #unsubscribe
-	       y #yield
+		4: mqtt a <key> <name> <secret> or a # auth
+	       c <keepalive> <clean> <timeout> or c # config
+	       p <topic> <message>  # publish
+	       s <topic> # subscribe
+	       u <topic> # unsubscribe
+	       y # yield
 	       d 
 	    test mqtt function
 	
 		IoTKit> http
-		5: http #i <key><secret><name><id> or i#init
-		       a #auth
-		       p <message> #post
-		       d #deinit
+		5: http # i <key><secret><name><id> or i # init
+		       a # auth
+		       p <message> # post
+		       d # deinit
 		    test http function
 		
 - mqtt 命令
 
-		mqtt a <key> <name> <secret> or a #auth设置鉴权信息
-		mqtt c <keepalive> <clean> <timeout> or c #config连接MQTT服务器
-		mqtt s <topic> #subscribe 订阅topicName
-		mqtt p <topic> <message>  #publish PUBLISH消息
-		mqtt u <topic> #unsubscribe 取消订阅
-		mqtt y #yield 消息处理
-		mqtt d销毁mqtt 实例
+		mqtt a <key> <name> <secret> or a # auth设置鉴权信息
+		mqtt c <keepalive> <clean> <timeout> or c # config连接MQTT服务器
+		mqtt s <topic> # subscribe 订阅topicName
+		mqtt p <topic> <message>  # publish PUBLISH消息
+		mqtt u <topic> # unsubscribe 取消订阅
+		mqtt y # yield 消息处理
+		mqtt d # 销毁mqtt 实例
 
 - http 命令
 	
-		http #i <key><secret><name><id> or i#inithttp实例初始化
-		http a #auth http鉴权
-		http p <message> #post post消息
-		d #deinit 销毁http实例
+		http # i <key><secret><name><id> or i#inithttp实例初始化
+		http a # auth http鉴权
+		http p <message> # post post消息
+		http d # deinit 销毁http实例
