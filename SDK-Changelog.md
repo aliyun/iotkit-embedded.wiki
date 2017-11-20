@@ -1,4 +1,4 @@
-从V2.02版本开始, IoT套件会逐渐增加预适配的平台. 如果您使用的平台未被适配, 请访问[官方Github](https://github.com/aliyun/iotkit-embedded/issues), 给我们提出Issue
+从V2.02版本开始, IoT套件设备端SDK会逐渐增加预适配的平台. 如果您使用的平台未被适配, 请访问[官方Github](https://github.com/aliyun/iotkit-embedded/issues), 给我们提出Issue
 
 **已适配平台**
 
