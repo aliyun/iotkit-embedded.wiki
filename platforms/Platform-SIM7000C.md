@@ -1,11 +1,27 @@
-以下详细描述如何将IoT-SDK移植到sim7000c
+以下详细描述如何将IoT-SDK移植到SIM7000C
+
+# SIM7000C开发板介绍
+
+## 产品介绍
+
+![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/sim7000c-intro.png)
+
+## 产品文档
+
+[SIM7000C_SPEC_CN-2017-9-21](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/docs/SIM7000C_SPEC_CN-2017-9-21.pdf)
+
+## 二次开发软硬件环境
+
+[软件SDK](https://github.com/SIMComHub/SIM7000C_DAM_demo)
+
+[硬件开发板](https://market.aliyun.com/products/201200001/cmgj022417.html)
 
 # IOT-SDK编译篇
 ## 第一步:下载IoT-SDK
 可以从Github获取设备端SDK(2.02及以后版本)，[https://github.com/aliyun/iotkit-embedded](https://github.com/aliyun/iotkit-embedded)
 
 ## 第二步:编译
-- 首先需要在`ubuntu16.04`安装交叉编译工具链`armcc`,参考页面[https://github.com/SIMComHub/sim7000c_DAM_demo](https://github.com/SIMComHub/sim7000c_DAM_demo), 确保armcc可以运行
+- 首先需要在`ubuntu16.04`安装交叉编译工具链`armcc`,参考页面[https://github.com/SIMComHub/SIM7000C_DAM_demo](https://github.com/SIMComHub/SIM7000C_DAM_demo), 确保armcc可以运行
 
         $ armcc
         Warning: C9931W: Your license for feature compiler5 will expire ...
@@ -29,7 +45,7 @@
 		SELECTED CONFIGURATION:
 		
 		VENDOR :   mdm9206
-		MODEL  :   sim7000c
+		MODEL  :   SIM7000C
 		
 		CONFIGURE .............................. [sample]
 		CONFIGURE .............................. [src/coap]
@@ -47,15 +63,15 @@
 		CONFIGURE .............................. [src/tls]
 		CONFIGURE .............................. [src/utils]
 
-- 将编译的产生的`output/release/lib/libiot_sdk.a`二进制库拷贝到sim7000c的SDK中
+- 将编译的产生的`output/release/lib/libiot_sdk.a`二进制库拷贝到SIM7000C的SDK中
 
-# sim7000c_demo移植篇
-## 下载sim7000c 二次开发包
-- [点击此处](https://github.com/SIMComHub/sim7000c_DAM_demo)下载sim7000c二次开发包，
+# SIM7000C_demo移植篇
+## 下载SIM7000C 二次开发包
+- [点击此处](https://github.com/SIMComHub/SIM7000C_DAM_demo)下载SIM7000C二次开发包
 
 ## SDK移植
-- 进入IoT-SDK目录`src/import/mdm9206/example`，将`example/`下所有文件拷贝至sim7000c开发包`src/app/src/iotkit`目录下
-- 将IoT-SDK目录`src/sdk-impl/`所有文件拷贝至sim7000c开发包`src/app/inc/iotkit`目录下
+- 进入IoT-SDK目录`src/import/mdm9206/example`，将`example/`下所有文件拷贝至SIM7000C开发包`src/app/src/iotkit`目录下
+- 将IoT-SDK目录`src/sdk-impl/`所有文件拷贝至SIM7000C开发包`src/app/inc/iotkit`目录下
 
         目录结构
         └── src
@@ -103,7 +119,7 @@
 		 }
 
 - 将`IoT-SDK`生成的`libiot_sdk.a`拷贝至二次开发包`libs/`目录下
-- 根据实际环境修改脚本`iot_build.sh`,配置`Local_lincense`及`TOOLCHAIN_PATH`，可参考[ReadMe](https://github.com/SIMComHub/sim7000c_DAM_demo)
+- 根据实际环境修改脚本`iot_build.sh`,配置`Local_lincense`及`TOOLCHAIN_PATH`，可参考[ReadMe](https://github.com/SIMComHub/SIM7000C_DAM_demo)
 - 环境配置完成，执行编译脚本`./iot_build.sh`
 	
 		Application RO base selected = 0x42000000
@@ -127,9 +143,15 @@
 
 - 将`cust_app.bin `放入烧录工具`SIM7000_EATAPP_DT/Script/`目录下，运行烧录程序替换即可
 
+![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/sim7000c-burn.png)
+
 # 使用篇
 - 首先确定网络已被激活
-- 使用串口工具打开sim7000c UART3端口，输入4进入`IoTKit`
+- 使用串口工具打开SIM7000C UART3端口
+
+![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/sim7000c-sscom32.png)
+
+- 输入4进入`IoTKit`
 				
 		Command List:
 		  Commands:
