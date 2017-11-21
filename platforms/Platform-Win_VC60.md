@@ -17,9 +17,9 @@
 * 配置编译环境：windows控制台运行批处理脚本：在VC6安装目录(VC98\Bin\VCVARS32.BAT)
 * 执行如下命令：
 
-    perl Configure VC-WIN32
-    ms\do_ms
-    nmake -f ms\nt.mak  //编译静态库
+        perl Configure VC-WIN32
+        ms\do_ms
+        nmake -f ms\nt.mak  // 编译静态库
 
 命令执行后，在out32目录下生成两个SSL的库文件：`libeay32.lib`、`ssleay32.lib`，到此OpenSSL库文件编译完成
 
@@ -28,36 +28,36 @@
 
 * 执行以下命令:
 
-    $ make reconfig
-    SELECT A CONFIGURATION:
+        $ make reconfig
+        SELECT A CONFIGURATION:
 
-    1) config.mdm9206.sim7000c  3) config.win7.mingw32
-    2) config.ubuntu.x86
-    #? 3
+        1) config.mdm9206.sim7000c  3) config.win7.mingw32
+        2) config.ubuntu.x86
+        #? 3
 
-    SELECTED CONFIGURATION:
+        SELECTED CONFIGURATION:
 
-    VENDOR :   win7
-    MODEL  :   mingw32
+        VENDOR :   win7
+        MODEL  :   mingw32
 
 
-    CONFIGURE .............................. [sample]
-    CONFIGURE .............................. [src/coap]
-    CONFIGURE .............................. [src/guider]
-    CONFIGURE .............................. [src/http]
-    CONFIGURE .............................. [src/log]
-    CONFIGURE .............................. [src/mqtt]
-    CONFIGURE .............................. [src/ota]
-    CONFIGURE .............................. [src/platform]
-    CONFIGURE .............................. [src/sdk-impl]
-    CONFIGURE .............................. [src/sdk-tests]
-    CONFIGURE .............................. [src/shadow]
-    CONFIGURE .............................. [src/system]
-    CONFIGURE .............................. [src/tfs]
-    CONFIGURE .............................. [src/tls]
-    CONFIGURE .............................. [src/utils]
+        CONFIGURE .............................. [sample]
+        CONFIGURE .............................. [src/coap]
+        CONFIGURE .............................. [src/guider]
+        CONFIGURE .............................. [src/http]
+        CONFIGURE .............................. [src/log]
+        CONFIGURE .............................. [src/mqtt]
+        CONFIGURE .............................. [src/ota]
+        CONFIGURE .............................. [src/platform]
+        CONFIGURE .............................. [src/sdk-impl]
+        CONFIGURE .............................. [src/sdk-tests]
+        CONFIGURE .............................. [src/shadow]
+        CONFIGURE .............................. [src/system]
+        CONFIGURE .............................. [src/tfs]
+        CONFIGURE .............................. [src/tls]
+        CONFIGURE .............................. [src/utils]
 
-    $ make
+        $ make
 
 执行完成后，将`.O/libiotx-sdk-c.objs/src/`下, 除了`tls/*.o`之外的`*/*.o`文件拷贝到windows下（注意要将所有的`.o`文件平放在一级目录下）
 
@@ -65,7 +65,15 @@
 
 # VC6.0编译
 ## 集成编译
-* 将window下LIB工具生成的iot_sdk.lib、从openSSL编出的libeay32.lib与ssleay32.lib、HAL层代码、在linux下编译输出的`.O/usr/include/iot-sdk/`头文件，以及sample代码等5部分，在VC6.0下集成编译
+* 将以下组件集合:
+
+    - window下LIB工具生成的iot_sdk.lib
+    - 从openSSL编出的libeay32.lib与ssleay32.lib
+    - HAL层代码
+    - 在linux下编译输出的`.O/usr/include/iot-sdk/`头文件
+    - 以及sample代码
+
+等5部分在VC6.0下集成编译
 
 ## 其它
 * VC6.0编译工具链较老（C99出来之前的编译器），因而需要解决一些编译问题
