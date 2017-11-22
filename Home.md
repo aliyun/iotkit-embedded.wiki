@@ -19,10 +19,6 @@
 
 ![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/sdk-arch.png)
 
-## 自动化API和数据结构说明
-
-[Functions & Data Structure](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/docs/html/index.html)
-
 ## 目录和文件组成
 
     +-- build-rules             : 编译构建系统, 基于GNU Make和bash脚本
