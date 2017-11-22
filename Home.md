@@ -19,6 +19,10 @@
 
 ![image](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/pics/sdk-arch.png)
 
+## 自动化API和数据结构说明
+
+[Functions & Data Structure](https://raw.githubusercontent.com/wiki/aliyun/iotkit-embedded/docs/html/index.html)
+
 ## 目录和文件组成
 
     +-- build-rules             : 编译构建系统, 基于GNU Make和bash脚本
@@ -55,7 +59,7 @@
 
 # 设备端SDK的更新历史
 
-设备端SDK大约每个月都会迭代更新一次, 可访问[SDK的迭代历史](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Changelog)页面, 查看更新历史
+设备端SDK会不定期的迭代更新, 可访问[SDK的迭代历史](https://github.com/aliyun/iotkit-embedded/wiki/SDK-Changelog)页面, 查看更新历史
 
 # 设备端SDK的使用
 

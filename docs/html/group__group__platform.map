@@ -1,0 +1,7 @@
+<map id="platform" name="platform">
+<area shape="rect" id="node1" href="$group__group__platform__network.html" title="network" alt="" coords="123,5,191,32"/>
+<area shape="rect" id="node2" href="$group__group__platform__memory__manage.html" title="memory" alt="" coords="123,56,192,83"/>
+<area shape="rect" id="node3" href="$group__group__platform__dtls.html" title="dtls" alt="" coords="136,107,179,133"/>
+<area shape="rect" id="node5" href="$group__group__platform__other.html" title="other" alt="" coords="132,157,183,184"/>
+<area shape="rect" id="node6" href="$group__group__platform__mutex.html" title="mutex" alt="" coords="128,208,187,235"/>
+</map>
