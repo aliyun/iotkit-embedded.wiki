@@ -80,7 +80,7 @@
 
 对于未适配好硬件平台的情况, 对编译出目标平台的`libiot_sdk.a`, 需要经历如下几个步骤:
 
-- 在`src/configs/`目录下添加一个对应的配置文件
+- 在`src/configs/`目录下添加一个对应的配置文件, 文件名规范为`config.XXX.YYY`, 其中`XXX`部分就对应后面`src/platform/os/XXX`目录的HAL层代码
 - 在配置文件中, 至少要指定交叉编译器`OVERRIDE_CC`, 静态库压缩器`OVERRIDE_AR`, 以及编译选项`CONFIG_ENV_CFLAGS`等
 - 尝试编译SDK, 对可能出现的跨平台问题进行修正, 直到成功产生`libiot_sdk.a`
 - 最后, 您需要以任何编译方式, 产生目标架构的`libiot_platform.a`, 若平台未适配, 则这个库对应的源代码在SDK中并未包含, 需要您根据[SDK跨平台移植](https://help.aliyun.com/document_detail/56047.html)页面自行实现`HAL_*()`接口
@@ -187,7 +187,7 @@
     libiot_sdk.a
     libiot_tls.a
 
-这里, `libiot_sdk.a`文件就是编译好的物联网套件SDK, 已经是linux格式了, `libiot_tls.a`则是一个裁剪过的加解密库, 您可以选择使用它, 也可以选择使用平台自带的加解密库, 以减小最终固件的尺寸
+这里, `libiot_sdk.a`文件就是编译好的物联网套件SDK, 已经是ubuntu格式了, `libiot_tls.a`则是一个裁剪过的加解密库, 您可以选择使用它, 也可以选择使用平台自带的加解密库, 以减小最终固件的尺寸
 
     $ ls -1 output/release/include/
     exports
@@ -208,10 +208,10 @@
 
     $ cd src/platform/os/
     $ ls
-    linux  ubuntu  win7
-    src/platform/os$ cp -rf linux arm-linux
+    ubuntu  win7
+    src/platform/os$ cp -rf ubuntu arm-linux
     src/platform/os$ ls
-    arm-linux  linux  ubuntu  win7
+    arm-linux  ubuntu  win7
 
     src/platform/os$ tree -A arm-linux
     arm-linux
@@ -232,7 +232,7 @@
       7 CONFIG_sample =
       8 CONFIG_src/sdk-tests =
 
-可以看到在`CONFIG_src/platform =`这一行前添加了一个`#`符号, 代表这一行被注释掉了, 效果等同于被删掉
+可以看到在`CONFIG_src/platform =`这一行前添加了一个`#`符号, 代表这一行被注释掉了, 效果等同于被删掉, `src/platform`不会再被编译到
 
 #### 3. 尝试编译被复制的HAL层代码
 
@@ -305,7 +305,7 @@
       7 # CONFIG_sample =
       8 CONFIG_src/sdk-tests =
 
-可以看到在`CONFIG_sample =`这一行前添加了一个`#`符号, 代表这一行被注释掉了, 效果等同于被删掉
+可以看到在`CONFIG_sample =`这一行前添加了一个`#`符号, 代表这一行被注释掉了, 效果等同于被删掉, `sample`目录不会再被编译到
 
 #### 5. 重新载入配置文件, 编译可执行程序
 
@@ -347,12 +347,12 @@
     coap-example  http-example  mqtt-example  mqtt_rrpc-example  ota_mqtt-example  shadow-example
 
     $ file *
-    coap-example:      ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3
-    http-example:      ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3
-    mqtt-example:      ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3
-    mqtt_rrpc-example: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3
-    ota_mqtt-example:  ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3
-    shadow-example:    ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYSV), dynamically linked, interpreter /lib/ld-linux.so.3
+    coap-example:      ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYS) ...
+    http-example:      ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYS) ...
+    mqtt-example:      ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYS) ...
+    mqtt_rrpc-example: ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYS) ...
+    ota_mqtt-example:  ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYS) ...
+    shadow-example:    ELF 32-bit LSB executable, ARM, EABI5 version 1 (SYS) ...
 
 可以用`file`命令验证, 这些可执行程序确实是交叉编译到`arm-linux`架构上的
 
