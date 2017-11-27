@@ -187,7 +187,9 @@
     libiot_sdk.a
     libiot_tls.a
 
-这里, `libiot_sdk.a`文件就是编译好的物联网套件SDK, 已经是ubuntu格式了, `libiot_tls.a`则是一个裁剪过的加解密库, 您可以选择使用它, 也可以选择使用平台自带的加解密库, 以减小最终固件的尺寸
+这里, `libiot_sdk.a`文件就是编译好的物联网套件SDK, 已经是`ubuntu`格式了
+
+另外, `libiot_tls.a`是一个裁剪过的加解密库, 您可以选择使用它, 也可以选择使用平台自带的加解密库, 以减小最终固件的尺寸
 
     $ ls -1 output/release/include/
     exports
