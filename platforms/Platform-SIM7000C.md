@@ -71,7 +71,7 @@
 
 ## SDK移植
 - 进入IoT-SDK目录`src/import/mdm9206/example`，将`example/`下所有文件拷贝至SIM7000C开发包`src/app/src/iotkit`目录下
-- 将IoT-SDK目录`src/sdk-impl/`所有文件拷贝至SIM7000C开发包`src/app/inc/iotkit`目录下
+- 将IoT-SDK目录`src/sdk-impl/`及`src/import/mdm9206/include/`所有文件拷贝至SIM7000C开发包`src/app/inc/iotkit`目录下
 
         目录结构
         └── src
@@ -93,7 +93,11 @@
             │   │   │   ├── iot_export.h
             │   │   │   ├── iot_import.h
             │   │   │   ├── sdk-impl.c
-            │   │   │   └── sdk-impl_internal.h
+            │   │   │   ├── sdk-impl_internal.h
+            |   |   |   ├── qapi_ali_iot_txm_base.h
+            |   |   |   ├── qapi_txm_base.h
+            |   |   |   ├── qapi_ali_iot.h
+            |   |   |   └── txm_module.h 
             │   └── src
             │          ├── iotkit
             │          │   ├── iotkit_demo.c
@@ -120,6 +124,9 @@
 
 - 将`IoT-SDK`生成的`libiot_sdk.a`拷贝至二次开发包`libs/`目录下
 - 根据实际环境修改脚本`iot_build.sh`,配置`Local_lincense`及`TOOLCHAIN_PATH`，可参考[ReadMe](https://github.com/SIMComHub/SIM7000C_DAM_demo)
+- `iot_build.sh`脚本`export DAM_CPPFLAGS`增加宏`-DSIM7000C_DAM`
+
+                export DAM_CPPFLAGS="-DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -DSIM7000C_DAM"
 - 环境配置完成，执行编译脚本`./iot_build.sh`
 	
 		Application RO base selected = 0x42000000
@@ -127,10 +134,10 @@
 		Compiling CustApp application
 		+ [ ! -d ./src/app/build ]
 		+ [ ! -d ./bin ]
-		+ /usr/local/ARM_Compiler_5.06u5/bin/armcc -E -g -DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -O1 --diag_suppress=9931 --diag_error=warning --cpu=Cortex-A7 --protect_stack --arm_only --apcs=/interwork ./src/txm_module_preamble.S
-		+ /usr/local/ARM_Compiler_5.06u5/bin/armcc -g -c -DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -O1 --diag_suppress=9931 --diag_error=warning --cpu=Cortex-A7 --protect_stack --arm_only --apcs=/interwork txm_module_preamble_pp.S -o ./src/app/build/txm_module_preamble.o
+		+ /usr/local/ARM_Compiler_5.06u5/bin/armcc -E -g -DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -DSIM7000C_DAM -O1 --diag_suppress=9931 --diag_error=warning --cpu=Cortex-A7 --protect_stack --arm_only --apcs=/interwork ./src/txm_module_preamble.S
+		+ /usr/local/ARM_Compiler_5.06u5/bin/armcc -g -c -DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -DSIM7000C_DAM -O1 --diag_suppress=9931 --diag_error=warning --cpu=Cortex-A7 --protect_stack --arm_only --apcs=/interwork txm_module_preamble_pp.S -o ./src/app/build/txm_module_preamble.o
 		+ rm txm_module_preamble_pp.S
-		+ /usr/local/ARM_Compiler_5.06u5/bin/armcc -g -c -DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -O1 --diag_suppress=9931 --diag_error=warning --cpu=Cortex-A7 --protect_stack --arm_only --apcs=/interwork -DTARGET_THREADX -D__SIMCOM_DAM__ -I ./include -I ./include/threadx_api -I ./include/qapi -I ./src/app/inc -I ./src/app/inc/iotkit ./src/app/src/pal_module.c ./src/app/src/psm_demo.c ./src/app/src/qcli_module.c ./src/app/src/iotkit/iotkit_demo.c ./src/app/src/iotkit/iotkit_hal.c
+		+ /usr/local/ARM_Compiler_5.06u5/bin/armcc -g -c -DT_ARM -D__RVCT__ -D_ARM_ASM_ -DQAPI_TXM_MODULE -DTXM_MODULE -DTX_DAM_QC_CUSTOMIZATIONS -DTX_ENABLE_PROFILING -DTX_ENABLE_EVENT_TRACE -DTX_DISABLE_NOTIFY_CALLBACKS -DTX_DAM_QC_CUSTOMIZATIONS -DSIM7000C_DAM -O1 --diag_suppress=9931 --diag_error=warning --cpu=Cortex-A7 --protect_stack --arm_only --apcs=/interwork -DTARGET_THREADX -D__SIMCOM_DAM__ -I ./include -I ./include/threadx_api -I ./include/qapi -I ./src/app/inc -I ./src/app/inc/iotkit ./src/app/src/pal_module.c ./src/app/src/psm_demo.c ./src/app/src/qcli_module.c ./src/app/src/iotkit/iotkit_demo.c ./src/app/src/iotkit/iotkit_hal.c
 		+ mv iotkit_demo.o iotkit_hal.o pal_module.o psm_demo.o qcli_module.o ./src/app/build
 		+ echo Linking CustApp application
 		Linking CustApp application
