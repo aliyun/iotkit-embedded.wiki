@@ -1,9 +1,0 @@
-<map id="api" name="api">
-<area shape="rect" id="node1" href="$group__group__api__ota.html" title="ota" alt="" coords="107,5,147,32"/>
-<area shape="rect" id="node2" href="$group__group__shadow.html" title="shadow" alt="" coords="94,56,161,83"/>
-<area shape="rect" id="node3" href="$group__group__api__mqtt.html" title="mqtt" alt="" coords="103,107,151,133"/>
-<area shape="rect" id="node4" href="$group__group__api__log.html" title="log" alt="" coords="108,157,147,184"/>
-<area shape="rect" id="node5" href="$group__group__api__conninfo.html" title="conninfo" alt="" coords="92,208,163,235"/>
-<area shape="rect" id="node7" href="$group__group__api__coap.html" title="coap" alt="" coords="102,259,153,285"/>
-<area shape="rect" id="node8" href="$group__group__api__http.html" title="http" alt="" coords="105,309,149,336"/>
-</map>
