@@ -39,6 +39,8 @@
 
 以[芯讯通无线科技](https://market.aliyun.com/store/2962046-0.html)出品, 基于高通`MDM9206`芯片的`NBIoT/GPRS`解决方案[SIM7000C](https://market.aliyun.com/products/201200001/cmgj022417.html)开发板为例
 
+    $ cp -f doc/config.mdm9206.sim7000c src/configs/
+
     $ make reconfig
     SELECT A CONFIGURATION:
 
