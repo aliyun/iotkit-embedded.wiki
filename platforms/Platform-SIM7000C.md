@@ -34,6 +34,10 @@
         Usage:         armcc [options] file1 file2 ... filen
         Main options:
 
+- 接着新增对应的配置文件
+
+        $ cp -vf doc/config.mdm9206.sim7000c src/configs
+
 - 然后运行`make reconfig`命令选择`config.mdm9206.sim7000c`配置文件并编译 
 
 		SELECT A CONFIGURATION:
