@@ -16,4 +16,14 @@
 
 4.  IOT_DumpMemoryStats    调试函数, 打印内存的使用统计情况, 入参为1-5, 数字越大, 打印越详细
 ```
-### 2. 在
+### 2. 在mqtt-example测试时会出现subscribe timeout的情况，如何修改：
+* 请在mqtt-example中调用IOT_MQTT_Subscribe 之后立刻调用IOT_MQTT_Yield去尝试接收SUBACK，而不是在最后面再调用IOT_MQTT_Yield，有可能这个时候已经超过command timeout了还没有去尝试接收SUBACK导致subscribe超时。
+
+### 3. IOT_MQTT_Yield的作用
+* IOT_MQTT_Yield的作用是尝试接收数据，因此在需要接收数据时(subscribe 和 unsubscribe之后，publish QoS1和QoS2 之后，以及希望收到publish 数据时)都需要主动调用该函数。
+
+### 4. IOT_MQTT_Yield参数timeout的意义
+* IOT_MQTT_Yield会block住timeout的时间去尝试接收数据，直到timeout才会退出。
+
+### 5. IOT_MQTT_Yield与HAL_SleepMs的区别
+* IOT_MQTT_Yield与HAL_SleepMs都是阻塞一段时间，但是IOT_MQTT_Yield实质是去读取数据，而HAL_SleepMs则是系统什么也不做等待timeout。
