@@ -6,7 +6,7 @@
 
 ## 运行相关
 ### 如何打开 SDK 日志
-请在需要打开日志的地方调用IOT_OpenLog开始打印log，具体说明如下：
+* 请在需要打开日志的地方调用IOT_OpenLog开始打印log，具体说明如下：
 ```
 1.  IOT_OpenLog            开始打印日志信息(log), 接受一个const char *为入参, 表示模块名字
 
