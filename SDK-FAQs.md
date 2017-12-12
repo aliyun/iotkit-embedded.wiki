@@ -31,4 +31,4 @@
 * IOT_MQTT_Yield与HAL_SleepMs都是阻塞一段时间，但是IOT_MQTT_Yield实质是去读取数据，而HAL_SleepMs则是系统什么也不做等待timeout。
 
 ### 6. 按照阿里云物联网套件开快速开始-设备端快速接入操作，但是设备上线后自动为离线状态。
-* example 的代码在最后会调用IOT_MQTT_Disconnect，设备最后会变成离线状态。如果希望设备一直处于上线状态，请去掉disconnect的部分。
+* example 的代码在最后会调用IOT_MQTT_Destroy，设备最后会变成离线状态。如果希望设备一直处于上线状态，请去掉IOT_MQTT_Destroy的部分。
