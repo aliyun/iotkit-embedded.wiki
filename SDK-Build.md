@@ -368,3 +368,20 @@
 - 如果样例程序运行有问题, 则需要再重点修改调试下`src/platform/arm-linux`部分的HAL层代码, 因为这些代码是我们从`Ubuntu`主机部分复制的, 完全可能并不适合`arm-linux`
 
 如此反复直到确保`libiot_platform.a`的开发没问题为止
+
+# 常见编译错误
+
+D08YK8S
+Werror问题
+/home/kido/Project/Test/Code/iotkit-embedded-master/src/cmp/Link-CMP/src/iotx_cmp_common.c:61:19: error: ‘string_TIMESTAMP’ defined but not used [-Werror=unused-const-variable=]
+ static const char string_TIMESTAMP[] CMP_READ_ONLY = "2524608000000";
+                   ^~~~~~~~~~~~~~~~
+
+CT8ZKGT    
+lrt   问题     
+按照物联网套件 linux环境下 SDK编译 iotkit-embedded 错误 提示如下，/home/luck7box/iotkit-embedded/.O/usr/lib/libiot_platform.a(HAL_OS_linux.o): In function `HAL_UptimeMs': /home/luck7box/iotkit-embedded/src/platform/os/ubuntu/HAL_OS_linux.c:116: undefined reference to `clock_gettime' collect2: ld returned 1 exit status make[3]: *** [mqtt-example] Error 1 make[2]: *** [mqtt-example] Error 2 make[1]: *** [sample] Error 2 make: *** [sub-mods] Error 2 
+
+4P93K36
+下载代码问题
+关于C-SDK：
+您好！我使用教程推荐的unbutu 16.04版本（在教程给出的链接下下载的）编译C-SDK时出现 缺失“mbedtls/ssl.h"错误提示
