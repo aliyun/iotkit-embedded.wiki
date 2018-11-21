@@ -1,9 +1,15 @@
+# <a name="目录">目录</a>
 + [MQTT站点配置](#MQTT站点配置)
 + [例程讲解](#例程讲解)
 + [MQTT功能API](#MQTT功能API)
 + [需要实现的HAL接口](#需要实现的HAL接口)
 
-# MQTT站点配置
++ [MQTT站点配置](#MQTT站点配置)
++ [例程讲解](#例程讲解)
++ [MQTT功能API](#MQTT功能API)
++ [需要实现的HAL接口](#需要实现的HAL接口)
+
+# <a name="MQTT站点配置">MQTT站点配置</a>
 在使用阿里云物联网套件连接阿里云时, 可指定MQTT连接的服务器站点, 配置方法如下:
 
 ---
@@ -82,7 +88,7 @@ GLOBAL_DEFINES += SUPPORT_SINGAPORE_DOMAIN ALIOT_DEBUG IOTX_DEBUG USE_LPTHREAD H
 然后重新编译固件烧录即可
 
 
-# 例程讲解
+# <a name="例程讲解">例程讲解</a>
 
 > 现对照 `examples/mqtt/mqtt-example.c` 例程分步骤讲解如何使用这几个API实现MQTT上云功能
 
@@ -214,7 +220,7 @@ GLOBAL_DEFINES += SUPPORT_SINGAPORE_DOMAIN ALIOT_DEBUG IOTX_DEBUG USE_LPTHREAD H
     IOT_MQTT_Destroy(&pclient);
 ```
 
-# MQTT功能API
+# <a name="MQTT功能API">MQTT功能API</a>
 
 | 函数名                                                                                                                                                      | 说明
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------
@@ -231,7 +237,7 @@ GLOBAL_DEFINES += SUPPORT_SINGAPORE_DOMAIN ALIOT_DEBUG IOTX_DEBUG USE_LPTHREAD H
 
 
 
-# 需要实现的HAL接口
+# <a name="需要实现的HAL接口">需要实现的HAL接口</a>
 **以下函数为可选实现, 如果希望SDK提供MQTT通道功能, 则需要用户对接**
 
 | 函数名                                                                                                                                      | 说明

@@ -1,4 +1,9 @@
-# 例程讲解
+# <a name="目录">目录</a>
++ [例程讲解](#例程讲解)
++ [HTTP功能API](#HTTP功能API)
++ [需要实现的HAL](#需要实现的HAL)
+
+# <a name="例程讲解">例程讲解</a>
 HTTP只适用于设备端向上报属性和事件的场景, 如果产品需要支持服务, 那么不应该选择HTTP
 当前SDK中默认都是开启了TLS功能, 因此下文的部分说明中用到了HTTPS来表示HTTP+TLS
 
@@ -74,7 +79,7 @@ HTTP只适用于设备端向上报属性和事件的场景, 如果产品需要�
     IOT_CloseLog();
  ```
 
-# HTTP功能API
+# <a name="HTTP功能API">HTTP功能API</a>
 ---
 | 函数名                                                  | 说明
 |---------------------------------------------------------|-------------------------------------------------------------
@@ -85,7 +90,7 @@ HTTP只适用于设备端向上报属性和事件的场景, 如果产品需要�
 | [IOT_HTTP_Disconnect](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/HTTP_Provides#IOT_HTTP_Disconnect)             | Https会话阶段, 关闭HTTP层面的连接, 但是仍然保持TLS层面的连接
 
 
-# 需要实现的HAL
+# <a name="需要实现的HAL">需要实现的HAL</a>
 | 函数名                                      | 说明
 |---------------------------------------------|-------------------------------------------------------------------------
 | HAL_SSL_Destroy        | 销毁一个TLS连接, 用于MQTT功能, HTTPS功能

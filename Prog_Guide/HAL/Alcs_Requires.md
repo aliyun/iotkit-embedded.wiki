@@ -1,7 +1,17 @@
-# 本地通信相关HAL接口详解
+# <a name="目录">目录</a>
++ [本地通信相关HAL接口详解](#本地通信相关HAL接口详解)
+    * [HAL_UDP_bindtodevice](#HAL_UDP_bindtodevice)
+    * [HAL_UDP_close](#HAL_UDP_close)
+    * [HAL_UDP_close_without_connect](#HAL_UDP_close_without_connect)
+    * [HAL_UDP_create_without_connect](#HAL_UDP_create_without_connect)
+    * [HAL_UDP_joinmulticast](#HAL_UDP_joinmulticast)
+    * [HAL_UDP_recvfrom](#HAL_UDP_recvfrom)
+    * [HAL_UDP_sendto](#HAL_UDP_sendto)
+
+# <a name="本地通信相关HAL接口详解">本地通信相关HAL接口详解</a>
 
 
-## HAL_UDP_bindtodevice
+## <a name="HAL_UDP_bindtodevice">HAL_UDP_bindtodevice</a>
 
 原型
 ---
@@ -30,7 +40,7 @@ int HAL_UDP_bindtodevice(_IN_ intptr_t fd,
 
 -----
 
-## HAL_UDP_close
+## <a name="HAL_UDP_close">HAL_UDP_close</a>
 
 原型
 ---
@@ -54,7 +64,7 @@ void
 
 -----
 
-## HAL_UDP_close_without_connect
+## <a name="HAL_UDP_close_without_connect">HAL_UDP_close_without_connect</a>
 
 原型
 ---
@@ -81,7 +91,7 @@ int HAL_UDP_close_without_connect(_IN_ intptr_t sockfd);
 
 -----
 
-## HAL_UDP_create_without_connect
+## <a name="HAL_UDP_create_without_connect">HAL_UDP_create_without_connect</a>
 
 原型
 ---
@@ -109,7 +119,7 @@ intptr_t HAL_UDP_create_without_connect(_IN_ const char *host, _IN_ unsigned sho
 
 -----
 
-## HAL_UDP_joinmulticast
+## <a name="HAL_UDP_joinmulticast">HAL_UDP_joinmulticast</a>
 
 原型
 ---
@@ -139,7 +149,7 @@ int HAL_UDP_joinmulticast(_IN_ intptr_t sockfd,
 -----
 
 
-## HAL_UDP_recvfrom
+## <a name="HAL_UDP_recvfrom">HAL_UDP_recvfrom</a>
 
 原型
 ---
@@ -176,7 +186,7 @@ int HAL_UDP_recvfrom(_IN_ intptr_t sockfd,
 -----
 
 
-## HAL_UDP_sendto
+## <a name="HAL_UDP_sendto">HAL_UDP_sendto</a>
 
 原型
 ---

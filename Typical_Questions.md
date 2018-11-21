@@ -1,18 +1,49 @@
+# <a name="目录">目录</a>
++ [附录B 典型咨询问题](#附录B 典型咨询问题)
+    * [B.1 基础问题](#B.1 基础问题)
+        - [获取技术支持](#获取技术支持)
+        - [信息安全](#信息安全)
+        - [使用限制](#使用限制)
+    * [B.2 移植阶段问题](#B.2 移植阶段问题)
+    * [B.3 编译阶段问题](#B.3 编译阶段问题)
+    * [B.4 错误码自查](#B.4 错误码自查)
+        - [TLS/SSL连接错误](#TLS/SSL连接错误)
+        - [MQTT连接错误](#MQTT连接错误)
+    * [B.5 MQTT上云问题](#B.5 MQTT上云问题)
+        - [心跳和重连](#心跳和重连)
+        - [关于 IOT_MQTT_Yield](#关于 IOT_MQTT_Yield)
+        - [订阅相关](#订阅相关)
+        - [发布相关](#发布相关)
+    * [B.6 高级版问题](#B.6 高级版问题)
+    * [B.7 云端/协议问题](#B.7 云端/协议问题)
+    * [B.8 本地通信问题](#B.8 本地通信问题)
+    * [B.9 WiFi配网问题](#B.9 WiFi配网问题)
+    * [B.10 CoAP上云问题](#B.10 CoAP上云问题)
+        - [为什么有时认证会超时失败](#为什么有时认证会超时失败)
+        - [认证连接的地址](#认证连接的地址)
+        - [报文上行](#报文上行)
+        - [关于 IOT_CoAP_Yield](#关于 IOT_CoAP_Yield)
+    * [B.11 HTTP上云问题](#B.11 HTTP上云问题)
+        - [认证连接](#认证连接)
+    * [B.12 TLS连接问题](#B.12 TLS连接问题)
+        - [设备端TLS密码算法](#设备端TLS密码算法)
+        - [云端TLS密码算法](#云端TLS密码算法)
 
-# 附录B 典型咨询问题
-## B.1 基础问题
-### 获取技术支持
+
+# <a name="附录B 典型咨询问题">附录B 典型咨询问题</a>
+## <a name="B.1 基础问题">B.1 基础问题</a>
+### <a name="获取技术支持">获取技术支持</a>
 
 如果您在使用官方SDK的过程中遇到问题, 通过本文档又难以自查, 可通过 [工单系统](https://selfservice.console.aliyun.com/ticket/createIndex) 链接提工单, 会有专业的技术支持团队为您服务
 ---
 *注: 工单系统是使用SDK的客户除本文档外获取技术支持的统一入口, 请勿尝试其它途径*
 
-### 信息安全
+### <a name="信息安全">信息安全</a>
 使用C-SDK连接物联网平台, 传输的安全性怎么保证
 ---
 设备和服务端之间的链路可以通过TLS加密的, 并且使用 productKey/deviceName/deviceSecret 这一组设备相关的信息进行认证, 任何一个环节鉴权失败都会导致连接无法建立
 
-### 使用限制
+### <a name="使用限制">使用限制</a>
 **更多产品使用上的限制边界, 以 [官网限制说明页面](https://help.aliyun.com/document_detail/30527.html) 为准**
 
 一组设备标识支持多个设备登录吗
@@ -33,14 +64,14 @@ Topic订阅设备超过1000怎么处理
 ---
 这代表设备被限流了, 单个设备数据上报的上限在 QoS0 下为30条每秒, 在 QoS1 下为10条每秒, 下行接收限制为50条每秒
 
-## B.2 移植阶段问题
+## <a name="B.2 移植阶段问题">B.2 移植阶段问题</a>
 
-## B.3 编译阶段问题
+## <a name="B.3 编译阶段问题">B.3 编译阶段问题</a>
 
-## B.4 错误码自查
+## <a name="B.4 错误码自查">B.4 错误码自查</a>
 
-### TLS/SSL连接错误
-#### -0x7880/-30848/MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY
+### <a name="TLS/SSL连接错误">TLS/SSL连接错误</a>
+#### <a name="-0x7880/-30848/MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY">-0x7880/-30848/MBEDTLS_ERR_SSL_PEER_CLOSE_NOTIFY</a>
 解释
 ---
 云端把SSL连接断开了: `The peer notified us that the connection is going to be closed`
@@ -56,7 +87,7 @@ Topic订阅设备超过1000怎么处理
 - 如果一次都不能连接成功, 可以考虑是不是大小端字节序不匹配
     * 目前C-SDK 默认是适配小端设备, 如果需在大端硬件上工作, 请添加全局编译选项 `REVERSED`
 
-#### -0x7800/-30720/MBEDTLS_ERR_SSL_PEER_VERIFY_FAILED
+#### <a name="-0x7800/-30720/MBEDTLS_ERR_SSL_PEER_VERIFY_FAILED">-0x7800/-30720/MBEDTLS_ERR_SSL_PEER_VERIFY_FAILED</a>
 解释
 ---
 认证错误: `Verification of our peer failed`
@@ -68,7 +99,7 @@ Topic订阅设备超过1000怎么处理
 + 日常环境SSL域名校验错误
     * 如果出错时, 连接的是日常环境, 则考虑日常不支持SSL域名校验, 请将 `FORCE_SSL_VERIFY` 的编译选项定义去掉
 
-#### -0x7200/-29184/MBEDTLS_ERR_SSL_INVALID_RECORD
+#### <a name="-0x7200/-29184/MBEDTLS_ERR_SSL_INVALID_RECORD">-0x7200/-29184/MBEDTLS_ERR_SSL_INVALID_RECORD</a>
 解释
 ---
 收到非法数据: `An invalid SSL record was received`
@@ -81,7 +112,7 @@ Topic订阅设备超过1000怎么处理
     * 可调整 `MBEDTLS_SSL_MAX_CONTENT_LEN` 的值, 重新编译再试
     * `MBEDTLS_SSL_MAX_CONTENT_LEN` 的值, 目前已知最小不能小于 `4096`
 
-#### -0x2700/-9984/MBEDTLS_ERR_X509_CERT_VERIFY_FAILED
+#### <a name="-0x2700/-9984/MBEDTLS_ERR_X509_CERT_VERIFY_FAILED">-0x2700/-9984/MBEDTLS_ERR_X509_CERT_VERIFY_FAILED</a>
 解释
 ---
 证书错误: `Certificate verification failed, e.g. CRL, CA or signature check failed`
@@ -93,7 +124,7 @@ Topic订阅设备超过1000怎么处理
 + 时钟不对
     * 确认系统时间是否准确, 系统时间不对(比如默认的1970-01-01), 也会导致证书校验失败
 
-#### -0x0052/-82/MBEDTLS_ERR_NET_UNKNOWN_HOST
+#### <a name="-0x0052/-82/MBEDTLS_ERR_NET_UNKNOWN_HOST">-0x0052/-82/MBEDTLS_ERR_NET_UNKNOWN_HOST</a>
 解释
 ---
 DNS域名解析错误: `Failed to get an IP address for the given hostname`
@@ -103,7 +134,7 @@ DNS域名解析错误: `Failed to get an IP address for the given hostname`
 + 大概率是设备端当前网络故障, 无法访问公网
     * 如果是WiFi设备, 检查其和路由器/热点之间的连接状况, 以及上联路由器是否可以正常访问公网
 
-#### -0x0044/-68/MBEDTLS_ERR_NET_CONNECT_FAILED
+#### <a name="-0x0044/-68/MBEDTLS_ERR_NET_CONNECT_FAILED">-0x0044/-68/MBEDTLS_ERR_NET_CONNECT_FAILED</a>
 解释
 ---
 socket连接失败: `The connection to the given server / port failed`
@@ -113,7 +144,7 @@ socket连接失败: `The connection to the given server / port failed`
 - TCP连接失败
     * 请确认连接的目标IP地址/域名, 以及端口号是否正确
 
-#### -0x0043/-67/MBEDTLS_ERR_NET_BUFFER_TOO_SMALL
+#### <a name="-0x0043/-67/MBEDTLS_ERR_NET_BUFFER_TOO_SMALL">-0x0043/-67/MBEDTLS_ERR_NET_BUFFER_TOO_SMALL</a>
 解释
 ---
 SSL报文缓冲区过短: `Buffer is too small to hold the data`
@@ -124,7 +155,7 @@ SSL报文缓冲区过短: `Buffer is too small to hold the data`
     * 可调整 `MBEDTLS_SSL_MAX_CONTENT_LEN` 的值, 重新编译再试
     * `MBEDTLS_SSL_MAX_CONTENT_LEN` 的值, 目前已知最小不能小于 `4096`
 
-#### -0x0042/-66/MBEDTLS_ERR_NET_SOCKET_FAILED
+#### <a name="-0x0042/-66/MBEDTLS_ERR_NET_SOCKET_FAILED">-0x0042/-66/MBEDTLS_ERR_NET_SOCKET_FAILED</a>
 解释
 ---
 创建socket失败: `Failed to open a socket`
@@ -135,8 +166,8 @@ SSL报文缓冲区过短: `Buffer is too small to hold the data`
     * 检查当前的流程是否有socket的泄漏, 有些socket使用完后没有close
     * 如果流程正常, 确需同时建立多个socket, 请调整socket的个数上限
 
-### MQTT连接错误
-#### -35/MQTT_CONNACK_BAD_USERDATA_ERROR
+### <a name="MQTT连接错误">MQTT连接错误</a>
+#### <a name="-35/MQTT_CONNACK_BAD_USERDATA_ERROR">-35/MQTT_CONNACK_BAD_USERDATA_ERROR</a>
 解释
 ---
 发起MQTT协议中的Connect操作失败: `Connect request failed with the server returning a bad userdata error`
@@ -150,7 +181,7 @@ SSL报文缓冲区过短: `Buffer is too small to hold the data`
 + 设备三元组被禁用
     * 若经检查确系禁用, 请在控制台或是使用服务端相应API解除禁用
 
-#### -37/MQTT_CONNACK_IDENTIFIER_REJECTED_ERROR
+#### <a name="-37/MQTT_CONNACK_IDENTIFIER_REJECTED_ERROR">-37/MQTT_CONNACK_IDENTIFIER_REJECTED_ERROR</a>
 解释
 ---
 云端认为设备权限不足而拒绝设备端的连接请求: `CONNACK` 报文中的错误码是 `2`
@@ -160,7 +191,7 @@ SSL报文缓冲区过短: `Buffer is too small to hold the data`
 + MQTT的Connect报文参数中, clientId的上报内容和协议预期不符, 这通常发生在不使用官方SDK而使用第三方MQTT自行对接时
 + 建议检查在控制台创建当前设备三元组的账号, 是否有权限, 如是否有发生欠费等
 
-#### -42/MQTT_PUSH_TO_LIST_ERROR
+#### <a name="-42/MQTT_PUSH_TO_LIST_ERROR">-42/MQTT_PUSH_TO_LIST_ERROR</a>
 解释
 ---
 订阅或是发布(QoS1)太多太快, 导致SDK内部队列满了而出错
@@ -173,7 +204,7 @@ SSL报文缓冲区过短: `Buffer is too small to hold the data`
     * 可以考虑使用QoS0来发布
     * 可以考虑调整 `IOTX_MC_REPUB_NUM_MAX` 的值
 
-## B.5 MQTT上云问题
+## <a name="B.5 MQTT上云问题">B.5 MQTT上云问题</a>
 
 MQTT云端服务器IP地址和端口号
 ---
@@ -223,7 +254,7 @@ mqtt-example 例程本身的逻辑是发送一次消息后会自动退出
 
 可以参考 examples 目录下, mqtt-example.c 里面的 while 循环部分
 
-### 心跳和重连
+### <a name="心跳和重连">心跳和重连</a>
 心跳的时间间隔如何设置
 ---
 在 [IOT_MQTT_Construct](#IOT_MQTT_Construct) 的入参中可以设置 `keepalive_interval_ms` 的值, C-SDK用这个值作为心跳间隔时间
@@ -246,7 +277,7 @@ C-SDK 的重连动作是内部触发, 无需用户显式干预. 对于使用基�
 
 相邻的两次重连之间的间隔时间是指数退避+随机数的关系, 比如间隔1s+随机秒数, 间隔2s+随机秒数, 间隔4s+随机秒数, 间隔8s+随机秒数... 直到间隔达到了间隔上限(默认60s)
 
-### 关于 IOT_MQTT_Yield
+### <a name="关于 IOT_MQTT_Yield">关于 IOT_MQTT_Yield</a>
 IOT_MQTT_Yield 的作用
 ---
 [IOT_MQTT_Yield](#IOT_MQTT_Yield) 的作用主要是给SDK机会去尝试从网络上接收数据
@@ -263,7 +294,7 @@ IOT_MQTT_Yield 与 HAL_SleepMs 的区别
 
 而 [HAL_SleepMs](#HAL_SleepMs) 则是什么也不做, 单纯等待入参指定的时间间隔过去后返回
 
-### 订阅相关
+### <a name="订阅相关">订阅相关</a>
 如果订阅了多个topic, 调用一次IOT_MQTT_Yield, 可能接收到多个topic的消息吗
 ---
 调用一次 [IOT_MQTT_Yield](#IOT_MQTT_Yield), 如果多个topic都被订阅成功并且都有数据下发, 则可以一次性接收到来自多个topic的消息
@@ -275,7 +306,7 @@ IOT_MQTT_Yield 与 HAL_SleepMs 的区别
 + 超时的事件会通过 [IOT_MQTT_Construct](#IOT_MQTT_Construct) 入参中设置的 `event_handle` 回调函数通知到用户
 + 在调用 [IOT_MQTT_Subscribe](#IOT_MQTT_Subscribe) 之后, 需要尽快执行 [IOT_MQTT_Construct](#IOT_MQTT_Construct) 以接收SUBACK, 请勿使用 [HAL_SleepMs](#HAL_SleepMs)
 
-### 发布相关
+### <a name="发布相关">发布相关</a>
 发布(Publish)的消息最长是多少, 超过会怎么样
 ---
 + C-SDK的代码上来说, MQTT的消息报文长度, 受限于 [IOT_MQTT_Construct](#IOT_MQTT_Construct) 入参中 `write_buf` 和 `read_buf` 的大小
@@ -288,9 +319,9 @@ IOT_MQTT_Yield 与 HAL_SleepMs 的区别
 
 需要客户根据应用场景制定自己的协议, 然后以JSON格式或其它格式, 放到pub消息载体里面传给服务端
 
-## B.6 高级版问题
+## <a name="B.6 高级版问题">B.6 高级版问题</a>
 
-## B.7 云端/协议问题
+## <a name="B.7 云端/协议问题">B.7 云端/协议问题</a>
 物联网平台云端是否一有消息就立刻推送给订阅的设备而不做保存
 ---
 消息一到达云端, 就会分发给不同的设备订阅者, 云端服务器不进行保存, 目前不支持 MQTT 协议中的 will 和 retain 特性
@@ -301,13 +332,13 @@ MQTT长连接时, 云端如何侦测到设备离线的
 
 如果在约定的心跳间隔过去之后, 最多再等5秒钟, 若还是没有收到 MQTT ping request, 则认为设备离线
 
-## B.8 本地通信问题
+## <a name="B.8 本地通信问题">B.8 本地通信问题</a>
 
-## B.9 WiFi配网问题
+## <a name="B.9 WiFi配网问题">B.9 WiFi配网问题</a>
 
-## B.10 CoAP上云问题
+## <a name="B.10 CoAP上云问题">B.10 CoAP上云问题</a>
 
-### 为什么有时认证会超时失败
+### <a name="为什么有时认证会超时失败">为什么有时认证会超时失败</a>
 认证超时失败, 目前总结下来分为下述两种情况
 
 连接失败的时候, ssl->state为MBEDTLS_SSL_SERVER_CHANGE_CIPHER_SPEC的情况
@@ -324,7 +355,7 @@ MQTT长连接时, 云端如何侦测到设备离线的
 ![image](<https://linkkit-export.oss-cn-shanghai.aliyuncs.com/handshak_over.jpg>)
 
 
-### 认证连接的地址
+### <a name="认证连接的地址">认证连接的地址</a>
 CoAP上云连接的云端URI是什么
 ---
 + 在调用 [IOT_CoAP_Init](#IOT_CoAP_Init) 的时候, 可以设置其参数 `iotx_coap_config_t` 里面的 `p_url`
@@ -334,19 +365,19 @@ CoAP上云连接的云端URI是什么
 
 + 其中 `%s` 是使用 `p_devinfo` 里面的 `product_key`, 所以请确保在初始化 `iotx_coap_config_t` 的时候一定要对 `p_devinfo` 赋值
 
-### 报文上行
+### <a name="报文上行">报文上行</a>
 IOT_CoAP_SendMessage 发送的消息必须是JSON格式吗, 如果不是JSON会出现什么错误
 ---
 + 目前, 除了支持JSON格式外, 也可以支持CBOR格式
 + 因为是与云端通信, 需要使用指定格式, 否则可能会出现无法解析的问题
 
-### 关于 IOT_CoAP_Yield
+### <a name="关于 IOT_CoAP_Yield">关于 IOT_CoAP_Yield</a>
 如何设置 IOT_CoAP_Yield 处理结果最大等待时间
 ---
 目前默认设置是2000ms, 可以修改 `COAP_WAIT_TIME_MS` 这个宏进行调整
 
-## B.11 HTTP上云问题
-### 认证连接
+## <a name="B.11 HTTP上云问题">B.11 HTTP上云问题</a>
+### <a name="认证连接">认证连接</a>
 HTTPS进行设备认证时, Server会返回的错误码及其含义
 ---
 + **10000:** common error(未知错误)
@@ -361,12 +392,12 @@ HTTPS进行设备认证时, Server会返回的错误码及其含义
     + 服务器认为鉴权参数是不合法的, 鉴权失败
     + 解决方法: 检查`IOTX_PRODUCT_KEY`, `IOTX_DEVICE_NAME`, `IOTX_DEVICE_SECRET`, `IOTX_DEVICE_ID`是不是从控制台获得的正确参数
 
-## B.12 TLS连接问题
-### 设备端TLS密码算法
+## <a name="B.12 TLS连接问题">B.12 TLS连接问题</a>
+### <a name="设备端TLS密码算法">设备端TLS密码算法</a>
 
 目前C-SDK连接云端用到的默认TLS算法是: **`TLS-RSA-WITH-AES-256-CBC-SHA256`**
 
-### 云端TLS密码算法
+### <a name="云端TLS密码算法">云端TLS密码算法</a>
 
 目前阿里云IoT平台支持的TLS算法清单如下:
 

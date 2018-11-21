@@ -1,7 +1,23 @@
+# <a name="目录">目录</a>
++ [第六章 HAL说明](#第六章 HAL说明)
+    * [6.1 设备端C-SDK分层](#6.1 设备端C-SDK分层)
+    * [6.2 HAL层接口列表](#6.2 HAL层接口列表)
+        - [全部接口列表](#全部接口列表)
+        - [基础相关](#基础相关)
+        - [多线程相关](#多线程相关)
+        - [MQTT和HTTP通道功能相关](#MQTT和HTTP通道功能相关)
+        - [CoAP通道功能相关](#CoAP通道功能相关)
+        - [本地通信功能相关](#本地通信功能相关)
+        - [设备信息设置与获取相关](#设备信息设置与获取相关)
+        - [OTA功能相关](#OTA功能相关)
+        - [本地定时任务功能相关](#本地定时任务功能相关)
+        - [WIFI配网功能相关](#WIFI配网功能相关)
+    * [6.3 HAL层接口详解](#6.3 HAL层接口详解)
 
-# 第六章 HAL说明
 
-## 6.1 设备端C-SDK分层
+# <a name="第六章 HAL说明">第六章 HAL说明</a>
+
+## <a name="6.1 设备端C-SDK分层">6.1 设备端C-SDK分层</a>
 
         +---------------------------+
         |                           |
@@ -57,8 +73,8 @@
 + 这些`include/imports`目录下的子文件, 都被`include/iot_import.h`包含
 + 这个部分的函数声明, 对应在`src/ref-impl/hal/os/ubuntu/`有提供一份`Ubuntu`桌面系统上的参考实现, 会被编译成`output/release/lib/libiot_hal.a`
 
-## 6.2 HAL层接口列表
-### 全部接口列表
+## <a name="6.2 HAL层接口列表">6.2 HAL层接口列表</a>
+### <a name="全部接口列表">全部接口列表</a>
 以下命令可以列出所有跨平台移植时需要实现的HAL层接口
 
     include$ grep -ro "HAL_[_A-Za-z0-9]*(" *|awk -F':' '{ print $NF }'|awk '{ print $NF }'|sed 's!(!!g'|sort -u|awk '{ printf("%03d  %s\n", NR, $0); }'
@@ -205,7 +221,7 @@
 
 以下是这些函数的一些简要说明表格, 若需要获取更多函数的详细信息, 请访问章节[HAL层接口详解](#HAL层接口详解), 或者查阅代码中的注释
 
-### 基础相关
+### <a name="基础相关">基础相关</a>
 **以下函数为必选实现, 无论使用SDK中的什么功能, 都需要用户对接**
 
 | 函数名                                  | 说明
@@ -222,7 +238,7 @@
 | [HAL_Kv_Del](#HAL_Kv_Del)               | 删除指定KV数据
 | [HAL_Kv_Erase_All](#HAL_Kv_Erase_All)   | 擦除所有的KV数据
 
-### 多线程相关
+### <a name="多线程相关">多线程相关</a>
 **以下函数为可选实现, 如果希望SDK提供的接口能够被多线程并发调用, 则需要用户对接**
 
 | 函数名                                          | 说明
@@ -239,7 +255,7 @@
 | [HAL_SemaphorePost](#HAL_SemaphorePost)         | 在指定的计数信号量上做自增操作, 解除其它线程的等待, 对于仅支持单线程应用, 可实现为空函数
 | [HAL_SemaphoreWait](#HAL_SemaphoreWait)         | 在指定的计数信号量上等待并做自减操作, 对于仅支持单线程应用, 可实现为空函数
 
-### MQTT和HTTP通道功能相关
+### <a name="MQTT和HTTP通道功能相关">MQTT和HTTP通道功能相关</a>
 **以下函数为可选实现, 如果希望SDK提供MQTT通道功能或者HTTP通道功能, 则需要用户对接**
 
 | 函数名                                      | 说明
@@ -255,7 +271,7 @@
 | [HAL_Random](#HAL_Random)                   | 随机数函数, 接受一个无符号数作为范围, 返回0到该数值范围内的随机无符号数
 | [HAL_Srandom](#HAL_Srandom)                 | 随机数播种函数, 使 [HAL_Random](#HAL_Random) 的返回值每个执行序列各不相同, 类似`srand`
 
-### CoAP通道功能相关
+### <a name="CoAP通道功能相关">CoAP通道功能相关</a>
 **以下函数为可选实现, 如果希望SDK提供CoAP通道功能, 则需要用户对接**
 
 | 函数名                                              | 说明
@@ -276,7 +292,7 @@
 | [HAL_UDP_readTimeout](#HAL_UDP_readTimeout)         | 在指定时间内, 从一个UDP socket中读取数据包, 返回读到的字节数
 | [HAL_UDP_write](#HAL_UDP_write)                     | 阻塞的向一个UDP socket中发送数据包, 并返回发送的字节数
 
-### 本地通信功能相关
+### <a name="本地通信功能相关">本地通信功能相关</a>
 **以下函数为可选实现, 如果希望SDK提供本地通信功能, 则需要用户对接**
 
 | 函数名                                                              | 说明
@@ -287,7 +303,7 @@
 | [HAL_UDP_sendto](#HAL_UDP_sendto)                                   | 在指定的UDP socket上发送指定缓冲区的指定长度, 阻塞时间不超过指定时长, 且指定长度若发送完需提前返回
 | [HAL_UDP_recvfrom](#HAL_UDP_recvfrom)                               | 从指定的UDP句柄接收指定长度数据到缓冲区, 阻塞时间不超过指定时长, 且指定长度若接收完需提前返回, 源地址保存在出参中
 
-### 设备信息设置与获取相关
+### <a name="设备信息设置与获取相关">设备信息设置与获取相关</a>
 **以下函数为必选实现, 无论使用SDK中的什么功能, 都需要用户对接**
 
 | 函数名                                              | 说明
@@ -306,7 +322,7 @@
 | [HAL_SetProductKey](#HAL_SetProductKey)             | 设置ProductKey, 三元组配置函数之一, 必须实现
 | [HAL_SetProductSecret](#HAL_SetProductSecret)       | 设置ProductSecret, 三元组配置函数之一, 必须实现
 
-### OTA功能相关
+### <a name="OTA功能相关">OTA功能相关</a>
 **以下函数为可选实现, 如果希望SDK提供OTA功能, 则需要用户对接**
 
 | 函数名                                                              | 说明
@@ -317,7 +333,7 @@
 
 更多OTA相关功能说明可查看[OTA服务](https://living.aliyun.com/doc#ysuxe6.html)
 
-### 本地定时任务功能相关
+### <a name="本地定时任务功能相关">本地定时任务功能相关</a>
 **以下函数为可选实现, 如果希望SDK提供本地定时任务例程, 则需要用户对接**
 
 | 函数名                          | 说明
@@ -325,7 +341,7 @@
 | [HAL_UTC_Set](#HAL_UTC_Set)     | 设置UTC时间, 单位ms
 | [HAL_UTC_Get](#HAL_UTC_Get)     | 获取UTC时间, 单位ms
 
-### WIFI配网功能相关
+### <a name="WIFI配网功能相关">WIFI配网功能相关</a>
 **以下函数为可选实现, 如果希望SDK提供WiFi配网功能, 则需要用户对接**
 
 | 函数名                                                  | 说明
@@ -353,7 +369,7 @@
 | HAL_Wifi_Scan                                           | 启动一次WiFi的空中扫描, 该API是一个阻塞操作, 所有的AP列表收集完成后, 通过回调函数告知C-SDK
 | HAL_Wifi_Send_80211_Raw_Frame                           | 在当前信道(channel)上以基本数据速率(1Mbps)发送裸的802.11帧(raw 802.11 frame)
 
-## 6.3 HAL层接口详解
+## <a name="6.3 HAL层接口详解">6.3 HAL层接口详解</a>
 
 + [基础功能相关HAL](http://github.com/aliyun/iotkit-embedded/wiki/Basic_Requires)
 + [多线程相关HAL](http://github.com/aliyun/iotkit-embedded/wiki/MultiThread_Requires)

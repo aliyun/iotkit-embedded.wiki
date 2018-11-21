@@ -1,5 +1,14 @@
-# 基础API接口详解
-## IOT_OpenLog
+# <a name="目录">目录</a>
++ [基础API接口详解](#基础API接口详解)
+    * [IOT_OpenLog](#IOT_OpenLog)
+    * [IOT_CloseLog](#IOT_CloseLog)
+    * [IOT_SetLogLevel](#IOT_SetLogLevel)
+    * [IOT_DumpMemoryStats](#IOT_DumpMemoryStats)
+    * [IOT_SetupConnInfo](#IOT_SetupConnInfo)
+    * [IOT_Ioctl](#IOT_Ioctl)
+
+# <a name="基础API接口详解">基础API接口详解</a>
+## <a name="IOT_OpenLog">IOT_OpenLog</a>
 
 原型
 ---
@@ -23,7 +32,7 @@ void IOT_OpenLog(const char *ident);
 
 -----
 
-## IOT_CloseLog
+## <a name="IOT_CloseLog">IOT_CloseLog</a>
 
 原型
 ---
@@ -47,7 +56,7 @@ void IOT_CloseLog(void);
 
 -----
 
-## IOT_SetLogLevel
+## <a name="IOT_SetLogLevel">IOT_SetLogLevel</a>
 
 原型
 ---
@@ -84,7 +93,7 @@ typedef enum _IOT_LogLevel {
 
 -----
 
-## IOT_DumpMemoryStats
+## <a name="IOT_DumpMemoryStats">IOT_DumpMemoryStats</a>
 
 原型
 ---
@@ -108,7 +117,7 @@ void IOT_DumpMemoryStats(IOT_LogLevel level);
 
 -----
 
-## IOT_SetupConnInfo
+## <a name="IOT_SetupConnInfo">IOT_SetupConnInfo</a>
 
 原型
 ---
@@ -155,7 +164,7 @@ typedef struct {
 ```
 
 -----
-## IOT_Ioctl
+## <a name="IOT_Ioctl">IOT_Ioctl</a>
 
 原型
 ---

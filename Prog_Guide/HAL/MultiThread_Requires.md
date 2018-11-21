@@ -1,6 +1,20 @@
-# 多线程相关HAL接口详解
+# <a name="目录">目录</a>
++ [多线程相关HAL接口详解](#多线程相关HAL接口详解)
+    * [HAL_MutexCreate](#HAL_MutexCreate)
+    * [HAL_MutexDestroy](#HAL_MutexDestroy)
+    * [HAL_MutexLock](#HAL_MutexLock)
+    * [HAL_MutexUnlock](#HAL_MutexUnlock)
+    * [HAL_SemaphoreCreate](#HAL_SemaphoreCreate)
+    * [HAL_SemaphoreDestroy](#HAL_SemaphoreDestroy)
+    * [HAL_SemaphorePost](#HAL_SemaphorePost)
+    * [HAL_SemaphoreWait](#HAL_SemaphoreWait)
+    * [HAL_ThreadCreate](#HAL_ThreadCreate)
+    * [HAL_ThreadDelete](#HAL_ThreadDelete)
+    * [HAL_ThreadDetach](#HAL_ThreadDetach)
 
-## HAL_MutexCreate
+# <a name="多线程相关HAL接口详解">多线程相关HAL接口详解</a>
+
+## <a name="HAL_MutexCreate">HAL_MutexCreate</a>
 
 原型
 ---
@@ -22,7 +36,7 @@ void
 
 -----
 
-## HAL_MutexDestroy
+## <a name="HAL_MutexDestroy">HAL_MutexDestroy</a>
 
 原型
 ---
@@ -46,7 +60,7 @@ void
 
 -----
 
-## HAL_MutexLock
+## <a name="HAL_MutexLock">HAL_MutexLock</a>
 
 原型
 ---
@@ -70,7 +84,7 @@ void
 
 -----
 
-## HAL_MutexUnlock
+## <a name="HAL_MutexUnlock">HAL_MutexUnlock</a>
 
 原型
 ---
@@ -95,7 +109,7 @@ void
 -----
 
 
-## HAL_SemaphoreCreate
+## <a name="HAL_SemaphoreCreate">HAL_SemaphoreCreate</a>
 
 原型
 ---
@@ -120,7 +134,7 @@ void
 
 -----
 
-## HAL_SemaphoreDestroy
+## <a name="HAL_SemaphoreDestroy">HAL_SemaphoreDestroy</a>
 
 原型
 ---
@@ -144,7 +158,7 @@ void
 
 -----
 
-## HAL_SemaphorePost
+## <a name="HAL_SemaphorePost">HAL_SemaphorePost</a>
 
 原型
 ---
@@ -168,7 +182,7 @@ void
 
 -----
 
-## HAL_SemaphoreWait
+## <a name="HAL_SemaphoreWait">HAL_SemaphoreWait</a>
 
 原型
 ---
@@ -197,7 +211,7 @@ int HAL_SemaphoreWait(_IN_ void *sem, _IN_ uint32_t timeout_ms);
 -----
 
 
-## HAL_ThreadCreate
+## <a name="HAL_ThreadCreate">HAL_ThreadCreate</a>
 
 原型
 ---
@@ -258,7 +272,7 @@ typedef enum {
 
 -----
 
-## HAL_ThreadDelete
+## <a name="HAL_ThreadDelete">HAL_ThreadDelete</a>
 
 原型
 ---
@@ -282,7 +296,7 @@ void
 
 -----
 
-## HAL_ThreadDetach
+## <a name="HAL_ThreadDetach">HAL_ThreadDetach</a>
 
 原型
 ---

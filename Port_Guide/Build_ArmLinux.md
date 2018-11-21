@@ -1,6 +1,11 @@
-# 目标系统为arm-linux
+# <a name="目录">目录</a>
++ [目标系统为arm-linux](#目标系统为arm-linux)
+    * [使用 `make` 方式编译](#使用 `make` 方式编译)
+    * [使用 `cmake` 方式编译](#使用 `cmake` 方式编译)
 
-## 使用 `make` 方式编译
+# <a name="目标系统为arm-linux">目标系统为arm-linux</a>
+
+## <a name="使用 `make` 方式编译">使用 `make` 方式编译</a>
 
 安装交叉编译工具链
 ---
@@ -70,7 +75,7 @@
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 | `libiot_tls.a`  | 裁剪过的 `mbedtls`, 提供了 `mbedtls_xxx()` 接口, 支撑 `libiot_hal.a`
 
-## 使用 `cmake` 方式编译
+## <a name="使用 `cmake` 方式编译">使用 `cmake` 方式编译</a>
 
 安装交叉编译工具链
 ---

@@ -1,6 +1,12 @@
-# 目标平台为Windows
+# <a name="目录">目录</a>
++ [目标平台为Windows](#目标平台为Windows)
+    * [使用 `make`+`i686-w64-mingw32-gcc` 方式编译](#使用 `make`+`i686-w64-mingw32-gcc` 方式编译)
+    * [使用 `cmake` 方式编译](#使用 `cmake` 方式编译)
+    * [使用 `Visual Studio 2015` 的编译示例](#使用 `Visual Studio 2015` 的编译示例)
 
-## 使用 `make`+`i686-w64-mingw32-gcc` 方式编译
+# <a name="目标平台为Windows">目标平台为Windows</a>
+
+## <a name="使用 `make`+`i686-w64-mingw32-gcc` 方式编译">使用 `make`+`i686-w64-mingw32-gcc` 方式编译</a>
 
 安装 mingw-w64-i686 工具链
 ---
@@ -47,7 +53,7 @@
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/win_mqtt_example.png)
 
-## 使用 `cmake` 方式编译
+## <a name="使用 `cmake` 方式编译">使用 `cmake` 方式编译</a>
 
 安装 mingw-w64-i686 工具链
 ---
@@ -115,7 +121,7 @@
 ---
     make -j32
 
-## 使用 `Visual Studio 2015` 的编译示例
+## <a name="使用 `Visual Studio 2015` 的编译示例">使用 `Visual Studio 2015` 的编译示例</a>
 
 >本节的示例适用于开发者的开发环境是Windows7 SP1
 
@@ -123,7 +129,7 @@
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### 环境配置
+#### <a name="环境配置">环境配置</a>
 安装Visual Studio 2015
 ---
 
@@ -153,7 +159,7 @@
 ---
 从 [gitbash官网](https://git-scm.com/download/win) 下载安装
 
-#### 配置Windows环境下的cmake文件
+#### <a name="配置Windows环境下的cmake文件">配置Windows环境下的cmake文件</a>
 
 下载linkkit C SDK的压缩包, 解压
 
@@ -280,7 +286,7 @@ visual_studio_cmake.patch的具体内容如下:
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_hal)
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_tls)
 
-#### 创建 Visual Studio 工程
+#### <a name="创建 Visual Studio 工程">创建 Visual Studio 工程</a>
 
     mkdir ooo
     cd ooo
@@ -288,7 +294,7 @@ visual_studio_cmake.patch的具体内容如下:
 
 在执行cmake命令过程中可能报错, 请参考[cmake编译错误处理](#cmake编译错误处理)
 
-#### 使用 Visual Studio 工程
+#### <a name="使用 Visual Studio 工程">使用 Visual Studio 工程</a>
 打开 Visual Studio 工程
 ---
 鼠标右键打开红框标注的文件
@@ -315,7 +321,7 @@ http2_example工程的使用
 ---
 选中http2_example, 其余操作跟mqtt_example类似
 
-#### cmake编译错误处理
+#### <a name="cmake编译错误处理">cmake编译错误处理</a>
 如果碰到下列错误, 说明Visual Studio 2015 C++并没有安装完成, 建议在这个IDE中创建并且编译一个C++工程
 
 按照提示安装所有缺失的工具, 直到编译和运行都正确为止

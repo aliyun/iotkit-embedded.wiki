@@ -1,6 +1,20 @@
-# 设备影子API接口详解
+# <a name="目录">目录</a>
++ [设备影子API接口详解](#设备影子API接口详解)
+    * [IOT_Shadow_Construct](#IOT_Shadow_Construct)
+    * [IOT_Shadow_Destroy](#IOT_Shadow_Destroy)
+    * [IOT_Shadow_Yield](#IOT_Shadow_Yield)
+    * [IOT_Shadow_RegisterAttribute](#IOT_Shadow_RegisterAttribute)
+    * [IOT_Shadow_DeleteAttribute](#IOT_Shadow_DeleteAttribute)
+    * [IOT_Shadow_PushFormat_Init](#IOT_Shadow_PushFormat_Init)
+    * [IOT_Shadow_PushFormat_Add](#IOT_Shadow_PushFormat_Add)
+    * [IOT_Shadow_PushFormat_Finalize](#IOT_Shadow_PushFormat_Finalize)
+    * [IOT_Shadow_Push](#IOT_Shadow_Push)
+    * [IOT_Shadow_Push_Async](#IOT_Shadow_Push_Async)
+    * [IOT_Shadow_Pull](#IOT_Shadow_Pull)
 
-## IOT_Shadow_Construct
+# <a name="设备影子API接口详解">设备影子API接口详解</a>
+
+## <a name="IOT_Shadow_Construct">IOT_Shadow_Construct</a>
 
 原型
 ---
@@ -28,7 +42,7 @@ void *IOT_Shadow_Construct(iotx_shadow_para_pt pparams);
 
 -----
 
-## IOT_Shadow_Destroy
+## <a name="IOT_Shadow_Destroy">IOT_Shadow_Destroy</a>
 
 原型
 ---
@@ -53,7 +67,7 @@ iotx_err_t IOT_Shadow_Destroy(void *handle);
 
 -----
 
-## IOT_Shadow_Yield
+## <a name="IOT_Shadow_Yield">IOT_Shadow_Yield</a>
 
 原型
 ---
@@ -79,7 +93,7 @@ void IOT_Shadow_Yield(void *handle, uint32_t timeout_ms);
 
 -----
 
-## IOT_Shadow_RegisterAttribute
+## <a name="IOT_Shadow_RegisterAttribute">IOT_Shadow_RegisterAttribute</a>
 
 原型
 ---
@@ -105,7 +119,7 @@ iotx_err_t IOT_Shadow_RegisterAttribute(void *handle, iotx_shadow_attr_pt pattr)
 
 -----
 
-## IOT_Shadow_DeleteAttribute
+## <a name="IOT_Shadow_DeleteAttribute">IOT_Shadow_DeleteAttribute</a>
 
 原型
 ---
@@ -131,7 +145,7 @@ iotx_err_t IOT_Shadow_DeleteAttribute(void *handle, iotx_shadow_attr_pt pattr);
 
 -----
 
-## IOT_Shadow_PushFormat_Init
+## <a name="IOT_Shadow_PushFormat_Init">IOT_Shadow_PushFormat_Init</a>
 
 原型
 ---
@@ -162,7 +176,7 @@ iotx_err_t IOT_Shadow_PushFormat_Init(void *pshadow,
 
 -----
 
-## IOT_Shadow_PushFormat_Add
+## <a name="IOT_Shadow_PushFormat_Add">IOT_Shadow_PushFormat_Add</a>
 
 原型
 ---
@@ -191,7 +205,7 @@ iotx_err_t IOT_Shadow_PushFormat_Add(void *pshadow,
 
 -----
 
-## IOT_Shadow_PushFormat_Finalize
+## <a name="IOT_Shadow_PushFormat_Finalize">IOT_Shadow_PushFormat_Finalize</a>
 
 原型
 ---
@@ -217,7 +231,7 @@ iotx_err_t IOT_Shadow_PushFormat_Finalize(void *pshadow, format_data_pt pformat)
 
 -----
 
-## IOT_Shadow_Push
+## <a name="IOT_Shadow_Push">IOT_Shadow_Push</a>
 
 原型
 ---
@@ -244,7 +258,7 @@ iotx_err_t IOT_Shadow_Push(void *handle, char *data, uint32_t data_len, uint16_t
 
 -----
 
-## IOT_Shadow_Push_Async
+## <a name="IOT_Shadow_Push_Async">IOT_Shadow_Push_Async</a>
 
 原型
 ---
@@ -282,7 +296,7 @@ int IOT_Shadow_Push_Async(void *handle,
 
 -----
 
-## IOT_Shadow_Pull
+## <a name="IOT_Shadow_Pull">IOT_Shadow_Pull</a>
 
 原型
 ---

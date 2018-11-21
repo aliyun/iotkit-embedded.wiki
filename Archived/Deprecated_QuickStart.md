@@ -1,11 +1,29 @@
+# <a name="目录">目录</a>
++ [第二章 快速开始](#第二章 快速开始)
+    * [2.1 准备本地开发环境](#2.1 准备本地开发环境)
+        - [安装Ubuntu16.04](#安装Ubuntu16.04)
+        - [安装必备软件](#安装必备软件)
+    * [2.2 准备云端控制台环境](#2.2 准备云端控制台环境)
+        - [注册/登录阿里云账号](#注册/登录阿里云账号)
+        - [访问物联网套件控制台](#访问物联网套件控制台)
+    * [2.3 体验MQTT Topic编程方式接入设备](#2.3 体验MQTT Topic编程方式接入设备)
+        - [创建基础版产品和设备](#创建基础版产品和设备)
+        - [编译运行基础版例程](#编译运行基础版例程)
+        - [观察基础版例程](#观察基础版例程)
+    * [2.4 体验物模型编程方式接入设备](#2.4 体验物模型编程方式接入设备)
+        - [创建高级版产品和设备](#创建高级版产品和设备)
+        - [为高级版设备创建物模型](#为高级版设备创建物模型)
+        - [编译运行高级版例程](#编译运行高级版例程)
+        - [观察高级版例程](#观察高级版例程)
 
-# 第二章 快速开始
+
+# <a name="第二章 快速开始">第二章 快速开始</a>
 
 本章描述如何申请自己的设备, 并结合C-SDK快速体验该设备通过`MQTT`协议以topic的方式和通过物模型的编程方式, 上报和接收业务报文.
 
-## 2.1 准备本地开发环境
+## <a name="2.1 准备本地开发环境">2.1 准备本地开发环境</a>
 
-### 安装Ubuntu16.04
+### <a name="安装Ubuntu16.04">安装Ubuntu16.04</a>
 
 本SDK的编译环境是**64位**主机上的`Ubuntu16.04`, 在其它Linux上尚未测试过, 所以推荐安装与阿里一致的发行版
 
@@ -13,7 +31,7 @@
 
 然后安装64位的Desktop版本的`Ubuntu 16.04.x LTS`, 下载地址: [http://releases.ubuntu.com/16.04](http://releases.ubuntu.com/16.04)
 
-### 安装必备软件
+### <a name="安装必备软件">安装必备软件</a>
 
 本SDK的开发编译环境使用如下软件: `make-4.1`, `git-2.7.4`, `gcc-5.4.0`, `gcov-5.4.0`, `lcov-1.12`, `bash-4.3.48`, `tar-1.28`, `mingw-5.3.1`
 
@@ -21,12 +39,12 @@
 
     apt-get install -y build-essential make git gcc
 
-## 2.2 准备云端控制台环境
-### 注册/登录阿里云账号
+## <a name="2.2 准备云端控制台环境">2.2 准备云端控制台环境</a>
+### <a name="注册/登录阿里云账号">注册/登录阿里云账号</a>
 
 访问阿里云[登录页面](https://account.aliyun.com/login/login.htm), 点击[免费注册](https://account.aliyun.com/register/register.htm), 免费获得一个阿里云账号. 若您已有账号, 可直接登录
 
-### 访问物联网套件控制台
+### <a name="访问物联网套件控制台">访问物联网套件控制台</a>
 
 登入之后, 鼠标悬停在**产品**上, 弹出层叠菜单, 并单击**物联网平台**
 
@@ -38,7 +56,7 @@
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/%E4%BA%A7%E5%93%81-%E9%98%BF%E9%87%8C%E4%BA%91Link%20Platform-%E7%AB%8B%E5%8D%B3%E5%BC%80%E9%80%9A.png)
 
-## 2.3 体验MQTT Topic编程方式接入设备
+## <a name="2.3 体验MQTT Topic编程方式接入设备">2.3 体验MQTT Topic编程方式接入设备</a>
 
 > MQTT协议是IBM开发的一个即时通讯协议, 是为大量计算能力有限, 且工作在低带宽, 不可靠的网络的远程传感器和控制设备通讯而设计的协议
 >
@@ -50,7 +68,7 @@
 >
 > 因为该程序之前已经通过订阅(`Subscribe`)动作成为该`Topic`的一个接收者, 发布到这个`Topic`上的任何消息, 都会被推送到已订阅该`Topic`的所有终端上
 
-### 创建基础版产品和设备
+### <a name="创建基础版产品和设备">创建基础版产品和设备</a>
 
 进入IoT控制台后, 点击页面左侧导航栏的**产品管理**, 再点击右侧的**创建产品**, 如下图所示:
 
@@ -103,9 +121,9 @@
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-%E4%BA%A7%E5%93%81-%E6%B6%88%E6%81%AF%E9%80%9A%E4%BF%A1-%E8%87%AA%E5%AE%9A%E4%B9%89topic-data.png)
 
-### 编译运行基础版例程
+### <a name="编译运行基础版例程">编译运行基础版例程</a>
 
-#### 下载解压物联网平台设备端C-SDK
+#### <a name="下载解压物联网平台设备端C-SDK">下载解压物联网平台设备端C-SDK</a>
 
 以获取 `V2.2.0` 版本SDK为例, 可用如下命令行获取:
 
@@ -121,7 +139,7 @@
     ls
     aos.makefile  build-rules  CMakeLists.txt  doc  examples  include  LICENSE  makefile  make.settings  prebuilt  project.mk  README.md  src  tests
 
-#### 填写设备三元组到例程中
+#### <a name="填写设备三元组到例程中">填写设备三元组到例程中</a>
 
 打开文件 `iotx-sdk-c/examples/mqtt/mqtt-example.c`, 编辑如下代码段, 填入之前[创建基础版产品和设备](#创建基础版产品和设备)步骤中得到的**设备三元组**:
 
@@ -145,7 +163,7 @@
 #endif
 ```
 
-#### 编译基础版例程
+#### <a name="编译基础版例程">编译基础版例程</a>
 
 运行如下命令:
 
@@ -164,7 +182,7 @@
     ...
     ...
 
-#### 运行基础版例程
+#### <a name="运行基础版例程">运行基础版例程</a>
 
 执行如下命令:
 
@@ -235,9 +253,9 @@
     ...
     main|361 :: out of sample!
 
-### 观察基础版例程
+### <a name="观察基础版例程">观察基础版例程</a>
 
-#### 基础版初始化说明
+#### <a name="基础版初始化说明">基础版初始化说明</a>
 基础版示例代码位于 `examples/mqtt/mqtt-example.c`
 
     int mqtt_client(void)
@@ -379,7 +397,7 @@
         return 0;
     }
 
-#### 观察消息上报
+#### <a name="观察消息上报">观察消息上报</a>
 
 在执行`mqtt-example`示例程序时, 如果需要改变上报值, 只需修改如下代码片段即可:
 ```
@@ -414,7 +432,7 @@ examples/mqtt/mqtt-example.c
 
     mqtt_client|309 :: packet-id=7, publish topic msg={"attr_name":"temperature", "attr_value":"1"}
 
-#### 观察消息下推
+#### <a name="观察消息下推">观察消息下推</a>
 
 当SDK收到服务器的下推信息时, 会进入如下回调函数:
 ```
@@ -445,15 +463,15 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
     _demo_message_arrive|175 :: Payload: '{"attr_name":"temperature", "attr_value":"1"}' (Length: 45)
     _demo_message_arrive|176 :: ----
 
-#### 观察控制台日志
+#### <a name="观察控制台日志">观察控制台日志</a>
 
 可以登录物联网套件控制台, 到**产品管理**, 找到刚才创建的产品, 点击**查看**, 选择**日志服务**选项卡, 可以看到刚才上报的消息(Message ID为7)
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86-%E4%BA%A7%E5%93%81%E8%AF%A6%E6%83%85-%E6%97%A5%E5%BF%97%E6%9C%8D%E5%8A%A1.png)
 
-## 2.4 体验物模型编程方式接入设备
+## <a name="2.4 体验物模型编程方式接入设备">2.4 体验物模型编程方式接入设备</a>
 
-### 创建高级版产品和设备
+### <a name="创建高级版产品和设备">创建高级版产品和设备</a>
 进入IoT控制台后, 点击页面左侧导航栏的**产品管理**, 再点击右侧的**创建产品**, 如下图所示:
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86-%E5%88%9B%E5%BB%BA%E4%BA%A7%E5%93%81.png)
@@ -508,7 +526,7 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
 
 至此, 高级版产品与设备创建完成.
 
-### 为高级版设备创建物模型
+### <a name="为高级版设备创建物模型">为高级版设备创建物模型</a>
 
 > 在高级版物联网平台中, 用户可以将物理空间中的实体, 例如各类传感器, 或者由传感器组成的设备等进行数字化, 并在云端构建该实体的数据模型
 >
@@ -551,13 +569,13 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-ADV-%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86-%E4%BA%A7%E5%93%81%E8%AF%A6%E6%83%85-%E5%8A%9F%E8%83%BD%E5%AE%9A%E4%B9%89-%E5%AE%8C%E6%88%90.png)
 
-### 编译运行高级版例程
+### <a name="编译运行高级版例程">编译运行高级版例程</a>
 
 高级版以单品API为例演示设备服务/属性/事件的上报和下行
 
 首先参考[下载解压物联网平台设备端C-SDK](#下载解压物联网平台设备端C-SDK)一节, 下载及解压得到C-SDK的源码, 然后再执行以下环节
 
-#### 下载设备物模型
+#### <a name="下载设备物模型">下载设备物模型</a>
 高级版单品的exmaple位于 `iotx-sdk-c/examples/linkkit/deprecated/solo.c`, 该example用到的TSL位于同个父目录下的`data/solo_tsl.data`.
 
 接下来我们需要将SDK默认的设备信息更换成我们在前一章节中创建的高级版设备, 需要替换设备的三元组以及设备的物模型描述(TSL)
@@ -570,7 +588,7 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
 
 点击`导出模型文件`将物模型导出, 则可以下载到JSON格式的, 设备的物模型(TSL)描述文件, **model.json**
 
-#### 填写设备物模型到例程中
+#### <a name="填写设备物模型到例程中">填写设备物模型到例程中</a>
 
 运行如下命令:
 
@@ -587,7 +605,7 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-ADV-%E5%8D%95%E5%93%81%E6%9B%BF%E6%8D%A2TSL.png)
 
-#### 填写设备三元组到例程中
+#### <a name="填写设备三元组到例程中">填写设备三元组到例程中</a>
 将 `iotx-sdk-c/examples/linkkit/deprecated/solo.c` 中的三元组替换成刚才创建的设备
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-ADV-%E5%8D%95%E5%93%81%E6%9B%BF%E6%8D%A2%E4%B8%89%E5%85%83%E7%BB%84.png)
@@ -598,7 +616,7 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
 
 这些与当前 `deprecated/solo.c` 中, 编写回调函数时对应的物模型(TSL)相同, 所以不需要对回调结构体 `linkkit_ops`, 及其成员回调函数做出修改.
 
-#### 编译高级版例程
+#### <a name="编译高级版例程">编译高级版例程</a>
 
 运行如下命令:
 
@@ -607,7 +625,7 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
 
 编译成功完成后, 生成的高级版例子程序在当前路径的 `output/release/bin` 目录下, 名为`linkkit-example-solo`
 
-#### 运行高级版例程
+#### <a name="运行高级版例程">运行高级版例程</a>
 执行如下命令:
 
     cd ~/srcs/iotx-sdk-c
@@ -667,9 +685,9 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
     ...
     ...
 
-### 观察高级版例程
+### <a name="观察高级版例程">观察高级版例程</a>
 
-#### 高级版例程代码说明
+#### <a name="高级版例程代码说明">高级版例程代码说明</a>
 
     int linkkit_example()
     {
@@ -778,7 +796,7 @@ static void _demo_message_arrive(void *pcontext, void *pclient, iotx_mqtt_event_
     }
 
 
-#### 观察属性的上报
+#### <a name="观察属性的上报">观察属性的上报</a>
 
 示例中使用`linkkit_post_property`上报属性:
 ```
@@ -805,7 +823,7 @@ int post_all_prop(sample_context_t *sample)
 
 从上图可以看出, 一条 `Property Post` 消息已上报至服务端
 
-#### 观察属性的设置
+#### <a name="观察属性的设置">观察属性的设置</a>
 
 在高级版中, 也可从服务端主动向这个属性(Property)设置(Set)一个值
 
@@ -856,7 +874,7 @@ static int thing_prop_changed(const void *thing_id, const char *property, void *
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-ADV-%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86-%E4%BA%A7%E5%93%81%E8%AF%A6%E6%83%85-%E8%AE%BE%E5%A4%87%E8%B0%83%E8%AF%95-%E8%8E%B7%E5%8F%96%E5%B1%9E%E6%80%A7.png)
 
-#### 观察事件的上报
+#### <a name="观察事件的上报">观察事件的上报</a>
 
 示例中使用`linkkit_post_property`上报属性:
 ```
@@ -892,7 +910,7 @@ int trigger_event(sample_context_t *sample)
 
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/LP-ADV-%E4%BA%A7%E5%93%81%E7%AE%A1%E7%90%86-%E4%BA%A7%E5%93%81%E8%AF%A6%E6%83%85-%E8%AE%BE%E5%A4%87%E8%B0%83%E8%AF%95-%E8%8E%B7%E5%8F%96%E4%BA%8B%E4%BB%B6.png)
 
-#### 观察服务的下发
+#### <a name="观察服务的下发">观察服务的下发</a>
 
 在物联网控制台中打开**设备调试**选项卡, 选择我们创建的服务`Custom`
 

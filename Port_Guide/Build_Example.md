@@ -1,8 +1,25 @@
-# 基于Make的交叉编译示例
+# <a name="目录">目录</a>
++ [基于Make的交叉编译示例](#基于Make的交叉编译示例)
+    * [交叉编译到嵌入式硬件平台](#交叉编译到嵌入式硬件平台)
+        - [安装交叉编译工具链](#安装交叉编译工具链)
+        - [添加配置文件](#添加配置文件)
+        - [编辑配置文件](#编辑配置文件)
+        - [选择配置文件](#选择配置文件)
+        - [交叉编译产生库文件`libiot_sdk.a`](#交叉编译产生库文件`libiot_sdk.a`)
+        - [获取交叉编译的产物, 包括静态库和头文件](#获取交叉编译的产物, 包括静态库和头文件)
+    * [开发未适配平台的HAL层](#开发未适配平台的HAL层)
+        - [复制一份HAL层实现代码](#复制一份HAL层实现代码)
+        - [打开之前被关闭的编译开关](#打开之前被关闭的编译开关)
+        - [尝试交叉编译被复制的HAL层代码](#尝试交叉编译被复制的HAL层代码)
+        - [允许交叉编译样例程序](#允许交叉编译样例程序)
+        - [重新载入配置文件, 交叉编译可执行程序](#重新载入配置文件, 交叉编译可执行程序)
+        - [尝试运行样例程序](#尝试运行样例程序)
+
+# <a name="基于Make的交叉编译示例">基于Make的交叉编译示例</a>
 
 > 本文以将SDK移植到 `arm-linux` 平台为例, 演示一个完整的交叉编译移植过程
 
-## 交叉编译到嵌入式硬件平台
+## <a name="交叉编译到嵌入式硬件平台">交叉编译到嵌入式硬件平台</a>
 
 对于嵌入式硬件平台的情况, 对编译出目标平台的`libiot_sdk.a`, 需要经历如下几个步骤:
 
@@ -21,7 +38,7 @@
 ---
 下面以某款目前未官方适配的 `arm-linux` 目标平台为例, 演示如何编译出该平台上可用的`libiot_sdk.a`
 
-### 安装交叉编译工具链
+### <a name="安装交叉编译工具链">安装交叉编译工具链</a>
 
 > 仍以Ubuntu16.04开发环境为例
 
@@ -33,13 +50,13 @@
     This is free software; see the source for copying conditions.  There is NO
     warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-### 添加配置文件
+### <a name="添加配置文件">添加配置文件</a>
 
     $ touch src/board/config.arm-linux.demo
     $ ls src/board/
     config.arm-linux.demo  config.macos.make  config.rhino.make  config.ubuntu.x86  config.win7.mingw32
 
-### 编辑配置文件
+### <a name="编辑配置文件">编辑配置文件</a>
 
 在这一步, 需要设置编译选项和工具链, 以及跳过编译的目录
 
@@ -62,7 +79,7 @@
 
 **在编译未被适配平台的库时在最初是必要的, 这样可以避免产生过多的错误**
 
-### 选择配置文件
+### <a name="选择配置文件">选择配置文件</a>
 <pre>
     $ make reconfig
     SELECT A CONFIGURATION:
@@ -90,7 +107,7 @@
     CONFIGURE .............................. [src/sdk-impl]
 </pre>
 
-### 交叉编译产生库文件`libiot_sdk.a`
+### <a name="交叉编译产生库文件`libiot_sdk.a`">交叉编译产生库文件`libiot_sdk.a`</a>
 
 > 注: 本步骤不编译HAL, 只是为了验证配置文件中的交叉编译参数是否正确, 如果出现错误请对配置文件再次进行修改, 直到编译成功
 
@@ -109,7 +126,7 @@
     [AR] libiot_sdk.a                       <=  ...
     [AR] libiot_tls.a                       <=  ...
 
-### 获取交叉编译的产物, 包括静态库和头文件
+### <a name="获取交叉编译的产物, 包括静态库和头文件">获取交叉编译的产物, 包括静态库和头文件</a>
 
     $ ls -1 output/release/lib/
     libiot_sdk.a
@@ -127,7 +144,7 @@
 
 这里, `iot_import.h`和`iot_export.h`就是使用SDK需要包含的头文件, 它们按功能点又包含不同的子文件, 分别列在`imports/`目录下和`exports/`目录下
 
-## 开发未适配平台的HAL层
+## <a name="开发未适配平台的HAL层">开发未适配平台的HAL层</a>
 
 对于实现平台抽象层接口 `HAL_XXX_YYY()` 的库 `libiot_hal.a`, 不限制其编译和产生的方式
 
@@ -136,7 +153,7 @@
 ---
 仍然以上一节中, 某款目前未适配的`arm-linux`目标平台为例, 假设这款平台和`Ubuntu`差别很小, 完全可以用`Ubuntu`上开发测试的HAL层代码作为开发的基础, 则可以这样做:
 
-### 复制一份HAL层实现代码
+### <a name="复制一份HAL层实现代码">复制一份HAL层实现代码</a>
 
 > 注: 在 `src/ref-impl/hal/os` 下需要创建一个与 `src/board/confg.XXX.YYY` 中的 `XXX` 一样的目录用于存放HAL实现
 
@@ -160,7 +177,7 @@
     +-- kv.c
     +-- kv.h
 
-### 打开之前被关闭的编译开关
+### <a name="打开之前被关闭的编译开关">打开之前被关闭的编译开关</a>
 
     $ vim src/board/config.arm-linux.demo
 
@@ -179,7 +196,7 @@
 
 可以看到在`CONFIG_src/ref-impl/hal :=`这一行前添加了一个`#`符号, 代表这一行被注释掉了, `src/ref-impl/hal`将会进入编译过程
 
-### 尝试交叉编译被复制的HAL层代码
+### <a name="尝试交叉编译被复制的HAL层代码">尝试交叉编译被复制的HAL层代码</a>
 
     $ make reconfig
     SELECT A CONFIGURATION:
@@ -207,7 +224,7 @@
 
 可以看到我们进展的十分顺利, 被复制的代码 `src/ref-impl/hal/os/arm-linux/*.c` 直接编译成功了, 产生了 `arm-linux` 格式的 `libiot_hal.a`
 
-### 允许交叉编译样例程序
+### <a name="允许交叉编译样例程序">允许交叉编译样例程序</a>
 
 这样有了`libiot_hal.a`, `libiot_tls.a`, 以及`libiot_sdk.a`, 已经可以尝试交叉编译样例的可执行程序, 并在目标嵌入式硬件开发板上运行一下试试了
 
@@ -240,7 +257,7 @@
 
 这是因为产生这些样例程序除了链接`libiot_hal.a`和`libiot_hal.a`之外, 还需要连接 `libpthread` 库和 `librt` 库
 
-### 重新载入配置文件, 交叉编译可执行程序
+### <a name="重新载入配置文件, 交叉编译可执行程序">重新载入配置文件, 交叉编译可执行程序</a>
 <pre>
     $ make reconfig
     SELECT A CONFIGURATION:
@@ -305,7 +322,7 @@
 
 可以用`file`命令验证, 这些可执行程序确实是交叉编译到 `arm-linux` 架构上的
 
-### 尝试运行样例程序
+### <a name="尝试运行样例程序">尝试运行样例程序</a>
 
 接下来, 您就可以把样例程序例如`mqtt-example`, 用`SCP`, `TFTP`或者其它方式, 拷贝下载到您的目标开发板上运行调试了
 

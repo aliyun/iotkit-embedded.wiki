@@ -1,6 +1,37 @@
-# WiFi配网相关HAL接口详解
+# <a name="目录">目录</a>
++ [WiFi配网相关HAL接口详解](#WiFi配网相关HAL接口详解)
+    * [HAL_Aes128_Cbc_Decrypt](#HAL_Aes128_Cbc_Decrypt)
+    * [HAL_Aes128_Cbc_Encrypt](#HAL_Aes128_Cbc_Encrypt)
+    * [HAL_Aes128_Cfb_Decrypt](#HAL_Aes128_Cfb_Decrypt)
+    * [HAL_Aes128_Cfb_Encrypt](#HAL_Aes128_Cfb_Encrypt)
+    * [HAL_Aes128_Destroy](#HAL_Aes128_Destroy)
+    * [HAL_Aes128_Init](#HAL_Aes128_Init)
+    * [HAL_Awss_Close_Monitor](#HAL_Awss_Close_Monitor)
+    * [HAL_Awss_Connect_Ap](#HAL_Awss_Connect_Ap)
+    * [HAL_Awss_Get_Channelscan_Interval_Ms](#HAL_Awss_Get_Channelscan_Interval_Ms)
+    * [HAL_Awss_Get_Connect_Default_Ssid_Timeout_Interval_Ms](#HAL_Awss_Get_Connect_Default_Ssid_Timeout_Interval_Ms)
+    * [HAL_Awss_Get_Conn_Encrypt_Type](#HAL_Awss_Get_Conn_Encrypt_Type)
+    * [HAL_Awss_Get_Encrypt_Type](#HAL_Awss_Get_Encrypt_Type)
+    * [HAL_Awss_Get_Timeout_Interval_Ms](#HAL_Awss_Get_Timeout_Interval_Ms)
+    * [HAL_Awss_Open_Monitor](#HAL_Awss_Open_Monitor)
+    * [HAL_Awss_Switch_Channel](#HAL_Awss_Switch_Channel)
+    * [HAL_RF433_Get_Rssi_Dbm](#HAL_RF433_Get_Rssi_Dbm)
+    * [HAL_Sys_Net_Is_Ready](#HAL_Sys_Net_Is_Ready)
+    * [HAL_Wifi_Enable_Mgmt_Frame_Filter](#HAL_Wifi_Enable_Mgmt_Frame_Filter)
+    * [HAL_Wifi_Get_Ap_Info](#HAL_Wifi_Get_Ap_Info)
+    * [HAL_Wifi_Get_IP](#HAL_Wifi_Get_IP)
+    * [HAL_Wifi_Get_Mac](#HAL_Wifi_Get_Mac)
+    * [HAL_Wifi_Get_Os_Version](#HAL_Wifi_Get_Os_Version)
+    * [HAL_Wifi_Get_Rssi_Dbm](#HAL_Wifi_Get_Rssi_Dbm)
+    * [HAL_Wifi_Low_Power](#HAL_Wifi_Low_Power)
+    * [HAL_Wifi_Scan](#HAL_Wifi_Scan)
+    * [HAL_Wifi_Send_80211_Raw_Frame](#HAL_Wifi_Send_80211_Raw_Frame)
+    * [HAL_Config_Read](#HAL_Config_Read)
+    * [HAL_Config_Write](#HAL_Config_Write)
 
-## HAL_Aes128_Cbc_Decrypt
+# <a name="WiFi配网相关HAL接口详解">WiFi配网相关HAL接口详解</a>
+
+## <a name="HAL_Aes128_Cbc_Decrypt">HAL_Aes128_Cbc_Decrypt</a>
 
 原型
 ---
@@ -36,7 +67,7 @@ int HAL_Aes128_Cbc_Decrypt(
 
 -----
 
-## HAL_Aes128_Cbc_Encrypt
+## <a name="HAL_Aes128_Cbc_Encrypt">HAL_Aes128_Cbc_Encrypt</a>
 
 原型
 ---
@@ -70,7 +101,7 @@ int HAL_Aes128_Cbc_Encrypt(
 
 -----
 
-## HAL_Aes128_Cfb_Decrypt
+## <a name="HAL_Aes128_Cfb_Decrypt">HAL_Aes128_Cfb_Decrypt</a>
 
 原型
 ---
@@ -108,7 +139,7 @@ CFB模式的AES128解密接口函数, 使用此接口前必须先调用`HAL_Aes1
 
 -----
 
-## HAL_Aes128_Cfb_Encrypt
+## <a name="HAL_Aes128_Cfb_Encrypt">HAL_Aes128_Cfb_Encrypt</a>
 
 原型
 ---
@@ -146,7 +177,7 @@ CFB模式的AES128加密接口函数, 使用此接口前必须先调用`HAL_Aes1
 
 -----
 
-## HAL_Aes128_Destroy
+## <a name="HAL_Aes128_Destroy">HAL_Aes128_Destroy</a>
 
 原型
 ---
@@ -173,7 +204,7 @@ int HAL_Aes128_Destroy(_IN_ p_HAL_Aes128_t aes);
 
 -----
 
-## HAL_Aes128_Init
+## <a name="HAL_Aes128_Init">HAL_Aes128_Init</a>
 
 原型
 ---
@@ -211,7 +242,7 @@ typedef void *p_HAL_Aes128_t;
 
 -----
 
-## HAL_Awss_Close_Monitor
+## <a name="HAL_Awss_Close_Monitor">HAL_Awss_Close_Monitor</a>
 
 原型
 ---
@@ -233,7 +264,7 @@ void
 
 -----
 
-## HAL_Awss_Connect_Ap
+## <a name="HAL_Awss_Connect_Ap">HAL_Awss_Connect_Ap</a>
 
 原型
 ---
@@ -274,7 +305,7 @@ int HAL_Awss_Connect_Ap(
 
 -----
 
-## HAL_Awss_Get_Channelscan_Interval_Ms
+## <a name="HAL_Awss_Get_Channelscan_Interval_Ms">HAL_Awss_Get_Channelscan_Interval_Ms</a>
 
 原型
 ---
@@ -296,7 +327,7 @@ void
 
 -----
 
-## HAL_Awss_Get_Connect_Default_Ssid_Timeout_Interval_Ms
+## <a name="HAL_Awss_Get_Connect_Default_Ssid_Timeout_Interval_Ms">HAL_Awss_Get_Connect_Default_Ssid_Timeout_Interval_Ms</a>
 
 原型
 ---
@@ -318,7 +349,7 @@ void
 
 -----
 
-## HAL_Awss_Get_Conn_Encrypt_Type
+## <a name="HAL_Awss_Get_Conn_Encrypt_Type">HAL_Awss_Get_Conn_Encrypt_Type</a>
 
 原型
 ---
@@ -345,7 +376,7 @@ void
 
 -----
 
-## HAL_Awss_Get_Encrypt_Type
+## <a name="HAL_Awss_Get_Encrypt_Type">HAL_Awss_Get_Encrypt_Type</a>
 
 原型
 ---
@@ -375,7 +406,7 @@ void
 
 -----
 
-## HAL_Awss_Get_Timeout_Interval_Ms
+## <a name="HAL_Awss_Get_Timeout_Interval_Ms">HAL_Awss_Get_Timeout_Interval_Ms</a>
 
 原型
 ---
@@ -397,7 +428,7 @@ void
 
 -----
 
-## HAL_Awss_Open_Monitor
+## <a name="HAL_Awss_Open_Monitor">HAL_Awss_Open_Monitor</a>
 
 原型
 ---
@@ -437,7 +468,7 @@ void
 
 -----
 
-## HAL_Awss_Switch_Channel
+## <a name="HAL_Awss_Switch_Channel">HAL_Awss_Switch_Channel</a>
 
 原型
 ---
@@ -467,7 +498,7 @@ void
 -----
 
 
-## HAL_RF433_Get_Rssi_Dbm
+## <a name="HAL_RF433_Get_Rssi_Dbm">HAL_RF433_Get_Rssi_Dbm</a>
 
 原型
 ---
@@ -490,7 +521,7 @@ void
 -----
 
 
-## HAL_Sys_Net_Is_Ready
+## <a name="HAL_Sys_Net_Is_Ready">HAL_Sys_Net_Is_Ready</a>
 
 原型
 ---
@@ -516,7 +547,7 @@ void
 -----
 
 
-## HAL_Wifi_Enable_Mgmt_Frame_Filter
+## <a name="HAL_Wifi_Enable_Mgmt_Frame_Filter">HAL_Wifi_Enable_Mgmt_Frame_Filter</a>
 
 原型
 ---
@@ -549,7 +580,7 @@ int HAL_Wifi_Enable_Mgmt_Frame_Filter(
 
 -----
 
-## HAL_Wifi_Get_Ap_Info
+## <a name="HAL_Wifi_Get_Ap_Info">HAL_Wifi_Get_Ap_Info</a>
 
 原型
 ---
@@ -581,7 +612,7 @@ int HAL_Wifi_Get_Ap_Info(
 
 -----
 
-## HAL_Wifi_Get_IP
+## <a name="HAL_Wifi_Get_IP">HAL_Wifi_Get_IP</a>
 
 原型
 ---
@@ -606,7 +637,7 @@ uint32_t HAL_Wifi_Get_IP(_OU_ char ip_str[HAL_IP_LEN], _IN_ const char *ifname);
 
 -----
 
-## HAL_Wifi_Get_Mac
+## <a name="HAL_Wifi_Get_Mac">HAL_Wifi_Get_Mac</a>
 
 原型
 ---
@@ -630,7 +661,7 @@ char *HAL_Wifi_Get_Mac(_OU_ char mac_str[HAL_MAC_LEN]);
 
 -----
 
-## HAL_Wifi_Get_Os_Version
+## <a name="HAL_Wifi_Get_Os_Version">HAL_Wifi_Get_Os_Version</a>
 
 原型
 ---
@@ -654,7 +685,7 @@ char *HAL_Wifi_Get_Os_Version(_OU_ char version_str[STR_SHORT_LEN]);
 
 -----
 
-## HAL_Wifi_Get_Rssi_Dbm
+## <a name="HAL_Wifi_Get_Rssi_Dbm">HAL_Wifi_Get_Rssi_Dbm</a>
 
 原型
 ---
@@ -676,7 +707,7 @@ void
 
 -----
 
-## HAL_Wifi_Low_Power
+## <a name="HAL_Wifi_Low_Power">HAL_Wifi_Low_Power</a>
 
 原型
 ---
@@ -703,7 +734,7 @@ int HAL_Wifi_Low_Power(_IN_ int timeout_ms);
 
 -----
 
-## HAL_Wifi_Scan
+## <a name="HAL_Wifi_Scan">HAL_Wifi_Scan</a>
 
 原型
 ---
@@ -730,7 +761,7 @@ int HAL_Wifi_Scan(awss_wifi_scan_result_cb_t cb);
 
 -----
 
-## HAL_Wifi_Send_80211_Raw_Frame
+## <a name="HAL_Wifi_Send_80211_Raw_Frame">HAL_Wifi_Send_80211_Raw_Frame</a>
 
 原型
 ---
@@ -770,7 +801,7 @@ typedef enum HAL_Awss_Frame_Type {
 | = 0     | 发送成功
 | = -1    | 发送失败
 
-## HAL_Config_Read
+## <a name="HAL_Config_Read">HAL_Config_Read</a>
 
 原型
 ---
@@ -798,7 +829,7 @@ int HAL_Config_Read(_IN_ char *buffer, _IN_ int length);
 
 -----
 
-## HAL_Config_Write
+## <a name="HAL_Config_Write">HAL_Config_Write</a>
 
 原型
 ---

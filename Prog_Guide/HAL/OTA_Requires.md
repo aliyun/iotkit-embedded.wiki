@@ -1,6 +1,12 @@
-# OTA固件下载相关HAL接口详解
+# <a name="目录">目录</a>
++ [OTA固件下载相关HAL接口详解](#OTA固件下载相关HAL接口详解)
+    * [HAL_Firmware_Persistence_Start](#HAL_Firmware_Persistence_Start)
+    * [HAL_Firmware_Persistence_Stop](#HAL_Firmware_Persistence_Stop)
+    * [HAL_Firmware_Persistence_Write](#HAL_Firmware_Persistence_Write)
 
-## HAL_Firmware_Persistence_Start
+# <a name="OTA固件下载相关HAL接口详解">OTA固件下载相关HAL接口详解</a>
+
+## <a name="HAL_Firmware_Persistence_Start">HAL_Firmware_Persistence_Start</a>
 
 原型
 ---
@@ -22,7 +28,7 @@ void
 
 -----
 
-## HAL_Firmware_Persistence_Stop
+## <a name="HAL_Firmware_Persistence_Stop">HAL_Firmware_Persistence_Stop</a>
 
 原型
 ---
@@ -44,7 +50,7 @@ void
 
 -----
 
-## HAL_Firmware_Persistence_Write
+## <a name="HAL_Firmware_Persistence_Write">HAL_Firmware_Persistence_Write</a>
 
 原型
 ---

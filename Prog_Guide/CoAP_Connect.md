@@ -1,6 +1,19 @@
-# 例程讲解
+# <a name="目录">目录</a>
++ [例程讲解](#例程讲解)
+    * [初始化前配置](#初始化前配置)
+    * [建连与身份认证](#建连与身份认证)
+    * [发送消息](#发送消息)
+    * [接收消息](#接收消息)
+    * [Yield与Deinit](#Yield与Deinit)
++ [使用CoAP对接物联网平台](#使用CoAP对接物联网平台)
+    * [连接基础版设备](#连接基础版设备)
+    * [连接高级版设备](#连接高级版设备)
++ [CoAP提供的API](#CoAP提供的API)
++ [需要的HAL接口](#需要的HAL接口)
 
-## 初始化前配置
+# <a name="例程讲解">例程讲解</a>
+
+## <a name="初始化前配置">初始化前配置</a>
 
 目前CoAP协议已支持一型一密，在CoAP首次建连前会先使用HTTP去认证服务器获取设备的`DeviceSecret`，并将获取到的`DeviceSecret`做持久化存储，以便下次建连时使用。启用一型一密的方法如下。
 ```
@@ -16,7 +29,7 @@
     }
 ```
 
-## 建连与身份认证
+## <a name="建连与身份认证">建连与身份认证</a>
 
 调用`IOT_CoAP_Init`完成初始化并与云端建立连接, 调用`IOT_CoAP_DeviceNameAuth`进行身份认证并获取token
 
@@ -71,7 +84,7 @@ if (NULL != p_ctx) {
 ......
 ```
 
-## 发送消息
+## <a name="发送消息">发送消息</a>
 
 CoAP是一种请求/响应模型协议，SDK使用[IOT_CoAP_SendMessage](#IOT_CoAP_SendMessage)发送CoAP请求报文，同时注册响应处理回调函数用于处理CoAP响应。
 > 如果函数调用返回错误码`IOTX_ERR_NOT_AUTHED`，则说明认证未成功或者token已过期，应该重新调用[IOT_CoAP_DeviceNameAuth](#IOT_CoAP_DeviceNameAuth)进行身份认证。
@@ -108,7 +121,7 @@ static void iotx_post_data_to_server(void *param)
 ```
 *注: 如果产品使用高级版定义, 使用物模型中的函数来收发数据*
 
-## 接收消息
+## <a name="接收消息">接收消息</a>
 
 在响应处理回调中使用[IOT_CoAP_GetMessageCode](#IOT_CoAP_GetMessageCode)获取响应状态码, 使用[IOT_CoAP_GetMessagePayload](#IOT_CoAP_GetMessagePayload)获取响应数据
 
@@ -127,7 +140,7 @@ static void iotx_response_handler(void *arg, void *p_response)
 
 *注: 如果产品使用高级版定义, 使用物模型中的函数来收发数据*
 
-## Yield与Deinit
+## <a name="Yield与Deinit">Yield与Deinit</a>
 
 [IOT_CoAP_Yield](#IOT_CoAP_Yield)接口用于接收网络报文, 解析出CoAP报文并做相关处理, 同时还会做请求超时重传. 若设备不支持多线程, 则必须轮询此接口. 若设备支持多线程, 可在单独线程中调用此接口
 
@@ -145,11 +158,11 @@ static void iotx_response_handler(void *arg, void *p_response)
     ......
 ```
 
-# 使用CoAP对接物联网平台
+# <a name="使用CoAP对接物联网平台">使用CoAP对接物联网平台</a>
 
 本节将演示如何CoAP连接物联网平台
 
-## 连接基础版设备
+## <a name="连接基础版设备">连接基础版设备</a>
 
 1. 在`物联网控制台`新建一个基础版产品, 在**产品详情 > 消息通信**页面可查看到默认的topic定义
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/Linkkit_CoAP/coap_cloud_basic_01.png)
@@ -240,7 +253,7 @@ static void iotx_response_handler(void *arg, void *p_response)
 
 **注意:目前物联网控制台不支持显示CoAP的在线状态**
 
-## 连接高级版设备
+## <a name="连接高级版设备">连接高级版设备</a>
 
 本章节主要介绍使用CoAP协议接口连接
 
@@ -379,7 +392,7 @@ The host IP 47.101.22.127, port is 5682
 ![image](https://linkkit-export.oss-cn-shanghai.aliyuncs.com/Linkkit_CoAP/coap_cloud_adv_03.png)
 7. 同理, 用户可自行对接高级版/数据格式为透传的产品
 
-# CoAP提供的API
+# <a name="CoAP提供的API">CoAP提供的API</a>
 
 | 函数名                                                      | 说明
 |-------------------------------------------------------------|---------------------------------------------------------------------------------
@@ -391,7 +404,7 @@ The host IP 47.101.22.127, port is 5682
 | [IOT_CoAP_SendMessage](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/CoAP_Provides#iot_coap_sendmessage)               | CoAP会话阶段, 连接已成功建立后调用, 组织一个完整的CoAP报文向服务器发送
 | [IOT_CoAP_Yield](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/CoAP_Provides#iot_coap_yield)                           | CoAP会话阶段, 连接已成功建立后调用, 检查和收取服务器对`CoAP Request`的回复报文
 
-# 需要的HAL接口
+# <a name="需要的HAL接口">需要的HAL接口</a>
 
 | 函数名                                              | 说明
 |-----------------------------------------------------|-----------------------------------------------------------------

@@ -1,7 +1,45 @@
-# 基础HAL接口详解
+# <a name="目录">目录</a>
++ [基础HAL接口详解](#基础HAL接口详解)
+    * [HAL_Free](#HAL_Free)
+    * [HAL_GetChipID](#HAL_GetChipID)
+    * [HAL_GetDeviceID](#HAL_GetDeviceID)
+    * [HAL_GetDeviceName](#HAL_GetDeviceName)
+    * [HAL_GetDeviceSecret](#HAL_GetDeviceSecret)
+    * [HAL_GetFirmwareVesion](#HAL_GetFirmwareVesion)
+    * [HAL_GetModuleID](#HAL_GetModuleID)
+    * [HAL_GetPartnerID](#HAL_GetPartnerID)
+    * [HAL_GetProductKey](#HAL_GetProductKey)
+    * [HAL_GetProductSecret](#HAL_GetProductSecret)
+    * [HAL_GetTimeStr](#HAL_GetTimeStr)
+    * [HAL_Kv_Del](#HAL_Kv_Del)
+    * [HAL_Kv_Erase_All](#HAL_Kv_Erase_All)
+    * [HAL_Kv_Get](#HAL_Kv_Get)
+    * [HAL_Kv_Set](#HAL_Kv_Set)
+    * [HAL_Malloc](#HAL_Malloc)
+    * [HAL_Printf](#HAL_Printf)
+    * [HAL_Random](#HAL_Random)
+    * [HAL_Reboot](#HAL_Reboot)
+    * [HAL_SetDeviceName](#HAL_SetDeviceName)
+    * [HAL_SetDeviceSecret](#HAL_SetDeviceSecret)
+    * [HAL_SetProductKey](#HAL_SetProductKey)
+    * [HAL_SetProductSecret](#HAL_SetProductSecret)
+    * [HAL_SleepMs](#HAL_SleepMs)
+    * [HAL_Snprintf](#HAL_Snprintf)
+    * [HAL_Srandom](#HAL_Srandom)
+    * [HAL_Sys_reboot](#HAL_Sys_reboot)
+    * [HAL_Timer_Create](#HAL_Timer_Create)
+    * [HAL_Timer_Delete](#HAL_Timer_Delete)
+    * [HAL_Timer_Start](#HAL_Timer_Start)
+    * [HAL_Timer_Stop](#HAL_Timer_Stop)
+    * [HAL_UptimeMs](#HAL_UptimeMs)
+    * [HAL_UTC_Get](#HAL_UTC_Get)
+    * [HAL_UTC_Set](#HAL_UTC_Set)
+    * [HAL_Vsnprintf](#HAL_Vsnprintf)
+
+# <a name="基础HAL接口详解">基础HAL接口详解</a>
 
 
-## HAL_Free
+## <a name="HAL_Free">HAL_Free</a>
 
 原型
 ---
@@ -25,7 +63,7 @@ void
 
 -----
 
-## HAL_GetChipID
+## <a name="HAL_GetChipID">HAL_GetChipID</a>
 
 原型
 ---
@@ -49,7 +87,7 @@ char *HAL_GetChipID(_OU_ char cid_str[HAL_CID_LEN]);
 
 -----
 
-## HAL_GetDeviceID
+## <a name="HAL_GetDeviceID">HAL_GetDeviceID</a>
 
 原型
 ---
@@ -73,7 +111,7 @@ int HAL_GetDeviceID(_OU_ char device_id[DEVICE_ID_LEN]);
 
 -----
 
-## HAL_GetDeviceName
+## <a name="HAL_GetDeviceName">HAL_GetDeviceName</a>
 
 原型
 ---
@@ -97,7 +135,7 @@ int HAL_GetDeviceName(_OU_ char device_name[DEVICE_NAME_LEN]);
 
 -----
 
-## HAL_GetDeviceSecret
+## <a name="HAL_GetDeviceSecret">HAL_GetDeviceSecret</a>
 
 原型
 ---
@@ -121,7 +159,7 @@ int HAL_GetDeviceSecret(_OU_ char device_secret[DEVICE_SECRET_LEN]);
 
 -----
 
-## HAL_GetFirmwareVesion
+## <a name="HAL_GetFirmwareVesion">HAL_GetFirmwareVesion</a>
 
 原型
 ---
@@ -145,7 +183,7 @@ int HAL_GetFirmwareVesion(_OU_ char version[FIRMWARE_VERSION_MAXLEN]);
 
 -----
 
-## HAL_GetModuleID
+## <a name="HAL_GetModuleID">HAL_GetModuleID</a>
 
 原型
 ---
@@ -169,7 +207,7 @@ int HAL_GetModuleID(_OU_ char mid_str[MID_STR_MAXLEN]);
 
 -----
 
-## HAL_GetPartnerID
+## <a name="HAL_GetPartnerID">HAL_GetPartnerID</a>
 
 原型
 ---
@@ -193,7 +231,7 @@ int HAL_GetPartnerID(_OU_ char pid_str[PID_STR_MAXLEN]);
 
 -----
 
-## HAL_GetProductKey
+## <a name="HAL_GetProductKey">HAL_GetProductKey</a>
 
 原型
 ---
@@ -217,7 +255,7 @@ int HAL_GetProductKey(_OU_ char product_key[PRODUCT_KEY_LEN]);
 
 -----
 
-## HAL_GetProductSecret
+## <a name="HAL_GetProductSecret">HAL_GetProductSecret</a>
 
 原型
 ---
@@ -241,7 +279,7 @@ int HAL_GetProductSecret(_OU_ char product_secret[DEVICE_SECRET_LEN]);
 
 -----
 
-## HAL_GetTimeStr
+## <a name="HAL_GetTimeStr">HAL_GetTimeStr</a>
 
 原型
 ---
@@ -266,7 +304,7 @@ char *HAL_GetTimeStr(_OU_ char *buf, _IN_ int len);
 
 -----
 
-## HAL_Kv_Del
+## <a name="HAL_Kv_Del">HAL_Kv_Del</a>
 
 原型
 ---
@@ -295,7 +333,7 @@ int HAL_Kv_Del(const char *key);
 
 -----
 
-## HAL_Kv_Erase_All
+## <a name="HAL_Kv_Erase_All">HAL_Kv_Erase_All</a>
 
 原型
 ---
@@ -320,7 +358,7 @@ void
 
 -----
 
-## HAL_Kv_Get
+## <a name="HAL_Kv_Get">HAL_Kv_Get</a>
 
 原型
 ---
@@ -349,7 +387,7 @@ int HAL_Kv_Get(const char *key, void *buffer, int *buffer_len);
 
 -----
 
-## HAL_Kv_Set
+## <a name="HAL_Kv_Set">HAL_Kv_Set</a>
 
 原型
 ---
@@ -379,7 +417,7 @@ int HAL_Kv_Set(const char *key, const void *val, int len, int sync);
 
 -----
 
-## HAL_Malloc
+## <a name="HAL_Malloc">HAL_Malloc</a>
 
 原型
 ---
@@ -407,7 +445,7 @@ void *HAL_Malloc(_IN_ uint32_t size);
 -----
 
 
-## HAL_Printf
+## <a name="HAL_Printf">HAL_Printf</a>
 
 原型
 ---
@@ -432,7 +470,7 @@ void
 
 -----
 
-## HAL_Random
+## <a name="HAL_Random">HAL_Random</a>
 HAL_Random
 原型
 ---
@@ -456,7 +494,7 @@ uint32_t HAL_Random(_IN_ uint32_t region);
 
 -----
 
-## HAL_Reboot
+## <a name="HAL_Reboot">HAL_Reboot</a>
 
 原型
 ---
@@ -479,7 +517,7 @@ void
 -----
 
 
-## HAL_SetDeviceName
+## <a name="HAL_SetDeviceName">HAL_SetDeviceName</a>
 
 原型
 ---
@@ -503,7 +541,7 @@ int HAL_SetDeviceName(_IN_ char *device_name);
 
 -----
 
-## HAL_SetDeviceSecret
+## <a name="HAL_SetDeviceSecret">HAL_SetDeviceSecret</a>
 
 原型
 ---
@@ -527,7 +565,7 @@ int HAL_SetDeviceSecret(_IN_ char *device_secret);
 
 -----
 
-## HAL_SetProductKey
+## <a name="HAL_SetProductKey">HAL_SetProductKey</a>
 
 原型
 ---
@@ -551,7 +589,7 @@ int HAL_SetProductKey(_IN_ char *product_key);
 
 -----
 
-## HAL_SetProductSecret
+## <a name="HAL_SetProductSecret">HAL_SetProductSecret</a>
 
 原型
 ---
@@ -576,7 +614,7 @@ int HAL_SetProductSecret(_IN_ char *product_secret);
 -----
 
 
-## HAL_SleepMs
+## <a name="HAL_SleepMs">HAL_SleepMs</a>
 
 原型
 ---
@@ -600,7 +638,7 @@ void
 
 -----
 
-## HAL_Snprintf
+## <a name="HAL_Snprintf">HAL_Snprintf</a>
 
 原型
 ---
@@ -627,7 +665,7 @@ int HAL_Snprintf(_OU_ char *str, _IN_ const int len, _IN_ const char *fmt, ...);
 
 -----
 
-## HAL_Srandom
+## <a name="HAL_Srandom">HAL_Srandom</a>
 
 原型
 ---
@@ -652,7 +690,7 @@ void
 -----
 
 
-## HAL_Sys_reboot
+## <a name="HAL_Sys_reboot">HAL_Sys_reboot</a>
 
 原型
 ---
@@ -675,7 +713,7 @@ void
 -----
 
 
-## HAL_Timer_Create
+## <a name="HAL_Timer_Create">HAL_Timer_Create</a>
 
 原型
 ---
@@ -704,7 +742,7 @@ void *HAL_Timer_Create(const char *name, void (*func)(void *), void *user_data);
 
 -----
 
-## HAL_Timer_Delete
+## <a name="HAL_Timer_Delete">HAL_Timer_Delete</a>
 
 原型
 ---
@@ -731,7 +769,7 @@ int HAL_Timer_Delete(void *timer);
 
 -----
 
-## HAL_Timer_Start
+## <a name="HAL_Timer_Start">HAL_Timer_Start</a>
 
 原型
 ---
@@ -759,7 +797,7 @@ int HAL_Timer_Start(void *t, int ms);
 
 -----
 
-## HAL_Timer_Stop
+## <a name="HAL_Timer_Stop">HAL_Timer_Stop</a>
 
 原型
 ---
@@ -788,7 +826,7 @@ int HAL_Timer_Stop(void *t);
 -----
 
 
-## HAL_UptimeMs
+## <a name="HAL_UptimeMs">HAL_UptimeMs</a>
 
 原型
 ---
@@ -810,7 +848,7 @@ void
 
 -----
 
-## HAL_UTC_Get
+## <a name="HAL_UTC_Get">HAL_UTC_Get</a>
 
 原型
 ---
@@ -832,7 +870,7 @@ void
 
 -----
 
-## HAL_UTC_Set
+## <a name="HAL_UTC_Set">HAL_UTC_Set</a>
 
 原型
 ---
@@ -856,7 +894,7 @@ void
 
 -----
 
-## HAL_Vsnprintf
+## <a name="HAL_Vsnprintf">HAL_Vsnprintf</a>
 
 原型
 ---

@@ -1,4 +1,26 @@
-# 构建配置系统
+# <a name="目录">目录</a>
++ [构建配置系统](#构建配置系统)
+    * [基于 make 的编译系统详解](#基于 make 的编译系统详解)
+        - [常用命令](#常用命令)
+        - [输出说明](#输出说明)
+        - [组成部分](#组成部分)
+        - [调试方式](#调试方式)
+    * [config.xxx.yyy 文件详解](#config.xxx.yyy 文件详解)
+        - [交叉编译相关](#交叉编译相关)
+        - [目录文件相关](#目录文件相关)
+        - [资源耗费相关](#资源耗费相关)
+    * [用 make.settings 文件裁剪 C-SDK 详解](#用 make.settings 文件裁剪 C-SDK 详解)
+    * [典型产品的 make.settings 示例](#典型产品的 make.settings 示例)
+        - [不具有网关功能的WiFi模组](#不具有网关功能的WiFi模组)
+        - [具有网关功能的WiFi模组](#具有网关功能的WiFi模组)
+        - [蜂窝网模组](#蜂窝网模组)
+        - [基于Linux系统的网关](#基于Linux系统的网关)
+    * [基于 make 编译到主机例程](#基于 make 编译到主机例程)
+    * [基于 make 交叉编译到嵌入式平台](#基于 make 交叉编译到嵌入式平台)
+    * [在 Ubuntu 上使用 cmake 的编译示例](#在 Ubuntu 上使用 cmake 的编译示例)
+    * [在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例](#在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例)
+
+# <a name="构建配置系统">构建配置系统</a>
 
 目前设备端C-SDK的构建配置系统支持以下的编译方式
 ---
@@ -37,9 +59,9 @@
 >
 > 最后介绍了跨平台的 cmake 编译系统, 它接受配置的地方仍是 make.settings 文件, 但可适用于更多的开发环境
 
-## 基于 make 的编译系统详解
+## <a name="基于 make 的编译系统详解">基于 make 的编译系统详解</a>
 
-### 常用命令
+### <a name="常用命令">常用命令</a>
 
 | 命令                | 解释
 |---------------------|---------------------------------------------------------------------------------
@@ -53,7 +75,7 @@
 | `make <directory>`  | **单独编译被<directory>指定的目录, 或者叫构建单元**
 | `make test`         | **运行指定的测试集程序, 统计显示测试例的通过率和源代码的覆盖率**
 
-### 输出说明
+### <a name="输出说明">输出说明</a>
 成功编译的话, 最终会打印类似如下的表格, 这是每个模块的ROM占用, 以及静态RAM占用的统计
 
     | RATE  | MODULE NAME                         | ROM       | RAM       | BSS        | DATA   |
@@ -99,9 +121,9 @@ output/release/bin
 | `linkkit-example-solo`  | 高级版的例程, 可演示 `linkkit_xxx()` 接口的使用
 | `mqtt-example`          | 基础版的例程, 可演示 `IOT_XXX()` 接口的使用
 
-### 组成部分
+### <a name="组成部分">组成部分</a>
 
-#### 用户输入
+#### <a name="用户输入">用户输入</a>
 设备端C-SDK的构建配置系统, 有以下三个输入文件可接受用户的配置, 您可以通过编辑它们, 将配置输入到构建系统中
 + **功能配置文件:** 即顶层目录的 `make.settings` 文本文件
 + **平台配置文件:** 即目录 `src/board` 下的 `config.xxx.yyy` 系列文件, 也称config文件
@@ -118,21 +140,21 @@ output/release/bin
 >
 > iot_import_config.h 是接着对已被确定的功能, 列出"资源耗费"方面, 伸缩性质的可配置项, 如时间长度/内存大小/重试次数/线程多少/日志简繁等
 
-#### 构建单元
+#### <a name="构建单元">构建单元</a>
 从工程顶层目录以下, 每一个含有`iot.mk`的子目录, 都被构建系统认为是一个**构建单元**
 
 *每一个构建单元, 若相对顶级makefile的路径是`bar`, `foo/bar1`, 则可以用`make bar`, `make foo/bar1`这样的命令单独编译*
 
-#### makefile
+#### <a name="makefile">makefile</a>
 构建系统是基于`GNU Make`的, 所以它工作过程的起点是顶层目录的`makefile`文件
 
-#### build-rules
+#### <a name="build-rules">build-rules</a>
 构建系统核心, 指定编译的规则, 用户不需要关注, 也不应去修改
 
-#### project.mk
+#### <a name="project.mk">project.mk</a>
 指定目录排布, 工程名称, 版本信息等
 
-#### src/board/config.xxx.yyy
+#### <a name="src/board/config.xxx.yyy">src/board/config.xxx.yyy</a>
 
 文件名形式为`config.<VENDOR>.<MODEL>`的文本文件, 会被构建系统认为是硬件平台配置文件, 每个文件对应一个嵌入式软硬件平台
 
@@ -144,10 +166,10 @@ output/release/bin
 * 构建系统在`import/mxchip/`目录下寻找预编译库的二进制库文件和头文件
 * 构建系统使用该文件内的变量指导编译行为, 具体来说, 可以根据说明使用如下变量
 
-#### src/xxx/yyy/iot.mk
+#### <a name="src/xxx/yyy/iot.mk">src/xxx/yyy/iot.mk</a>
 指导构建系统如何构建本单元 `xxx/yyy` 的makefile片段文件
 
-### 调试方式
+### <a name="调试方式">调试方式</a>
 
 + 在`make ...`命令行中, 设置`TOP_Q`变量为空, 可打印工程顶层的执行逻辑, 例如硬件平台的选择, SDK主库的生成等
 
@@ -160,9 +182,9 @@ output/release/bin
 + 可以用`make foo/bar`单独对`foo/bar`进行构建, 不过, 这可能需要先执行`make reconfig`
 + 可以进入`.O/foo/bar`路径, 看到完整的编译临时目录, 有makefile和全部源码, 所以在这里执行`make`, 效果和`make foo/bar`等同
 
-## config.xxx.yyy 文件详解
+## <a name="config.xxx.yyy 文件详解">config.xxx.yyy 文件详解</a>
 
-### 交叉编译相关
+### <a name="交叉编译相关">交叉编译相关</a>
 
 | 变量                    | 说明
 |-------------------------|---------------------------------------------------------------------------------------------
@@ -174,13 +196,13 @@ output/release/bin
 | `OVERRIDE_STRIP`        | 当交叉工具链没有共有的前缀或者前缀不符合`prefix+gcc/ar/strip`类型时, 例如`armcc`没有对应的strip程序, 可用`OVERRIDE_STRIP = true`单独指定strip程序不执行
 | `CONFIG_LIB_EXPORT`     | 指定SDK产生的二进制库的形式, 例如``CONFIG_LIB_EXPORT := dynamic`可以指定产生linux上的`libiot_sdk.so`动态库文件, 默认为产生跨平台的`libiot_sdk.a`静态库
 
-### 目录文件相关
+### <a name="目录文件相关">目录文件相关</a>
 
 | 变量                | 说明
 |---------------------|---------------------------------------------------------------------------------------------
 | `CONFIG_mmm/nnn`    | 指定`mmm/nnn`目录是否需要编译的开关, 例如`CONFIG_mmm/nnn :=`的写法会导致该目录被跳过编译
 
-### 资源耗费相关
+### <a name="资源耗费相关">资源耗费相关</a>
 
 文件 `include/imports/iot_import_config.h` 是 SDK 的内部文件, **用户不应直接修改这个文件**
 
@@ -201,22 +223,22 @@ output/release/bin
 
 > 以下说明当前比较常用的配置项
 
-#### CONFIG_MBEDTLS_DEBUG_LEVEL
+#### <a name="CONFIG_MBEDTLS_DEBUG_LEVEL">CONFIG_MBEDTLS_DEBUG_LEVEL</a>
 + 调整在TLS连接过程中, 调试日志打印的详细程度
 + 可配置的值从 `0` 到 `10`, 数字越大, 打印越详细, 数字为 `0` 表示不打印调试信息
 + 起作用的源码目录在 `src/ref-impl/tls`
 
-#### CONFIG_MQTT_TX_MAXLEN
+#### <a name="CONFIG_MQTT_TX_MAXLEN">CONFIG_MQTT_TX_MAXLEN</a>
 + 调整在高级版中, 通信模块为MQTT上行报文所开辟的常驻内存缓冲区长度
 + 可配置的值为整数, 建议`512`到`2048`, 过小会导致上行报文不够空间组装, 过大会导致设备上RAM资源消耗增大
 + 起作用的源码目录在 `src/services/linkkit`
 
-#### CONFIG_MQTT_RX_MAXLEN
+#### <a name="CONFIG_MQTT_RX_MAXLEN">CONFIG_MQTT_RX_MAXLEN</a>
 + 调整在高级版中, 通信模块为MQTT上行报文所开辟的常驻内存缓冲区长度
 + 可配置的值为整数, 建议`512`到`2048`, 过小会导致上行报文不够空间组装, 过大会导致设备上RAM资源消耗增大
 + 起作用的源码目录在 `src/services/linkkit`
 
-## 用 make.settings 文件裁剪 C-SDK 详解
+## <a name="用 make.settings 文件裁剪 C-SDK 详解">用 make.settings 文件裁剪 C-SDK 详解</a>
 > 对V2.3.0以上版本, 可以用 `make menuconfig` 命令图形化的编辑 `make.settings` 文件
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/make_menuconfig.png)
@@ -237,28 +259,28 @@ output/release/bin
 
 除此以外, 即使并未出现在默认 `make.settings` 文件中的选项, 只要在以下的列表中, 也仍然可以被添加到 `make.settings` 文件
 
-#### FEATURE_ALCS_ENABLED
+#### <a name="FEATURE_ALCS_ENABLED">FEATURE_ALCS_ENABLED</a>
 + 本地通信功能开关, 所谓本地通信是指搭载了C-SDK的嵌入式设备和手机app之间的局域网直接通信, 而不经过因特网和阿里云服务器中转
 + 可取的值是 `y` 或者 `n`
 + 它依赖其它的 `FEATURE_DEVICE_MODEL_ENABLED` 的值是 `y`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/protocol/alcs`
 
-#### FEATURE_COAP_COMM_ENABLED
+#### <a name="FEATURE_COAP_COMM_ENABLED">FEATURE_COAP_COMM_ENABLED</a>
 + CoAP上云功能开关, 所谓CoAP上云是指搭载了C-SDK的嵌入式设备和阿里云服务器之间使用 `CoAP` 协议进行连接和交互
 + 可取的值是 `y` 或者 `n`
 + 它不依赖其它的 `FEATURE_XXX`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/protocol/coap`
 
-#### FEATURE_DEPRECATED_LINKKIT
+#### <a name="FEATURE_DEPRECATED_LINKKIT">FEATURE_DEPRECATED_LINKKIT</a>
 + 高级版接口风格的开关, 配置进行高级版物模型相关的编程时, C-SDK是提供 `linkkit_xxx_yyy()` 风格的旧版接口, 还是提供 `IOT_Linkkit_XXX()` 风格的新版接口
 + 可取的值是 `y` 或者 `n`
 + 它依赖于 `FEATURE_DEVICE_MODEL_ENABLED` 的值是 `y`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/sdk-impl`
 
-#### FEATURE_DEV_BIND_ENABLED
+#### <a name="FEATURE_DEV_BIND_ENABLED">FEATURE_DEV_BIND_ENABLED</a>
 > V2.3.0之后的版本才新增的这个开关
 
 + 绑定功能的开关, 只有用C-SDK连接飞燕平台的客户才需要关注并打开它, 用于使能设备被飞燕的公版app控制, 可绑定设备和用户账号
@@ -267,7 +289,7 @@ output/release/bin
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/linkkit/dev_bind`
 
-#### FEATURE_DEVICE_MODEL_GATEWAY
+#### <a name="FEATURE_DEVICE_MODEL_GATEWAY">FEATURE_DEVICE_MODEL_GATEWAY</a>
 > 在V2.3.0以前的版本中, 这个开关的曾用名是 `FEATURE_ENHANCED_GATEWAY`
 
 + 高级版网关能力的开关, 配置进行高级版物模型相关的编程时, C-SDK是提供 `linkkit_xxx_yyy()` 风格的单品接口, 还是提供 `linkkit_gateway_xxx_yyy()` 风格的网关接口
@@ -276,21 +298,21 @@ output/release/bin
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/linkkit/dm`
 
-#### FEATURE_HTTP2_COMM_ENABLED
+#### <a name="FEATURE_HTTP2_COMM_ENABLED">FEATURE_HTTP2_COMM_ENABLED</a>
 + HTTP2上云功能开关, 所谓HTTP2上云是指搭载了C-SDK的嵌入式设备和阿里云服务器之间使用 `HTTP2` 协议进行连接和交互
 + 可取的值是 `y` 或者 `n`
 + 它不依赖其它的 `FEATURE_XXX`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/protocol/http2`
 
-#### FEATURE_HTTP_COMM_ENABLED
+#### <a name="FEATURE_HTTP_COMM_ENABLED">FEATURE_HTTP_COMM_ENABLED</a>
 + HTTP/S上云功能开关, 所谓HTTP/S上云是指搭载了C-SDK的嵌入式设备和阿里云服务器之间使用 `HTTP` 协议或 `HTTPS` 协议进行连接和交互
 + 可取的值是 `y` 或者 `n`
 + 它不依赖其它的 `FEATURE_XXX`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/protocol/http`
 
-#### FEATURE_MQTT_COMM_ENABLED
+#### <a name="FEATURE_MQTT_COMM_ENABLED">FEATURE_MQTT_COMM_ENABLED</a>
 + MQTT上云功能开关, 所谓MQTT上云是指搭载了C-SDK的嵌入式设备和阿里云服务器之间使用 `MQTT` 协议进行连接和交互
 + 可取的值是 `y` 或者 `n`
 + 它不依赖其它的 `FEATURE_XXX`
@@ -302,27 +324,27 @@ output/release/bin
     * FEATURE_DEVICE_MODEL_ENABLED
 + 对应的源码目录是 `src/protocol/mqtt`
 
-#### FEATURE_MQTT_DIRECT
+#### <a name="FEATURE_MQTT_DIRECT">FEATURE_MQTT_DIRECT</a>
 + MQTT直连功能开关, 所谓MQTT直连是指设备和阿里云服务器之间使用 `MQTT` 协议进行连接, 而不会前置基于 `HTTP` 协议认证的交互过程
 + 可取的值是 `y` 或者 `n`
 + 它依赖于 `FEATURE_MQTT_COMM_ENABLED` 的值是 `y`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/infra/system`
 
-#### FEATURE_MQTT_SHADOW
+#### <a name="FEATURE_MQTT_SHADOW">FEATURE_MQTT_SHADOW</a>
 + MQTT设备影子开关, 所谓MQTT设备影子是指设备在阿里云服务器之间上以JSON文档保留一份设备数据的镜像
 + 可取的值是 `y` 或者 `n`
 + 它依赖于 `FEATURE_MQTT_COMM_ENABLED` 的值是 `y`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/shadow`
 
-#### FEATURE_OTA_ENABLED
+#### <a name="FEATURE_OTA_ENABLED">FEATURE_OTA_ENABLED</a>
 + 固件升级功能开关, 所谓固件升级是指设备从阿里云服务器上下载用户在IoT控制台中上传的固件文件功能
 + 可取的值是 `y` 或者 `n`
 + 它依赖于 `FEATURE_MQTT_COMM_ENABLED` 或者 `FEATURE_COAP_COMM_ENABLED` 的值是 `y`
 + 对应的源码目录是 `src/services/ota`
 
-#### FEATURE_DEVICE_MODEL_ENABLED
+#### <a name="FEATURE_DEVICE_MODEL_ENABLED">FEATURE_DEVICE_MODEL_ENABLED</a>
 > 在V2.3.0以前的版本中, 这个开关的曾用名是 `FEATURE_SDK_ENHANCE`
 
 + 高级版物模型能力的功能开关, 所谓高级版物模型能力是指设备可使用基于服务/属性/事件三要素的Alink协议和服务端通信
@@ -331,22 +353,22 @@ output/release/bin
 + 它被 `FEATURE_DEVICE_MODEL_GATEWAY` 所依赖
 + 对应的源码目录是 `src/services/linkkit`
 
-#### FEATURE_SUBDEVICE_ENABLED
+#### <a name="FEATURE_SUBDEVICE_ENABLED">FEATURE_SUBDEVICE_ENABLED</a>
 + 旧版子设备管理能力的功能开关, 所谓子设备管理能力是指设备可代理其它不具有直接连云通道的设备, 上报和接收MQTT消息
 + 可取的值是 `y` 或者 `n`
 + 它依赖于 `FEATURE_MQTT_COMM_ENABLED` 的值是 `y`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/subdev`
 
-#### FEATURE_SUPPORT_ITLS
-#### FEATURE_SUPPORT_TLS
+#### <a name="FEATURE_SUPPORT_ITLS">FEATURE_SUPPORT_ITLS</a>
+#### <a name="FEATURE_SUPPORT_TLS">FEATURE_SUPPORT_TLS</a>
 + 在TLS层是否使用iTLS的功能开关, 所谓iTLS是阿里巴巴基于ID2商业产品提供的特有闭源安全连接协议
 + 可取的值是 `y` 或者 `n`, `FEATURE_SUPPORT_ITLS` 和 `FEATURE_SUPPORT_TLS` 的取值**必须不同**
 + 它不依赖其它的 `FEATURE_XXX`
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/ref-impl/hal`
 
-#### FEATURE_WIFI_PROVISION_ENABLED
+#### <a name="FEATURE_WIFI_PROVISION_ENABLED">FEATURE_WIFI_PROVISION_ENABLED</a>
 > 在V2.3.0以前的版本中, 这个开关的曾用名是 `FEATURE_WIFI_AWSS_ENABLED`
 
 + WiFi配网的功能开关, 所谓WiFi配网是阿里巴巴自研的一种从手机app发送WiFi网络的SSID和密码给设备端的通信协议
@@ -355,14 +377,14 @@ output/release/bin
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/awss`
 
-## 典型产品的 make.settings 示例
+## <a name="典型产品的 make.settings 示例">典型产品的 make.settings 示例</a>
 > 解压之后, 打开功能配置文件 `make.settings`, 根据需要编辑配置项, 使用不同的编译配置, 编译输出的SDK内容以及examples都有所不同
 >
 > 以下针对C-SDK的客户中, 较多出现的几种产品形态, 给出典型的配置文件, **并在注释中说明为什么这样配置**
 
 注: 2.2.1版本中若要使用WiFi配网功能, 请将 `FEATURE_WIFI_AWSS_ENABLED = y` 一行放置为 make.setting 的第一个配置项, 否则会工作异常
 
-### 不具有网关功能的WiFi模组
+### <a name="不具有网关功能的WiFi模组">不具有网关功能的WiFi模组</a>
 这种场景下客户使用WiFi上行的MCU模组, 比如乐鑫ESP8266, 庆科MK3060等.
 
 这种场景下, 设备和阿里云直接的连接只用于它自己和云端的通信, 不会用于代理给其它嵌入式设备做消息上报和指令下发或固件升级等.
@@ -376,7 +398,7 @@ output/release/bin
     FEATURE_SUPPORT_TLS          = y          # 绝大多数的客户都是用标准的TLS协议连接公网
     FEATURE_SUPPORT_ITLS         = n          # 阿里私有的iTLS标准和TLS是互斥的, 上面把TLS打开了, 这里必须关闭
 
-### 具有网关功能的WiFi模组
+### <a name="具有网关功能的WiFi模组">具有网关功能的WiFi模组</a>
 这种场景下客户使用WiFi上行的MCU模组, 比如庆科MK3080等.
 
 这种场景下, 设备和阿里云直接的连接不仅用于它自己和云端的通信, 还会用于代理给其它嵌入式设备做消息上报和指令下发或固件升级等.
@@ -390,7 +412,7 @@ output/release/bin
     FEATURE_SUPPORT_TLS          = y          # 绝大多数的客户都是用标准的TLS协议连接公网
     FEATURE_SUPPORT_ITLS         = n          # 阿里私有的iTLS标准和TLS是互斥的, 上面把TLS打开了, 这里必须关闭
 
-### 蜂窝网模组
+### <a name="蜂窝网模组">蜂窝网模组</a>
 这种场景下设备直接连接GPRS/3G/4G网络
 
     FEATURE_MQTT_COMM_ENABLED    = y          # 虽然CoAP更省电, 但不能做云端消息的及时下推, 所以目前蜂窝网模组仍主要用MQTT的方式上云
@@ -402,7 +424,7 @@ output/release/bin
     FEATURE_SUPPORT_TLS          = y          # 绝大多数的客户都是用标准的TLS协议连接公网, 对蜂窝网模组, 甚至可能连这个选项都关闭
     FEATURE_SUPPORT_ITLS         = n          # 蜂窝网模组有不少是做不加密通信(FEATURE_SUPPORT_TLS = n), 有加密也是走TLS, 所以ITLS都是关闭的
 
-### 基于Linux系统的网关
+### <a name="基于Linux系统的网关">基于Linux系统的网关</a>
 比如家庭网关, 工业网关等, 一般是相对MCU模组来说, 性能强大的多, 资源丰富的多的设备
 
     FEATURE_MQTT_COMM_ENABLED    = y          # 一般Linux网关都有固定供电, 所以都采用MQTT的方式上云
@@ -414,12 +436,12 @@ output/release/bin
     FEATURE_SUPPORT_TLS          = y          # 绝大多数的客户都是用标准的TLS协议连接公网
     FEATURE_SUPPORT_ITLS         = n          # 阿里私有的iTLS标准和TLS是互斥的, 上面把TLS打开了, 这里必须关闭
 
-## 基于 make 编译到主机例程
+## <a name="基于 make 编译到主机例程">基于 make 编译到主机例程</a>
 > 本节的示例适用于开发者的开发环境是 Ubuntu16.04 的Linux主机的情况
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### 用 make 为64位Linux编译
+#### <a name="用 make 为64位Linux编译">用 make 为64位Linux编译</a>
 > 希望编译产物适用于64位的Ubuntu的目标平台时
 >
 > C-SDK对其HAL和TLS都已有官方提供的参考实现, 因此可以完整编译出所有的库和例子程序
@@ -473,7 +495,7 @@ output/release/bin
 | `linkkit-example-solo`  | 高级版(旧版API)的例程, 可演示 `linkkit_xxx()` 接口的使用
 | `mqtt-example`          | 基础版的例程, 可演示 `IOT_XXX()` 接口的使用
 
-#### 用 make 为32位Linux编译
+#### <a name="用 make 为32位Linux编译">用 make 为32位Linux编译</a>
 > 如果您编译SDK是在一台安装了32位 Linux 的机器上, 那么直接重复上面 [用 make 为64位Linux编译](#用 make 为64位Linux编译) 的步骤, 即可得到32位的库和例程
 >
 > 如果您是在安装了64位 `Ubuntu16.04` 的机器上, 需要编译出32位的库, 请按照下文操作
@@ -566,7 +588,7 @@ output/release/bin
     output/release/bin/sdk-testsuites:            ELF 32-bit LSB executable, Intel 80386, ... stripped
     output/release/bin/uota_app-example:          ELF 32-bit LSB executable, Intel 80386, ... stripped
 
-#### 用 make 为Windows编译
+#### <a name="用 make 为Windows编译">用 make 为Windows编译</a>
 
 安装 mingw-w64-i686 工具链
 ---
@@ -613,12 +635,12 @@ output/release/bin
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/win_mqtt_example.png)
 
-## 基于 make 交叉编译到嵌入式平台
+## <a name="基于 make 交叉编译到嵌入式平台">基于 make 交叉编译到嵌入式平台</a>
 > 本节的示例适用于开发者的开发环境是 Ubuntu16.04 的Linux主机的情况
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### 用 make 为 arm-linux 编译
+#### <a name="用 make 为 arm-linux 编译">用 make 为 arm-linux 编译</a>
 *本节的例子, 在 [第三章 移植指南](#第三章 移植指南) 中也有描述, 是作为一个演示跨平台移植的典型, 会写的更为详细*
 
 安装交叉编译工具链
@@ -689,7 +711,7 @@ output/release/bin
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 | `libiot_tls.a`  | 裁剪过的 `mbedtls`, 提供了 `mbedtls_xxx()` 接口, 支撑 `libiot_hal.a`
 
-#### 用 make 为庆科模组 MK3060/MK3080 编译
+#### <a name="用 make 为庆科模组 MK3060/MK3080 编译">用 make 为庆科模组 MK3060/MK3080 编译</a>
 
 选择平台配置
 ---
@@ -744,7 +766,7 @@ output/release/bin
 |-----------------|-------------------------------------------------------------
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 
-#### 用 make 为乐鑫模组 ESP8266 编译
+#### <a name="用 make 为乐鑫模组 ESP8266 编译">用 make 为乐鑫模组 ESP8266 编译</a>
 
 选择平台配置
 ---
@@ -798,12 +820,12 @@ output/release/bin
 |-----------------|-------------------------------------------------------------
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 
-## 在 Ubuntu 上使用 cmake 的编译示例
+## <a name="在 Ubuntu 上使用 cmake 的编译示例">在 Ubuntu 上使用 cmake 的编译示例</a>
 > 本节的示例适用于开发者的开发环境是 Ubuntu16.04 的Linux主机的情况
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### 用 cmake 为64位Linux编译
+#### <a name="用 cmake 为64位Linux编译">用 cmake 为64位Linux编译</a>
 
 从 CMakeLists.txt 构建makefile
 ---
@@ -857,7 +879,7 @@ output/release/bin
 
     libiot_hal.so  libiot_sdk.so  libiot_tls.so
 
-#### 用 cmake 为32位Linux编译
+#### <a name="用 cmake 为32位Linux编译">用 cmake 为32位Linux编译</a>
 
 修改 CMakeLists.txt 文件
 ---
@@ -912,7 +934,7 @@ output/release/bin
 
     libiot_hal.so  libiot_sdk.so  libiot_tls.so
 
-#### 用 cmake 为arm-linux编译
+#### <a name="用 cmake 为arm-linux编译">用 cmake 为arm-linux编译</a>
     sudo apt-get install -y gcc-arm-linux-gnueabihf
 
 以如下命令和输出确认交叉编译工具链已安装好
@@ -1006,7 +1028,7 @@ output/release/bin
 
     libiot_hal.so  libiot_sdk.so  libiot_tls.so
 
-#### 用 cmake 为Windows编译
+#### <a name="用 cmake 为Windows编译">用 cmake 为Windows编译</a>
 安装 mingw-w64-i686 工具链
 ---
 在 `Ubuntu16.04` 上, 运行如下命令安装交叉编译工具链
@@ -1074,7 +1096,7 @@ output/release/bin
     make -j32
 
 
-## 在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例
+## <a name="在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例">在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例</a>
 
 >本节的示例适用于开发者的开发环境是Windows7 SP1
 
@@ -1082,7 +1104,7 @@ output/release/bin
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### 环境配置
+#### <a name="环境配置">环境配置</a>
 安装Visual Studio 2015
 ---
 
@@ -1112,7 +1134,7 @@ output/release/bin
 ---
 从 [gitbash官网](https://git-scm.com/download/win) 下载安装
 
-#### 配置Windows环境下的cmake文件
+#### <a name="配置Windows环境下的cmake文件">配置Windows环境下的cmake文件</a>
 
 下载linkkit C SDK的压缩包, 解压
 
@@ -1239,7 +1261,7 @@ visual_studio_cmake.patch的具体内容如下:
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_hal)
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_tls)
 
-#### 创建 Visual Studio 工程
+#### <a name="创建 Visual Studio 工程">创建 Visual Studio 工程</a>
 
     mkdir ooo
     cd ooo
@@ -1247,7 +1269,7 @@ visual_studio_cmake.patch的具体内容如下:
 
 在执行cmake命令过程中可能报错, 请参考[cmake编译错误处理](#cmake编译错误处理)
 
-#### 使用 Visual Studio 工程
+#### <a name="使用 Visual Studio 工程">使用 Visual Studio 工程</a>
 打开 Visual Studio 工程
 ---
 鼠标右键打开红框标注的文件
@@ -1274,7 +1296,7 @@ http2_example工程的使用
 ---
 选中http2_example, 其余操作跟mqtt_example类似
 
-#### cmake编译错误处理
+#### <a name="cmake编译错误处理">cmake编译错误处理</a>
 如果碰到下列错误, 说明Visual Studio 2015 C++并没有安装完成, 建议在这个IDE中创建并且编译一个C++工程
 
 按照提示安装所有缺失的工具, 直到编译和运行都正确为止

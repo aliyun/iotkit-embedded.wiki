@@ -1,5 +1,32 @@
-# Alink协议API详解
-## IOT_Linkkit_Open
+# <a name="目录">目录</a>
++ [Alink协议API详解](#Alink协议API详解)
+    * [IOT_Linkkit_Open](#IOT_Linkkit_Open)
+    * [IOT_Linkkit_Connect](#IOT_Linkkit_Connect)
+    * [IOT_Linkkit_Yield](#IOT_Linkkit_Yield)
+    * [IOT_Linkkit_Close](#IOT_Linkkit_Close)
+    * [IOT_Linkkit_TriggerEvent](#IOT_Linkkit_TriggerEvent)
+    * [IOT_Linkkit_Report](#IOT_Linkkit_Report)
+    * [IOT_Linkkit_Query](#IOT_Linkkit_Query)
+    * [IOT_RegisterCallback](#IOT_RegisterCallback)
+    * [IOT_Ioctl](#IOT_Ioctl)
++ [Event列表详解](#Event列表详解)
+    * [ITE_CONNECT_SUCC](#ITE_CONNECT_SUCC)
+    * [ITE_DISCONNECTED](#ITE_DISCONNECTED)
+    * [ITE_RAWDATA_ARRIVED](#ITE_RAWDATA_ARRIVED)
+    * [ITE_SERVICE_REQUST](#ITE_SERVICE_REQUST)
+    * [ITE_PROPERTY_SET](#ITE_PROPERTY_SET)
+    * [ITE_PROPERTY_GET](#ITE_PROPERTY_GET)
+    * [ITE_REPORT_REPLY](#ITE_REPORT_REPLY)
+    * [ITE_TRIGGER_EVENT_REPLY](#ITE_TRIGGER_EVENT_REPLY)
+    * [ITE_TIMESTAMP_REPLY](#ITE_TIMESTAMP_REPLY)
+    * [ITE_TOPOLIST_REPLY](#ITE_TOPOLIST_REPLY)
+    * [ITE_PERMIT_JOIN](#ITE_PERMIT_JOIN)
+    * [ITE_INITIALIZE_COMPLETED](#ITE_INITIALIZE_COMPLETED)
+    * [ITE_FOTA](#ITE_FOTA)
+    * [ITE_COTA](#ITE_COTA)
+
+# <a name="Alink协议API详解">Alink协议API详解</a>
+## <a name="IOT_Linkkit_Open">IOT_Linkkit_Open</a>
 
 原型
 ---
@@ -55,7 +82,7 @@ typedef struct {
 
 -----
 
-## IOT_Linkkit_Connect
+## <a name="IOT_Linkkit_Connect">IOT_Linkkit_Connect</a>
 
 原型
 ---
@@ -83,7 +110,7 @@ int IOT_Linkkit_Connect(int devid);
 
 -----
 
-## IOT_Linkkit_Yield
+## <a name="IOT_Linkkit_Yield">IOT_Linkkit_Yield</a>
 
 原型
 ---
@@ -108,7 +135,7 @@ void IOT_Linkkit_Yield(int timeout_ms);
 
 -----
 
-## IOT_Linkkit_Close
+## <a name="IOT_Linkkit_Close">IOT_Linkkit_Close</a>
 
 原型
 ---
@@ -136,7 +163,7 @@ int IOT_Linkkit_Close(int devid);
 
 -----
 
-## IOT_Linkkit_TriggerEvent
+## <a name="IOT_Linkkit_TriggerEvent">IOT_Linkkit_TriggerEvent</a>
 
 原型
 ---
@@ -168,7 +195,7 @@ int IOT_Linkkit_TriggerEvent(int devid, char *eventid, int eventid_len, char *pa
 
 -----
 
-## IOT_Linkkit_Report
+## <a name="IOT_Linkkit_Report">IOT_Linkkit_Report</a>
 
 原型
 ---
@@ -226,7 +253,7 @@ typedef enum {
 
 -----
 
-## IOT_Linkkit_Query
+## <a name="IOT_Linkkit_Query">IOT_Linkkit_Query</a>
 
 原型
 ---
@@ -284,7 +311,7 @@ typedef enum {
 
 -----
 
-## IOT_RegisterCallback
+## <a name="IOT_RegisterCallback">IOT_RegisterCallback</a>
 
 原型
 ---
@@ -354,7 +381,7 @@ typedef enum {
 | [ITE_FOTA](#ITE_FOTA)                                   | int callback(int type, const char *version);                                                                                                                    | Linkkit收到可用固件的通知时
 | [ITE_COTA](#ITE_COTA)                                   | int callback(int type, const char *config_id, int config_size, const char *get_type, const char *sign, const char *sign_method, const char *url);               | Linkkit收到可用远程配置文件的通知时
 
-## IOT_Ioctl
+## <a name="IOT_Ioctl">IOT_Ioctl</a>
 
 原型
 ---
@@ -413,8 +440,8 @@ typedef enum {
 
 -----
 
-# Event列表详解
-## ITE_CONNECT_SUCC
+# <a name="Event列表详解">Event列表详解</a>
+## <a name="ITE_CONNECT_SUCC">ITE_CONNECT_SUCC</a>
 
 原型
 ---
@@ -439,7 +466,7 @@ int callback(void);
 | 0   | 事件处理成功
 | -1  | 事件处理失败
 
-## ITE_DISCONNECTED
+## <a name="ITE_DISCONNECTED">ITE_DISCONNECTED</a>
 
 原型
 ---
@@ -464,7 +491,7 @@ int callback(void);
 
 -----
 
-## ITE_RAWDATA_ARRIVED
+## <a name="ITE_RAWDATA_ARRIVED">ITE_RAWDATA_ARRIVED</a>
 
 原型
 ---
@@ -493,7 +520,7 @@ int callback(const int devid, const unsigned char *payload, const int payload_le
 
 -----
 
-## ITE_SERVICE_REQUST
+## <a name="ITE_SERVICE_REQUST">ITE_SERVICE_REQUST</a>
 
 原型
 ---
@@ -528,7 +555,7 @@ int callback(const int devid, const char *serviceid, const int serviceid_len, co
 
 -----
 
-## ITE_PROPERTY_SET
+## <a name="ITE_PROPERTY_SET">ITE_PROPERTY_SET</a>
 
 原型
 ---
@@ -558,7 +585,7 @@ int callback(const int devid, const char *request, const int request_len);
 
 -----
 
-## ITE_PROPERTY_GET
+## <a name="ITE_PROPERTY_GET">ITE_PROPERTY_GET</a>
 
 原型
 ---
@@ -591,7 +618,7 @@ int callback(const int devid, const char *request, const int request_len, char *
 
 -----
 
-## ITE_REPORT_REPLY
+## <a name="ITE_REPORT_REPLY">ITE_REPORT_REPLY</a>
 
 原型
 ---
@@ -623,7 +650,7 @@ int callback(const int devid, const int msgid, const int code, const char *reply
 
 -----
 
-## ITE_TRIGGER_EVENT_REPLY
+## <a name="ITE_TRIGGER_EVENT_REPLY">ITE_TRIGGER_EVENT_REPLY</a>
 
 原型
 ---
@@ -657,7 +684,7 @@ int callback(const int devid, const int msgid, const int code, const char *event
 
 -----
 
-## ITE_TIMESTAMP_REPLY
+## <a name="ITE_TIMESTAMP_REPLY">ITE_TIMESTAMP_REPLY</a>
 
 原型
 ---
@@ -685,7 +712,7 @@ int callback(const char *timestamp);
 
 -----
 
-## ITE_TOPOLIST_REPLY
+## <a name="ITE_TOPOLIST_REPLY">ITE_TOPOLIST_REPLY</a>
 
 原型
 ---
@@ -717,7 +744,7 @@ int callback(const int devid, const int msgid, const int code, const char * payl
 
 -----
 
-## ITE_PERMIT_JOIN
+## <a name="ITE_PERMIT_JOIN">ITE_PERMIT_JOIN</a>
 
 原型
 ---
@@ -746,7 +773,7 @@ int callback(const char * product_key, const int time);
 
 -----
 
-## ITE_INITIALIZE_COMPLETED
+## <a name="ITE_INITIALIZE_COMPLETED">ITE_INITIALIZE_COMPLETED</a>
 
 原型
 ---
@@ -774,7 +801,7 @@ int callback(const int devid);
 
 -----
 
-## ITE_FOTA
+## <a name="ITE_FOTA">ITE_FOTA</a>
 
 原型
 ---
@@ -803,7 +830,7 @@ int callback(int type, const char *version);
 
 -----
 
-## ITE_COTA
+## <a name="ITE_COTA">ITE_COTA</a>
 
 原型
 ---

@@ -1,5 +1,29 @@
+# <a name="目录">目录</a>
++ [附录C 云端接口说明](#附录C 云端接口说明)
+    * [C.1 设备身份注册](#C.1 设备身份注册)
+        - [直连设备动态注册(一型一密)](#直连设备动态注册(一型一密))
+        - [子设备动态注册](#子设备动态注册)
+        - [子设备动态注销](#子设备动态注销)
+    * [C.2 子设备与网关的拓扑关系](#C.2 子设备与网关的拓扑关系)
+        - [添加拓扑关系](#添加拓扑关系)
+        - [删除拓扑关系](#删除拓扑关系)
+        - [获取拓扑关系列表](#获取拓扑关系列表)
+        - [设备发现上报](#设备发现上报)
+        - [通知设备添加拓扑关系](#通知设备添加拓扑关系)
+    * [C.3 设备属性/服务/事件](#C.3 设备属性/服务/事件)
+        - [设备属性上报](#设备属性上报)
+        - [设备属性设置](#设备属性设置)
+        - [设备属性获取](#设备属性获取)
+        - [设备服务触发(异步)](#设备服务触发(异步))
+        - [设备服务触发(同步)](#设备服务触发(同步))
+        - [数据透传](#数据透传)
+    * [C.4 设备标签](#C.4 设备标签)
+        - [设备标签信息上报](#设备标签信息上报)
+        - [设备标签信息删除](#设备标签信息删除)
+    * [C.5 时间同步](#C.5 时间同步)
 
-# 附录C 云端接口说明
+
+# <a name="附录C 云端接口说明">附录C 云端接口说明</a>
 
 本节描述由阿里云物联网平台定义的, 云端对设备开放的通信接口, 并配合 C-SDK 中的相关部分加以说明, 比如
 
@@ -9,11 +33,11 @@
 + 应用层协议报文格式: JSON, ByteStream ...
 + 设备端 C-SDK 对应的 API 接口
 
-## C.1 设备身份注册
+## <a name="C.1 设备身份注册">C.1 设备身份注册</a>
 
 设备身份注册包含直连设备的动态注册(一型一密)和子设备的动态注册
 
-### 直连设备动态注册(一型一密)
+### <a name="直连设备动态注册(一型一密)">直连设备动态注册(一型一密)</a>
 
 - 动态注册URL: https://{host}/auth/register/device (host根据所选区域不同而有所差别)
 - HTTP Method: post
@@ -66,7 +90,7 @@ Response
         int dynamic_register = 1;
         IOT_Ioctl(IOTX_IOCTL_SET_DYNAMIC_REGISTER, (void *)&dynamic_register);
 
-### 子设备动态注册
+### <a name="子设备动态注册">子设备动态注册</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/sub/register
 - 下行topic: /sys/{productKey}/{deviceName}/thing/sub/register_reply
@@ -120,7 +144,7 @@ Response
          */
         linkkit_gateway_subdev_register(subdev_pk,subdev_dn,subdev_ds);
 
-### 子设备动态注销
+### <a name="子设备动态注销">子设备动态注销</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/sub/unregister
 - 下行topic: /sys/{productKey}/{deviceName}/thing/sub/unregister_reply
@@ -159,11 +183,11 @@ Response
 
  - 此接口SDK暂不露出
 
-## C.2 子设备与网关的拓扑关系
+## <a name="C.2 子设备与网关的拓扑关系">C.2 子设备与网关的拓扑关系</a>
 
 网关可添加/删除与子设备的拓扑关系
 
-### 添加拓扑关系
+### <a name="添加拓扑关系">添加拓扑关系</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/topo/add
 - 下行topic: /sys/{productKey}/{deviceName}/thing/topo/add_reply
@@ -206,7 +230,7 @@ Response
 - 当前SDK默认使用hmacsha1计算签名
 - 使用方法: 目前添加拓扑关系的功能已并入 [linkkit_gateway_subdev_register](#linkkit_gateway_subdev_register) 接口中
 
-### 删除拓扑关系
+### <a name="删除拓扑关系">删除拓扑关系</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/topo/delete
 - 下行topic: /sys/{productKey}/{deviceName}/thing/topo/delete_reply
@@ -243,7 +267,7 @@ Response
 
 - 使用方法: 目前添删除拓扑关系的功能已并入 [linkkit_gateway_subdev_unregister](#linkkit_gateway_subdev_unregister) 接口中
 
-### 获取拓扑关系列表
+### <a name="获取拓扑关系列表">获取拓扑关系列表</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/topo/get
 - 下行topic: /sys/{productKey}/{deviceName}/thing/topo/get_reply
@@ -281,7 +305,7 @@ Response
 
 - 此接口SDK暂不露出
 
-### 设备发现上报
+### <a name="设备发现上报">设备发现上报</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/list/found
 - 下行topic: /sys/{productKey}/{deviceName}/thing/list/found_reply
@@ -322,7 +346,7 @@ Response
 
 - 此接口SDK暂不露出
 
-### 通知设备添加拓扑关系
+### <a name="通知设备添加拓扑关系">通知设备添加拓扑关系</a>
 
 - 下行topic: /sys/{productKey}/{deviceName}/thing/topo/add/notify
 - 上行topic: /sys/{productKey}/{deviceName}/thing/topo/add/notify_reply
@@ -360,7 +384,7 @@ Response
 
 - 此接口SDK暂不露出
 
-## C.3 设备属性/服务/事件
+## <a name="C.3 设备属性/服务/事件">C.3 设备属性/服务/事件</a>
 
 关于对设备物模型的操作将在这里介绍
 
@@ -370,7 +394,7 @@ Response
 
 事件: 当设备有重要事件需要上报时使用. 事件只能由设备主动发起, 云端被动接收
 
-### 设备属性上报
+### <a name="设备属性上报">设备属性上报</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/event/property/post
 - 下行topic: /sys/{productKey}/{deviceName}/thing/event/property/post_reply
@@ -425,7 +449,7 @@ Response
         int linkkit_gateway_post_property_json_sync(int devid, char *property, int timeout_ms);
         int linkkit_gateway_post_property_json(int devid, char *property, int timeout_ms, void (*func)(int retval, void *ctx),void *ctx);
 
-### 设备属性设置
+### <a name="设备属性设置">设备属性设置</a>
 
 - 下行topic: /sys/{productKey}/{deviceName}/thing/service/property/set
 - 上行topic: /sys/{productKey}/{deviceName}/thing/service/property/set_reply
@@ -474,7 +498,7 @@ Response
         int (*thing_prop_changed)(const void *thing_id, const char *property, void *ctx);
         int deprecated linkkit_get_value( [linkkit_method_get_](#linkkit_method_get_) t method_get, const void *thing_id, const char *identifier,void *value, char **value_str);
 
-### 设备属性获取
+### <a name="设备属性获取">设备属性获取</a>
 
 - 下行topic: /sys/{productKey}/{deviceName}/thing/service/property/get
 - 上行topic: /sys/{productKey}/{deviceName}/thing/event/property/post
@@ -506,7 +530,7 @@ Response
 
 说明: 由于目前云端会直接从自己的设备缓存中返回属性值给用户, 此接口暂时无效
 
-### 设备服务触发(异步)
+### <a name="设备服务触发(异步)">设备服务触发(异步)</a>
 
 - 下行topic: /sys/{productKey}/{deviceName}/thing/service/{serviceid}
 - 上行topic: /sys/{productKey}/{deviceName}/thing/service/{serviceid}_reply.
@@ -547,7 +571,7 @@ Response
         /* 网关回调函数 */
         int (*call_service)(char *identifier, char *in, char *out, int out_len, void *ctx);
 
-### 设备服务触发(同步)
+### <a name="设备服务触发(同步)">设备服务触发(同步)</a>
 
 - 下行topic: /sys/${productKey}/${deviceName}/rrpc/request/${messageId}
 - 上行topic: /sys/${productKey}/${deviceName}/rrpc/response/${messageId}
@@ -592,7 +616,7 @@ Response
                         char **response,
                         int *response_len); -->
 
-### 数据透传
+### <a name="数据透传">数据透传</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/model/up_raw
 - 下行topic: /sys/{productKey}/{deviceName}/thing/model/up_raw_reply
@@ -619,11 +643,11 @@ Response
         /* 网关透传下行接口 */
         ssize_t (*down_rawdata)(const void *in, int in_len, void *out, int out_len, void *ctx);
 
-## C.4 设备标签
+## <a name="C.4 设备标签">C.4 设备标签</a>
 
 设备有一些标签, 如厂商信息, 设备型号信息. 这种扩展信息比较静态, 一般只做为展示使用, 设备可以将这些信息存储在标签中
 
-### 设备标签信息上报
+### <a name="设备标签信息上报">设备标签信息上报</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/deviceinfo/update
 - 下行topic: /sys/{productKey}/{deviceName}/thing/deviceinfo/update_reply
@@ -672,7 +696,7 @@ Response
                             linkkit_extinfo_t *extinfos,
                             int nb_extinfos, int timeout_ms);
 
-### 设备标签信息删除
+### <a name="设备标签信息删除">设备标签信息删除</a>
 
 - 上行topic: /sys/{productKey}/{deviceName}/thing/deviceinfo/delete
 - 下行topic: /sys/{productKey}/{deviceName}/thing/deviceinfo/delete_reply
@@ -717,7 +741,7 @@ Response
         /* 网关接口 */
         int linkkit_gateway_delete_extinfos(int devid, linkkit_extinfo_t *extinfos, int nb_extinfos, int timeout_ms);
 
-## C.5 时间同步
+## <a name="C.5 时间同步">C.5 时间同步</a>
 
 - 上行topic: /ext/ntp/{productKey}/{deviceName}/request
 - 下行topic: /ext/ntp/{productKey}/{deviceName}/response

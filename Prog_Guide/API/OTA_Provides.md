@@ -1,5 +1,17 @@
-# OTA下载API详解
-## IOT_OTA_Init
+# <a name="目录">目录</a>
++ [OTA下载API详解](#OTA下载API详解)
+    * [IOT_OTA_Init](#IOT_OTA_Init)
+    * [IOT_OTA_Deinit](#IOT_OTA_Deinit)
+    * [IOT_OTA_ReportVersion](#IOT_OTA_ReportVersion)
+    * [IOT_OTA_ReportProgress](#IOT_OTA_ReportProgress)
+    * [IOT_OTA_IsFetching](#IOT_OTA_IsFetching)
+    * [IOT_OTA_IsFetchFinish](#IOT_OTA_IsFetchFinish)
+    * [IOT_OTA_FetchYield](#IOT_OTA_FetchYield)
+    * [IOT_OTA_Ioctl](#IOT_OTA_Ioctl)
+    * [IOT_OTA_GetLastError](#IOT_OTA_GetLastError)
+
+# <a name="OTA下载API详解">OTA下载API详解</a>
+## <a name="IOT_OTA_Init">IOT_OTA_Init</a>
 
 原型
 ---
@@ -29,7 +41,7 @@ void *IOT_OTA_Init(const char *product_key, const char *device_name, void *ch_si
 
 -----
 
-## IOT_OTA_Deinit
+## <a name="IOT_OTA_Deinit">IOT_OTA_Deinit</a>
 
 原型
 ---
@@ -57,7 +69,7 @@ int IOT_OTA_Deinit(void *handle)
 
 -----
 
-## IOT_OTA_ReportVersion
+## <a name="IOT_OTA_ReportVersion">IOT_OTA_ReportVersion</a>
 
 原型
 ---
@@ -86,7 +98,7 @@ int IOT_OTA_ReportVersion(void *handle, const char *version);
 
 -----
 
-## IOT_OTA_ReportProgress
+## <a name="IOT_OTA_ReportProgress">IOT_OTA_ReportProgress</a>
 
 原型
 ---
@@ -136,7 +148,7 @@ typedef enum {
 
 -----
 
-## IOT_OTA_IsFetching
+## <a name="IOT_OTA_IsFetching">IOT_OTA_IsFetching</a>
 
 原型
 ---
@@ -164,7 +176,7 @@ int IOT_OTA_IsFetching(void *handle);
 
 -----
 
-## IOT_OTA_IsFetchFinish
+## <a name="IOT_OTA_IsFetchFinish">IOT_OTA_IsFetchFinish</a>
 
 原型
 ---
@@ -192,7 +204,7 @@ int IOT_OTA_IsFetchFinish(void *handle);
 
 -----
 
-## IOT_OTA_FetchYield
+## <a name="IOT_OTA_FetchYield">IOT_OTA_FetchYield</a>
 
 原型
 ---
@@ -222,7 +234,7 @@ int IOT_OTA_FetchYield(void *handle, char *buf, uint32_t buf_len, uint32_t timeo
 
 -----
 
-## IOT_OTA_Ioctl
+## <a name="IOT_OTA_Ioctl">IOT_OTA_Ioctl</a>
 
 原型
 ---
@@ -288,7 +300,7 @@ typedef enum {
 
 -----
 
-## IOT_OTA_GetLastError
+## <a name="IOT_OTA_GetLastError">IOT_OTA_GetLastError</a>
 
 原型
 ---

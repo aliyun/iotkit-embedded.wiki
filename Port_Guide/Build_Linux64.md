@@ -1,6 +1,11 @@
-# 目标系统为64位Linux
+# <a name="目录">目录</a>
++ [目标系统为64位Linux](#目标系统为64位Linux)
+    * [使用 `make`+`gcc` 编译SDK](#使用 `make`+`gcc` 编译SDK)
+    * [使用 `cmake` 编译SDK](#使用 `cmake` 编译SDK)
 
-## 使用 `make`+`gcc` 编译SDK
+# <a name="目标系统为64位Linux">目标系统为64位Linux</a>
+
+## <a name="使用 `make`+`gcc` 编译SDK">使用 `make`+`gcc` 编译SDK</a>
 
 > C-SDK对其HAL和TLS都已有官方提供的参考实现, 因此可以完整编译出所有的库和例子程序
 
@@ -53,7 +58,7 @@
 | `linkkit-example-solo`  | 高级版(旧版API)的例程, 可演示 `linkkit_xxx()` 接口的使用
 | `mqtt-example`          | 基础版的例程, 可演示 `IOT_XXX()` 接口的使用
 
-## 使用 `cmake` 编译SDK
+## <a name="使用 `cmake` 编译SDK">使用 `cmake` 编译SDK</a>
 
 从 CMakeLists.txt 构建makefile
 ---

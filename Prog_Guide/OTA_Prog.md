@@ -1,9 +1,20 @@
+# <a name="目录">目录</a>
+    * [用高级版接口实现的OTA例程](#用高级版接口实现的OTA例程)
+    * [用基础版接口实现的OTA例程](#用基础版接口实现的OTA例程)
++ [OTA功能API](#OTA功能API)
+    * [用基础版接口实现OTA功能涉及的API](#用基础版接口实现OTA功能涉及的API)
+    * [用高级版接口实现OTA功能涉及的API](#用高级版接口实现OTA功能涉及的API)
++ [需要实现的HAL](#需要实现的HAL)
+    * [用基础版接口实现OTA功能需要实现的API](#用基础版接口实现OTA功能需要实现的API)
+    * [用高级版接口实现OTA功能需要实现的API](#用高级版接口实现OTA功能需要实现的API)
++ [HAL的参考实现](#HAL的参考实现)
+
 
 通过OTA的API可以实现设备端固件下载， `但是如何存储/使用下载到的固件, 需要用户实现`. 存储固件是指将下载到的固件存储到FLASH等介质上. 使用固件, 包括加载新下载的固件, 需要用户根据业务的具体需求(比如需要用户点击升级按钮)来实现.
 更多OTA相关功能说明可查看[OTA服务](https://iot.console.aliyun.com/service/ota)
 下面用两个例子分别说明如何用`高级版`和`基础版`接口来实现OTA功能
 
-## 用高级版接口实现的OTA例程
+## <a name="用高级版接口实现的OTA例程">用高级版接口实现的OTA例程</a>
 
 > 现对照 `examples/linkkit/linkkit_example_solo.c` 例程分步骤讲解通过高级版接口实现OTA固件升级的功能
 
@@ -92,7 +103,7 @@ IOT_Linkkit_Connect订阅了固件升级有关的topic, 因此服务端在发布
 ---
 开始下载前, linkkit会调用HAL_Firmware_Persistence_Start去打开固件文件, 获取到一个可以写入的fd. 开始下载后, linkkit会调用HAL_Firmware_Persistence_Write去存储固件文件. 下载结束后, linkkit会调用HAL_Firmware_Persistence_Stop去关闭固件文件. 高级版的接口实现OTA的功能的过程中, 用户只要需要实现`这三个HAL函数`就能实现固件的存储. 但是在存储完成后, 如何使用新的固件(比如选择时机重启以加载新固件), 用户还需要自己另外实现
 
-## 用基础版接口实现的OTA例程
+## <a name="用基础版接口实现的OTA例程">用基础版接口实现的OTA例程</a>
 > 现对照 `examples/ota/ota_mqtt-example.c` 例程分步骤讲解如何使用基础版的接口实现OTA的功能
 > 基础版接口实现OTA较为复杂，推荐使用高级版接口进行OTA实现
 
@@ -274,8 +285,8 @@ if (NULL != fp) {
 
 
 
-# OTA功能API
-## 用基础版接口实现OTA功能涉及的API
+# <a name="OTA功能API">OTA功能API</a>
+## <a name="用基础版接口实现OTA功能涉及的API">用基础版接口实现OTA功能涉及的API</a>
 | 函数名                                                                                                                                              | 说明
 |-----------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------
 | [IOT_OTA_Init](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/OTA_Provides#IOT_OTA_Init)                        | OTA实例的构造函数, 创建一个OTA会话的句柄并返回
@@ -288,7 +299,7 @@ if (NULL != fp) {
 | [IOT_OTA_IsFetching](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/OTA_Provides#IOT_OTA_IsFetching)            | OTA下载阶段, 判断固件下载是否仍在进行中, 尚未完成全部固件内容的下载
 | [IOT_OTA_ReportProgress](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/OTA_Provides#IOT_OTA_ReportProgress)    | 可选API, OTA下载阶段, 调用此函数向服务端汇报已经下载了全部固件内容的百分之多少
 
-## 用高级版接口实现OTA功能涉及的API
+## <a name="用高级版接口实现OTA功能涉及的API">用高级版接口实现OTA功能涉及的API</a>
 
 | 函数名                                                  | 说明
 |---------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------
@@ -301,10 +312,10 @@ if (NULL != fp) {
 | [IOT_Linkkit_Query](https://code.aliyun.com/edward.yangx/public-docs/wikis/user-guide/linkkit/Prog_Guide/API/Linkkit_Provides#IOT_Linkkit_Query)                 | 向云端发送**存在云端业务数据下发的查询报文**, 包括OTA状态查询/OTA固件下载/子设备拓扑查询/NTP时间查询等各种报文
 
 
-# 需要实现的HAL
-## 用基础版接口实现OTA功能需要实现的API
+# <a name="需要实现的HAL">需要实现的HAL</a>
+## <a name="用基础版接口实现OTA功能需要实现的API">用基础版接口实现OTA功能需要实现的API</a>
 无
-## 用高级版接口实现OTA功能需要实现的API
+## <a name="用高级版接口实现OTA功能需要实现的API">用高级版接口实现OTA功能需要实现的API</a>
 | 函数名                          | 说明
 |---------------------------------|-----------------------------------------
 | HAL_Firmware_Persistence_Start  | 固件持久化开始, 包含OTA功能时必须实现
@@ -312,7 +323,7 @@ if (NULL != fp) {
 | HAL_Firmware_Persistence_Write  | 固件持久化写入, 包含OTA功能时必须实现
 
 
-# HAL的参考实现
+# <a name="HAL的参考实现">HAL的参考实现</a>
 ---
 ```
 static FILE *fp;

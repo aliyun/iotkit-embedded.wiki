@@ -1,4 +1,19 @@
-# 设备影子API
+# <a name="目录">目录</a>
++ [设备影子API](#设备影子API)
++ [Shadow用户API详解](#Shadow用户API详解)
+    * [IOT_Shadow_Construct](#IOT_Shadow_Construct)
+    * [IOT_Shadow_Destroy](#IOT_Shadow_Destroy)
+    * [IOT_Shadow_Yield](#IOT_Shadow_Yield)
+    * [IOT_Shadow_RegisterAttribute](#IOT_Shadow_RegisterAttribute)
+    * [IOT_Shadow_DeleteAttribute](#IOT_Shadow_DeleteAttribute)
+    * [IOT_Shadow_Push](#IOT_Shadow_Push)
+    * [IOT_Shadow_Push_Async](#IOT_Shadow_Push_Async)
+    * [IOT_Shadow_Pull](#IOT_Shadow_Pull)
+    * [IOT_Shadow_PushFormat_Init](#IOT_Shadow_PushFormat_Init)
+    * [IOT_Shadow_PushFormat_Add](#IOT_Shadow_PushFormat_Add)
+    * [IOT_Shadow_PushFormat_Finalize](#IOT_Shadow_PushFormat_Finalize)
+
+# <a name="设备影子API">设备影子API</a>
 
 | 函数名                                                              | 说明
 |---------------------------------------------------------------------|-------------------------------------------------
@@ -14,9 +29,9 @@
 | [IOT_Shadow_DeleteAttribute](#IOT_Shadow_DeleteAttribute)           | 删除一个已被成功注册的数据属性
 | [IOT_Shadow_Yield](#IOT_Shadow_Yield)                               | MQTT的主循环函数, 调用后接受服务端的下推消息, 更新本地的数据属性
 ------
-# Shadow用户API详解
+# <a name="Shadow用户API详解">Shadow用户API详解</a>
 
-## IOT_Shadow_Construct
+## <a name="IOT_Shadow_Construct">IOT_Shadow_Construct</a>
 
 原型
 ---
@@ -80,7 +95,7 @@ typedef struct {
 
 -----
 
-## IOT_Shadow_Destroy
+## <a name="IOT_Shadow_Destroy">IOT_Shadow_Destroy</a>
 
 原型
 ---
@@ -108,7 +123,7 @@ iotx_err_t IOT_Shadow_Destroy(void *phandle);
 
 -----
 
-## IOT_Shadow_Yield
+## <a name="IOT_Shadow_Yield">IOT_Shadow_Yield</a>
 
 原型
 ---
@@ -130,7 +145,7 @@ MQTT的主循环函数, 调用后接受服务端的下推消息, 更新本地的
 
 -----
 
-## IOT_Shadow_RegisterAttribute
+## <a name="IOT_Shadow_RegisterAttribute">IOT_Shadow_RegisterAttribute</a>
 
 原型
 ---
@@ -193,7 +208,7 @@ typedef void (*iotx_shadow_attr_cb_t)(struct iotx_shadow_attr_st *pattr);
 + `callback`: 与属性对应的回调函数
 
 -----
-## IOT_Shadow_DeleteAttribute
+## <a name="IOT_Shadow_DeleteAttribute">IOT_Shadow_DeleteAttribute</a>
 
 原型
 ---
@@ -221,7 +236,7 @@ iotx_err_t IOT_Shadow_DeleteAttribute(void *handle, iotx_shadow_attr_pt pattr);
 | 其他   | 注销失败
 -----
 
-## IOT_Shadow_Push
+## <a name="IOT_Shadow_Push">IOT_Shadow_Push</a>
 
 原型
 ---
@@ -252,7 +267,7 @@ iotx_err_t IOT_Shadow_Push(void *handle, char *data, uint32_t data_len, uint16_t
 | < 0     | 失败
 
 ------
-## IOT_Shadow_Push_Async
+## <a name="IOT_Shadow_Push_Async">IOT_Shadow_Push_Async</a>
 
 原型
 ---
@@ -290,7 +305,7 @@ iotx_err_t IOT_Shadow_Push_Async(
 | < 0     | 失败
 
 ------
-## IOT_Shadow_Pull
+## <a name="IOT_Shadow_Pull">IOT_Shadow_Pull</a>
 
 原型
 ---
@@ -317,7 +332,7 @@ iotx_err_t IOT_Shadow_Pull(void *handle);
 | < 0     | 失败
 
 ------
-## IOT_Shadow_PushFormat_Init
+## <a name="IOT_Shadow_PushFormat_Init">IOT_Shadow_PushFormat_Init</a>
 
 原型
 ---
@@ -362,7 +377,7 @@ typedef struct {
 
 ```
 ------
-## IOT_Shadow_PushFormat_Add
+## <a name="IOT_Shadow_PushFormat_Add">IOT_Shadow_PushFormat_Add</a>
 
 原型
 ---
@@ -415,7 +430,7 @@ typedef struct iotx_shadow_attr_st {
 } iotx_shadow_attr_t, *iotx_shadow_attr_pt;
 ```
 -----
-## IOT_Shadow_PushFormat_Finalize
+## <a name="IOT_Shadow_PushFormat_Finalize">IOT_Shadow_PushFormat_Finalize</a>
 
 原型
 ---

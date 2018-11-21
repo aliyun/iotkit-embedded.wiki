@@ -1,4 +1,12 @@
-# 设备身份认证
+# <a name="目录">目录</a>
++ [设备身份认证](#设备身份认证)
+    * [相关API](#相关API)
+    * [一机一密编程](#一机一密编程)
+    * [一型一密编程](#一型一密编程)
+        - [基础版一型一密示例](#基础版一型一密示例)
++ [支持智能生活开放平台动态连云](#支持智能生活开放平台动态连云)
+
+# <a name="设备身份认证">设备身份认证</a>
 
 设备的身份认证分为一机一密以及一型一密两种：
 + 一机一密：
@@ -9,7 +17,7 @@
 
 **需要注意的是, 使用一型一密获取设备密钥只能获取一次, 当设备端尝试再次使用一型一密时, 云端会拒绝设备端的请求**
 
-## 相关API
+## <a name="相关API">相关API</a>
 
 无论使用高级版还是基础版, 在linkkit启动(高级版为`linkkit_start`, `linkkit_gateway_start`或`IOT_Linkkit_Connect`, 基础版为`IOT_SetupConnInfo`)之前, 使用以下接口配置是否需要使用一型一密:
 ```
@@ -18,7 +26,7 @@ int dynamic_register = 1; /* 0: 不使用一型一密, 1: 使用一型一密 */
 IOT_Ioctl(IOTX_IOCTL_SET_DYNAMIC_REGISTER, (void *)&dynamic_register);
 ```
 
-## 一机一密编程
+## <a name="一机一密编程">一机一密编程</a>
 
 在linkkit启动之前调用以下接口配置为不使用动态注册，以`linkkit_example_solo.c`为例：
 ```
@@ -59,7 +67,7 @@ IOT_Ioctl(IOTX_IOCTL_SET_DYNAMIC_REGISTER, (void *)&dynamic_register);
     }
 ```
 
-## 一型一密编程
+## <a name="一型一密编程">一型一密编程</a>
 
 如果要使用一型一密，只要调用以下接口打开动态注册功能即可。
 ```
@@ -68,7 +76,7 @@ int dynamic_register = 1; /* 1: 使用一型一密 */
 IOT_Ioctl(IOTX_IOCTL_SET_DYNAMIC_REGISTER, (void *)&dynamic_register);
 ```
 
-### 基础版一型一密示例
+### <a name="基础版一型一密示例">基础版一型一密示例</a>
 
 访问`物联网套件控制台`, 选择要打开一型一密功能的产品, 进入`产品详情`, 如下图所示:
 
@@ -187,7 +195,7 @@ SDK会自动调用`HAL_Kv_Set`将之持久化. 若用户尝试对同一设备第
 [inf] _fetch_dynreg_http_resp(110): Http Response Payload: {"code":6289,"message":"device is already active"}
 ```
 
-# 支持智能生活开放平台动态连云
+# <a name="支持智能生活开放平台动态连云">支持智能生活开放平台动态连云</a>
 
 在**智能生活开放平台**海外设备激活联网时, 将统一连接到新加坡激活中心, 平台会将设备自动分配到就近的数据节点, 如: 在美国激活的设备, 会自动连接美国的服务器
 

@@ -1,9 +1,18 @@
+# <a name="目录">目录</a>
++ [V2.3.0](#V2.3.0)
+    * [make.settings 文件](#make.settings 文件)
+    * [全局函数接口](#全局函数接口)
+    * [MQTT函数接口](#MQTT函数接口)
+    * [OTA函数接口](#OTA函数接口)
+    * [Linkkit函数接口](#Linkkit函数接口)
+    * [HAL函数接口](#HAL函数接口)
+
 > 本页面长期记录 Link Kit SDK 在**所有用户可感知方面的变化内容**, 包括但不限于函数接口, 目录文件, 以及配置方式等
 
-# V2.3.0
+# <a name="V2.3.0">V2.3.0</a>
 > V2.3.0版本在2018年11月发布, 相对2018年8月31日发布的V2.2.1版本有如下更动
 
-## make.settings 文件
+## <a name="make.settings 文件">make.settings 文件</a>
 - 对使用 `Ubuntu16.04` 的 `64位` 主机开发的用户, 可以用 `make menuconfig` 命令图形化编辑 `make.settings` 文件
 - `FEATURE_XXX` 系列的选项名字修改
 
@@ -25,13 +34,13 @@
 - 删除以下选项
     + `FEATURE_COAP_DTLS_SUPPORT`: CoAP上云是否经过DTLS加密, 由于总是使能, 不再需要用户配置
 
-## 全局函数接口
+## <a name="全局函数接口">全局函数接口</a>
 - 删除 `IOT_OpenLog()` 和 `IOT_CloseLog()`, 用户可以通过 `IOT_SetLogLevel()` 来控制SDK打印日志的详细程度或者不打印
 - 删除 `IOT_LOG_EMERG` 这个日志等级, 改成 `IOT_LOG_NONE`, 用于 `IOT_SetLogLevel(IOT_LOG_NONE)`, 表达日志功能的整体关闭
 - 删除 `IOT_Linkkit_Ioctl()`, 原有功能合并到 `IOT_Ioctl()`中, 所有的参数选项可查看 `iotx_ioctl_option_t` 枚举定义
 - 增强 `IOT_Ioctl()`, 新选项 `IOTX_IOCTL_SET_MQTT_DOMAIN` 和 `IOTX_IOCTL_SET_HTTP_DOMAIN` 可用于让客户传入自定义连接的MQTT/HTTP域名, 用于海外新站点
 
-## MQTT函数接口
+## <a name="MQTT函数接口">MQTT函数接口</a>
 
 - 原有基础版接口及新增接口中, 第1个参数`handle`都可以传`NULL`, 表示选取默认参数创建连接或使用默认连接, 包括
     + `IOT_MQTT_Construct`
@@ -60,13 +69,13 @@
 
 - 优化接口 `IOT_MQTT_Subscribe()`, 可以在MQTT连接尚未建立的时候就提前做离线的订阅, C-SDK会在建连成功后立即发送订阅报文
 
-## OTA函数接口
+## <a name="OTA函数接口">OTA函数接口</a>
 
 - 由于MQTT函数接口的第1个参数`handle`可以传`NULL`, 也影响到基础版OTA函数接口 `IOT_OTA_Init` 的第3个参数可以接受`NULL`传参, 表示使用默认连接
 
         void *IOT_OTA_Init(const char *product_key, const char *device_name, void *ch_signal);
 
-## Linkkit函数接口
+## <a name="Linkkit函数接口">Linkkit函数接口</a>
 
 新增以下接口用于完成物模型管理功能, 旧版的 `linkkit_xxx()` 和 `linkkit_gateway_xxx()` 接口作为编译时可选使能, 缺省不编译
 ---
@@ -92,6 +101,6 @@
 | [IOT_RegisterCallback](#IOT_RegisterCallback)   | 对SDK注册事件回调函数, 如云端连接成功/失败, 有属性设置/服务请求到达, 子设备管理报文答复等
 | [IOT_Ioctl](#IOT_Ioctl)                         | 对SDK进行各种参数运行时设置和获取, 以及运行状态的信息获取等, 实参可以是任何数据类型
 
-## HAL函数接口
+## <a name="HAL函数接口">HAL函数接口</a>
 - 删除了和已有接口 `HAL_Reboot` 重复的 `HAL_Sys_reboot`
 
