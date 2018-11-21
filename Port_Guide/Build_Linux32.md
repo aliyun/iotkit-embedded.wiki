@@ -1,11 +1,11 @@
 # <a name="目录">目录</a>
 + [目标系统为32位Linux](#目标系统为32位Linux)
-    * [使用 `make`+`gcc` 编译SDK](#使用 `make`+`gcc` 编译SDK)
-    * [使用 `cmake` 编译SDK](#使用 `cmake` 编译SDK)
+    * [使用_`make`+`gcc`_编译SDK](#使用_`make`+`gcc`_编译SDK)
+    * [使用_`cmake`_编译SDK](#使用_`cmake`_编译SDK)
 
 # <a name="目标系统为32位Linux">目标系统为32位Linux</a>
 
-## <a name="使用 `make`+`gcc` 编译SDK">使用 `make`+`gcc` 编译SDK</a>
+## <a name="使用_`make`+`gcc`_编译SDK">使用_`make`+`gcc`_编译SDK</a>
 
 > 如果您编译SDK是在一台安装了32位 Linux 的机器上, 那么直接重复上面 [用 make 为64位Linux编译](#用 make 为64位Linux编译) 的步骤, 即可得到32位的库和例程
 >
@@ -99,7 +99,7 @@
     output/release/bin/sdk-testsuites:            ELF 32-bit LSB executable, Intel 80386, ... stripped
     output/release/bin/uota_app-example:          ELF 32-bit LSB executable, Intel 80386, ... stripped
 
-## <a name="使用 `cmake` 编译SDK">使用 `cmake` 编译SDK</a>
+## <a name="使用_`cmake`_编译SDK">使用_`cmake`_编译SDK</a>
 
 修改 CMakeLists.txt 文件
 ---

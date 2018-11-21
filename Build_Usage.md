@@ -1,24 +1,24 @@
 # <a name="目录">目录</a>
 + [构建配置系统](#构建配置系统)
-    * [基于 make 的编译系统详解](#基于 make 的编译系统详解)
+    * [基于_make_的编译系统详解](#基于_make_的编译系统详解)
         - [常用命令](#常用命令)
         - [输出说明](#输出说明)
         - [组成部分](#组成部分)
         - [调试方式](#调试方式)
-    * [config.xxx.yyy 文件详解](#config.xxx.yyy 文件详解)
+    * [config.xxx.yyy_文件详解](#config.xxx.yyy_文件详解)
         - [交叉编译相关](#交叉编译相关)
         - [目录文件相关](#目录文件相关)
         - [资源耗费相关](#资源耗费相关)
-    * [用 make.settings 文件裁剪 C-SDK 详解](#用 make.settings 文件裁剪 C-SDK 详解)
-    * [典型产品的 make.settings 示例](#典型产品的 make.settings 示例)
+    * [用_make.settings_文件裁剪_C-SDK_详解](#用_make.settings_文件裁剪_C-SDK_详解)
+    * [典型产品的_make.settings_示例](#典型产品的_make.settings_示例)
         - [不具有网关功能的WiFi模组](#不具有网关功能的WiFi模组)
         - [具有网关功能的WiFi模组](#具有网关功能的WiFi模组)
         - [蜂窝网模组](#蜂窝网模组)
         - [基于Linux系统的网关](#基于Linux系统的网关)
-    * [基于 make 编译到主机例程](#基于 make 编译到主机例程)
-    * [基于 make 交叉编译到嵌入式平台](#基于 make 交叉编译到嵌入式平台)
-    * [在 Ubuntu 上使用 cmake 的编译示例](#在 Ubuntu 上使用 cmake 的编译示例)
-    * [在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例](#在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例)
+    * [基于_make_编译到主机例程](#基于_make_编译到主机例程)
+    * [基于_make_交叉编译到嵌入式平台](#基于_make_交叉编译到嵌入式平台)
+    * [在_Ubuntu_上使用_cmake_的编译示例](#在_Ubuntu_上使用_cmake_的编译示例)
+    * [在_Windows_上使用_cmake_和_Visual_Studio_2015_的编译示例](#在_Windows_上使用_cmake_和_Visual_Studio_2015_的编译示例)
 
 # <a name="构建配置系统">构建配置系统</a>
 
@@ -59,7 +59,7 @@
 >
 > 最后介绍了跨平台的 cmake 编译系统, 它接受配置的地方仍是 make.settings 文件, 但可适用于更多的开发环境
 
-## <a name="基于 make 的编译系统详解">基于 make 的编译系统详解</a>
+## <a name="基于_make_的编译系统详解">基于_make_的编译系统详解</a>
 
 ### <a name="常用命令">常用命令</a>
 
@@ -182,7 +182,7 @@ output/release/bin
 + 可以用`make foo/bar`单独对`foo/bar`进行构建, 不过, 这可能需要先执行`make reconfig`
 + 可以进入`.O/foo/bar`路径, 看到完整的编译临时目录, 有makefile和全部源码, 所以在这里执行`make`, 效果和`make foo/bar`等同
 
-## <a name="config.xxx.yyy 文件详解">config.xxx.yyy 文件详解</a>
+## <a name="config.xxx.yyy_文件详解">config.xxx.yyy_文件详解</a>
 
 ### <a name="交叉编译相关">交叉编译相关</a>
 
@@ -238,7 +238,7 @@ output/release/bin
 + 可配置的值为整数, 建议`512`到`2048`, 过小会导致上行报文不够空间组装, 过大会导致设备上RAM资源消耗增大
 + 起作用的源码目录在 `src/services/linkkit`
 
-## <a name="用 make.settings 文件裁剪 C-SDK 详解">用 make.settings 文件裁剪 C-SDK 详解</a>
+## <a name="用_make.settings_文件裁剪_C-SDK_详解">用_make.settings_文件裁剪_C-SDK_详解</a>
 > 对V2.3.0以上版本, 可以用 `make menuconfig` 命令图形化的编辑 `make.settings` 文件
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/make_menuconfig.png)
@@ -377,7 +377,7 @@ output/release/bin
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/awss`
 
-## <a name="典型产品的 make.settings 示例">典型产品的 make.settings 示例</a>
+## <a name="典型产品的_make.settings_示例">典型产品的_make.settings_示例</a>
 > 解压之后, 打开功能配置文件 `make.settings`, 根据需要编辑配置项, 使用不同的编译配置, 编译输出的SDK内容以及examples都有所不同
 >
 > 以下针对C-SDK的客户中, 较多出现的几种产品形态, 给出典型的配置文件, **并在注释中说明为什么这样配置**
@@ -436,12 +436,12 @@ output/release/bin
     FEATURE_SUPPORT_TLS          = y          # 绝大多数的客户都是用标准的TLS协议连接公网
     FEATURE_SUPPORT_ITLS         = n          # 阿里私有的iTLS标准和TLS是互斥的, 上面把TLS打开了, 这里必须关闭
 
-## <a name="基于 make 编译到主机例程">基于 make 编译到主机例程</a>
+## <a name="基于_make_编译到主机例程">基于_make_编译到主机例程</a>
 > 本节的示例适用于开发者的开发环境是 Ubuntu16.04 的Linux主机的情况
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### <a name="用 make 为64位Linux编译">用 make 为64位Linux编译</a>
+#### <a name="用_make_为64位Linux编译">用_make_为64位Linux编译</a>
 > 希望编译产物适用于64位的Ubuntu的目标平台时
 >
 > C-SDK对其HAL和TLS都已有官方提供的参考实现, 因此可以完整编译出所有的库和例子程序
@@ -495,7 +495,7 @@ output/release/bin
 | `linkkit-example-solo`  | 高级版(旧版API)的例程, 可演示 `linkkit_xxx()` 接口的使用
 | `mqtt-example`          | 基础版的例程, 可演示 `IOT_XXX()` 接口的使用
 
-#### <a name="用 make 为32位Linux编译">用 make 为32位Linux编译</a>
+#### <a name="用_make_为32位Linux编译">用_make_为32位Linux编译</a>
 > 如果您编译SDK是在一台安装了32位 Linux 的机器上, 那么直接重复上面 [用 make 为64位Linux编译](#用 make 为64位Linux编译) 的步骤, 即可得到32位的库和例程
 >
 > 如果您是在安装了64位 `Ubuntu16.04` 的机器上, 需要编译出32位的库, 请按照下文操作
@@ -588,7 +588,7 @@ output/release/bin
     output/release/bin/sdk-testsuites:            ELF 32-bit LSB executable, Intel 80386, ... stripped
     output/release/bin/uota_app-example:          ELF 32-bit LSB executable, Intel 80386, ... stripped
 
-#### <a name="用 make 为Windows编译">用 make 为Windows编译</a>
+#### <a name="用_make_为Windows编译">用_make_为Windows编译</a>
 
 安装 mingw-w64-i686 工具链
 ---
@@ -635,12 +635,12 @@ output/release/bin
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/win_mqtt_example.png)
 
-## <a name="基于 make 交叉编译到嵌入式平台">基于 make 交叉编译到嵌入式平台</a>
+## <a name="基于_make_交叉编译到嵌入式平台">基于_make_交叉编译到嵌入式平台</a>
 > 本节的示例适用于开发者的开发环境是 Ubuntu16.04 的Linux主机的情况
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### <a name="用 make 为 arm-linux 编译">用 make 为 arm-linux 编译</a>
+#### <a name="用_make_为_arm-linux_编译">用_make_为_arm-linux_编译</a>
 *本节的例子, 在 [第三章 移植指南](#第三章 移植指南) 中也有描述, 是作为一个演示跨平台移植的典型, 会写的更为详细*
 
 安装交叉编译工具链
@@ -711,7 +711,7 @@ output/release/bin
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 | `libiot_tls.a`  | 裁剪过的 `mbedtls`, 提供了 `mbedtls_xxx()` 接口, 支撑 `libiot_hal.a`
 
-#### <a name="用 make 为庆科模组 MK3060/MK3080 编译">用 make 为庆科模组 MK3060/MK3080 编译</a>
+#### <a name="用_make_为庆科模组_MK3060/MK3080_编译">用_make_为庆科模组_MK3060/MK3080_编译</a>
 
 选择平台配置
 ---
@@ -766,7 +766,7 @@ output/release/bin
 |-----------------|-------------------------------------------------------------
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 
-#### <a name="用 make 为乐鑫模组 ESP8266 编译">用 make 为乐鑫模组 ESP8266 编译</a>
+#### <a name="用_make_为乐鑫模组_ESP8266_编译">用_make_为乐鑫模组_ESP8266_编译</a>
 
 选择平台配置
 ---
@@ -820,12 +820,12 @@ output/release/bin
 |-----------------|-------------------------------------------------------------
 | `libiot_sdk.a`  | SDK的主库, 提供了 `IOT_XXX` 接口和 `linkkit_xxx()` 接口
 
-## <a name="在 Ubuntu 上使用 cmake 的编译示例">在 Ubuntu 上使用 cmake 的编译示例</a>
+## <a name="在_Ubuntu_上使用_cmake_的编译示例">在_Ubuntu_上使用_cmake_的编译示例</a>
 > 本节的示例适用于开发者的开发环境是 Ubuntu16.04 的Linux主机的情况
 
 **这些例子都是在64位主机上的执行情况, 推荐您和阿里开发者一样, 安装64位的操作系统**
 
-#### <a name="用 cmake 为64位Linux编译">用 cmake 为64位Linux编译</a>
+#### <a name="用_cmake_为64位Linux编译">用_cmake_为64位Linux编译</a>
 
 从 CMakeLists.txt 构建makefile
 ---
@@ -879,7 +879,7 @@ output/release/bin
 
     libiot_hal.so  libiot_sdk.so  libiot_tls.so
 
-#### <a name="用 cmake 为32位Linux编译">用 cmake 为32位Linux编译</a>
+#### <a name="用_cmake_为32位Linux编译">用_cmake_为32位Linux编译</a>
 
 修改 CMakeLists.txt 文件
 ---
@@ -934,7 +934,7 @@ output/release/bin
 
     libiot_hal.so  libiot_sdk.so  libiot_tls.so
 
-#### <a name="用 cmake 为arm-linux编译">用 cmake 为arm-linux编译</a>
+#### <a name="用_cmake_为arm-linux编译">用_cmake_为arm-linux编译</a>
     sudo apt-get install -y gcc-arm-linux-gnueabihf
 
 以如下命令和输出确认交叉编译工具链已安装好
@@ -1028,7 +1028,7 @@ output/release/bin
 
     libiot_hal.so  libiot_sdk.so  libiot_tls.so
 
-#### <a name="用 cmake 为Windows编译">用 cmake 为Windows编译</a>
+#### <a name="用_cmake_为Windows编译">用_cmake_为Windows编译</a>
 安装 mingw-w64-i686 工具链
 ---
 在 `Ubuntu16.04` 上, 运行如下命令安装交叉编译工具链
@@ -1096,7 +1096,7 @@ output/release/bin
     make -j32
 
 
-## <a name="在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例">在 Windows 上使用 cmake 和 Visual Studio 2015 的编译示例</a>
+## <a name="在_Windows_上使用_cmake_和_Visual_Studio_2015_的编译示例">在_Windows_上使用_cmake_和_Visual_Studio_2015_的编译示例</a>
 
 >本节的示例适用于开发者的开发环境是Windows7 SP1
 
@@ -1261,7 +1261,7 @@ visual_studio_cmake.patch的具体内容如下:
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_hal)
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_tls)
 
-#### <a name="创建 Visual Studio 工程">创建 Visual Studio 工程</a>
+#### <a name="创建_Visual_Studio_工程">创建_Visual_Studio_工程</a>
 
     mkdir ooo
     cd ooo
@@ -1269,7 +1269,7 @@ visual_studio_cmake.patch的具体内容如下:
 
 在执行cmake命令过程中可能报错, 请参考[cmake编译错误处理](#cmake编译错误处理)
 
-#### <a name="使用 Visual Studio 工程">使用 Visual Studio 工程</a>
+#### <a name="使用_Visual_Studio_工程">使用_Visual_Studio_工程</a>
 打开 Visual Studio 工程
 ---
 鼠标右键打开红框标注的文件

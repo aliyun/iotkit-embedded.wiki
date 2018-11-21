@@ -1,6 +1,6 @@
 # <a name="目录">目录</a>
 + [V2.3.0](#V2.3.0)
-    * [make.settings 文件](#make.settings 文件)
+    * [make.settings_文件](#make.settings_文件)
     * [全局函数接口](#全局函数接口)
     * [MQTT函数接口](#MQTT函数接口)
     * [OTA函数接口](#OTA函数接口)
@@ -12,7 +12,7 @@
 # <a name="V2.3.0">V2.3.0</a>
 > V2.3.0版本在2018年11月发布, 相对2018年8月31日发布的V2.2.1版本有如下更动
 
-## <a name="make.settings 文件">make.settings 文件</a>
+## <a name="make.settings_文件">make.settings_文件</a>
 - 对使用 `Ubuntu16.04` 的 `64位` 主机开发的用户, 可以用 `make menuconfig` 命令图形化编辑 `make.settings` 文件
 - `FEATURE_XXX` 系列的选项名字修改
 

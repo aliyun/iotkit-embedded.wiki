@@ -13,8 +13,8 @@
         - [交叉编译相关](#交叉编译相关)
         - [目录文件相关](#目录文件相关)
         - [资源耗费相关](#资源耗费相关)
-    * [用 make.settings 文件裁剪 C-SDK 详解](#用 make.settings 文件裁剪 C-SDK 详解)
-    * [典型产品的 make.settings 示例](#典型产品的 make.settings 示例)
+    * [用_make.settings_文件裁剪_C-SDK_详解](#用_make.settings_文件裁剪_C-SDK_详解)
+    * [典型产品的_make.settings_示例](#典型产品的_make.settings_示例)
         - [不具有网关功能的WiFi模组](#不具有网关功能的WiFi模组)
         - [具有网关功能的WiFi模组](#具有网关功能的WiFi模组)
         - [蜂窝网模组](#蜂窝网模组)
@@ -187,7 +187,7 @@
 + 可配置的值为整数, 建议`512`到`2048`, 过小会导致上行报文不够空间组装, 过大会导致设备上RAM资源消耗增大
 + 起作用的源码目录在 `src/services/linkkit`
 
-## <a name="用 make.settings 文件裁剪 C-SDK 详解">用 make.settings 文件裁剪 C-SDK 详解</a>
+## <a name="用_make.settings_文件裁剪_C-SDK_详解">用_make.settings_文件裁剪_C-SDK_详解</a>
 > 对V2.3.0以上版本, 可以用 `make menuconfig` 命令图形化的编辑 `make.settings` 文件
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/make_menuconfig.png)
@@ -326,7 +326,7 @@
 + 它不是其它 `FEATURE_XXX` 的依赖之一
 + 对应的源码目录是 `src/services/awss`
 
-## <a name="典型产品的 make.settings 示例">典型产品的 make.settings 示例</a>
+## <a name="典型产品的_make.settings_示例">典型产品的_make.settings_示例</a>
 > 解压之后, 打开功能配置文件 `make.settings`, 根据需要编辑配置项, 使用不同的编译配置, 编译输出的SDK内容以及examples都有所不同
 >
 > 以下针对C-SDK的客户中, 较多出现的几种产品形态, 给出典型的配置文件, **并在注释中说明为什么这样配置**

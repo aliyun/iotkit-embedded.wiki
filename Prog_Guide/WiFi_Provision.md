@@ -1,5 +1,5 @@
 # <a name="目录">目录</a>
-    * [ 配网的定义 ](# 配网的定义 )
+    * [_配网的定义_](#_配网的定义_)
     * [AWSS用户API](#AWSS用户API)
     * [AWSS用户API详解](#AWSS用户API详解)
         - [awss_start](#awss_start)
@@ -10,7 +10,7 @@
     * [需要实现的HAL接口](#需要实现的HAL接口)
 
 ------
-## <a name=" 配网的定义 "> 配网的定义 </a>
+## <a name="_配网的定义_">_配网的定义_</a>
 ![image](http://git.cn-hangzhou.oss-cdn.aliyun-inc.com/uploads/Apsaras64/pub/4b7616e37b9b2eecbd2d3664190d018e/image.png)
 用户拿到一个新设备时, 需要添加设备来建立用户和设备的绑定关系, 而添加设备的整个流程分成三个步骤, 如上图所示:
 > - -用户添加设备前置步骤

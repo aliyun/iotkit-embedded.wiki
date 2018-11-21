@@ -1,12 +1,12 @@
 # <a name="目录">目录</a>
 + [目标平台为Windows](#目标平台为Windows)
-    * [使用 `make`+`i686-w64-mingw32-gcc` 方式编译](#使用 `make`+`i686-w64-mingw32-gcc` 方式编译)
-    * [使用 `cmake` 方式编译](#使用 `cmake` 方式编译)
-    * [使用 `Visual Studio 2015` 的编译示例](#使用 `Visual Studio 2015` 的编译示例)
+    * [使用_`make`+`i686-w64-mingw32-gcc`_方式编译](#使用_`make`+`i686-w64-mingw32-gcc`_方式编译)
+    * [使用_`cmake`_方式编译](#使用_`cmake`_方式编译)
+    * [使用_`Visual_Studio_2015`_的编译示例](#使用_`Visual_Studio_2015`_的编译示例)
 
 # <a name="目标平台为Windows">目标平台为Windows</a>
 
-## <a name="使用 `make`+`i686-w64-mingw32-gcc` 方式编译">使用 `make`+`i686-w64-mingw32-gcc` 方式编译</a>
+## <a name="使用_`make`+`i686-w64-mingw32-gcc`_方式编译">使用_`make`+`i686-w64-mingw32-gcc`_方式编译</a>
 
 安装 mingw-w64-i686 工具链
 ---
@@ -53,7 +53,7 @@
 
 ![image](https://code.aliyun.com/edward.yangx/public-docs/raw/master/images/win_mqtt_example.png)
 
-## <a name="使用 `cmake` 方式编译">使用 `cmake` 方式编译</a>
+## <a name="使用_`cmake`_方式编译">使用_`cmake`_方式编译</a>
 
 安装 mingw-w64-i686 工具链
 ---
@@ -121,7 +121,7 @@
 ---
     make -j32
 
-## <a name="使用 `Visual Studio 2015` 的编译示例">使用 `Visual Studio 2015` 的编译示例</a>
+## <a name="使用_`Visual_Studio_2015`_的编译示例">使用_`Visual_Studio_2015`_的编译示例</a>
 
 >本节的示例适用于开发者的开发环境是Windows7 SP1
 
@@ -286,7 +286,7 @@ visual_studio_cmake.patch的具体内容如下:
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_hal)
     TARGET_LINK_LIBRARIES (ota-example-mqtt iot_tls)
 
-#### <a name="创建 Visual Studio 工程">创建 Visual Studio 工程</a>
+#### <a name="创建_Visual_Studio_工程">创建_Visual_Studio_工程</a>
 
     mkdir ooo
     cd ooo
@@ -294,7 +294,7 @@ visual_studio_cmake.patch的具体内容如下:
 
 在执行cmake命令过程中可能报错, 请参考[cmake编译错误处理](#cmake编译错误处理)
 
-#### <a name="使用 Visual Studio 工程">使用 Visual Studio 工程</a>
+#### <a name="使用_Visual_Studio_工程">使用_Visual_Studio_工程</a>
 打开 Visual Studio 工程
 ---
 鼠标右键打开红框标注的文件

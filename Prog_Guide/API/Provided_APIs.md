@@ -1,6 +1,6 @@
 # <a name="目录">目录</a>
-+ [第七章 API说明](#第七章 API说明)
-    * [7.1 API接口列表](#7.1 API接口列表)
++ [第七章_API说明](#第七章_API说明)
+    * [7.1_API接口列表](#7.1_API接口列表)
         - [基础API](#基础API)
         - [MQTT功能API](#MQTT功能API)
         - [OTA功能API](#OTA功能API)
@@ -8,9 +8,9 @@
         - [HTTP功能API](#HTTP功能API)
         - [设备影子API](#设备影子API)
         - [物模型管理API](#物模型管理API)
-    * [7.2 API接口清单](#7.2 API接口清单)
+    * [7.2_API接口清单](#7.2_API接口清单)
         - [基础版API清单](#基础版API清单)
-    * [7.3 基础版API接口详解](#7.3 基础版API接口详解)
+    * [7.3_基础版API接口详解](#7.3_基础版API接口详解)
         - [IOT_OpenLog](#IOT_OpenLog)
         - [IOT_CloseLog](#IOT_CloseLog)
         - [IOT_SetLogLevel](#IOT_SetLogLevel)
@@ -74,7 +74,7 @@
         - [IOT_Gateway_Publish](#IOT_Gateway_Publish)
         - [IOT_Gateway_RRPC_Register](#IOT_Gateway_RRPC_Register)
         - [IOT_Gateway_RRPC_Response](#IOT_Gateway_RRPC_Response)
-    * [7.3 高级版(新版)API接口详解](#7.3 高级版(新版)API接口详解)
+    * [7.3_高级版(新版)API接口详解](#7.3_高级版(新版)API接口详解)
         - [IOT_Linkkit_Open](#IOT_Linkkit_Open)
         - [IOT_Linkkit_Connect](#IOT_Linkkit_Connect)
         - [IOT_Linkkit_Yield](#IOT_Linkkit_Yield)
@@ -98,7 +98,7 @@
         - [ITE_FOTA事件](#ITE_FOTA事件)
         - [ITE_COTA事件](#ITE_COTA事件)
         - [IOT_Ioctl](#IOT_Ioctl)
-    * [7.4 高级版(旧版)单品API详解](#7.4 高级版(旧版)单品API详解)
+    * [7.4_高级版(旧版)单品API详解](#7.4_高级版(旧版)单品API详解)
         - [linkkit_answer_service](#linkkit_answer_service)
         - [linkkit_cota_init](#linkkit_cota_init)
         - [linkkit_dispatch](#linkkit_dispatch)
@@ -120,7 +120,7 @@
         - [linkkit_trigger_extended_info_operate](#linkkit_trigger_extended_info_operate)
         - [linkkit_try_leave](#linkkit_try_leave)
         - [linkkit_yield](#linkkit_yield)
-    * [7.5 高级版(旧版)网关API详解](#7.5 高级版(旧版)网关API详解)
+    * [7.5_高级版(旧版)网关API详解](#7.5_高级版(旧版)网关API详解)
         - [linkkit_gateway_delete_extinfos](#linkkit_gateway_delete_extinfos)
         - [linkkit_gateway_exit](#linkkit_gateway_exit)
         - [linkkit_gateway_fota_init](#linkkit_gateway_fota_init)
@@ -147,7 +147,7 @@
         - [linkkit_gateway_trigger_event_json_sync](#linkkit_gateway_trigger_event_json_sync)
 
 
-# <a name="第七章 API说明">第七章 API说明</a>
+# <a name="第七章_API说明">第七章_API说明</a>
 
 > 本节说明 C-SDK 向客户提供的功能和对应的API, 用于让客户编写业务逻辑. 另外模组商/芯片商封装AT命令时, 也是基于这些API的
 >
@@ -155,7 +155,7 @@
 >>
 >> 如何使用这些API编写应用逻辑, 以代码 `examples/*/*.c` 的示例程序为准
 
-## <a name="7.1 API接口列表">7.1 API接口列表</a>
+## <a name="7.1_API接口列表">7.1_API接口列表</a>
 
 ### <a name="基础API">基础API</a>
 
@@ -367,7 +367,7 @@
 | [IOT_RegisterCallback](#IOT_RegisterCallback)   | 对SDK注册事件回调函数, 如云端连接成功/失败, 有属性设置/服务请求到达, 子设备管理报文答复等
 | [IOT_Ioctl](#IOT_Ioctl)                         | 对SDK进行各种参数运行时设置和获取, 以及运行状态的信息获取等, 实参可以是任何数据类型
 
-## <a name="7.2 API接口清单">7.2 API接口清单</a>
+## <a name="7.2_API接口清单">7.2_API接口清单</a>
 如下列出当前SDK代码提供的所有面向用户的API函数:
 
 ### <a name="基础版API清单">基础版API清单</a>
@@ -433,7 +433,7 @@
     56  IOT_Shadow_Push_Async
     57  IOT_Shadow_Pull
 
-## <a name="7.3 基础版API接口详解">7.3 基础版API接口详解</a>
+## <a name="7.3_基础版API接口详解">7.3_基础版API接口详解</a>
 ### <a name="IOT_OpenLog">IOT_OpenLog</a>
 
 原型
@@ -2547,7 +2547,7 @@ int IOT_Gateway_RRPC_Response(void* handle,
 
 -----
 
-## <a name="7.3 高级版(新版)API接口详解">7.3 高级版(新版)API接口详解</a>
+## <a name="7.3_高级版(新版)API接口详解">7.3_高级版(新版)API接口详解</a>
 
 ### <a name="IOT_Linkkit_Open">IOT_Linkkit_Open</a>
 
@@ -3383,7 +3383,7 @@ typedef enum {
 
 -----
 
-## <a name="7.4 高级版(旧版)单品API详解">7.4 高级版(旧版)单品API详解</a>
+## <a name="7.4_高级版(旧版)单品API详解">7.4_高级版(旧版)单品API详解</a>
 
 > 本节介绍的API适用于您的设备不具有对子设备的管理能力的场景, 参看 [单品](#单品) 的名词解释部分
 
@@ -4078,7 +4078,7 @@ int deprecated linkkit_yield(int timeout_ms);
 
 -----
 
-## <a name="7.5 高级版(旧版)网关API详解">7.5 高级版(旧版)网关API详解</a>
+## <a name="7.5_高级版(旧版)网关API详解">7.5_高级版(旧版)网关API详解</a>
 
 > 本节介绍的API适用于您的设备具有对子设备的管理能力的场景, 参看 [网关](#网关) 的名词解释部分
 

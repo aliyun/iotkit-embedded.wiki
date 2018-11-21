@@ -1,8 +1,8 @@
 # <a name="目录">目录</a>
 + [移植概述](#移植概述)
     * [编译方式](#编译方式)
-        - [对于Linux/Windows这样的高级系统而言, 可以使用make/cmake进行SDK的编译](#对于Linux/Windows这样的高级系统而言, 可以使用make/cmake进行SDK的编译)
-        - [对于某些嵌入式系统而言, 无法使用make/cmake进行编译, 可以将SDK的源程序加入到芯片商提供的IDE中进行编译, 比如KEIL/IAR](#对于某些嵌入式系统而言, 无法使用make/cmake进行编译, 可以将SDK的源程序加入到芯片商提供的IDE中进行编译, 比如KEIL/IAR)
+        - [对于Linux/Windows这样的高级系统而言,_可以使用make/cmake进行SDK的编译](#对于Linux/Windows这样的高级系统而言,_可以使用make/cmake进行SDK的编译)
+        - [对于某些嵌入式系统而言,_无法使用make/cmake进行编译,_可以将SDK的源程序加入到芯片商提供的IDE中进行编译,_比如KEIL/IAR](#对于某些嵌入式系统而言,_无法使用make/cmake进行编译,_可以将SDK的源程序加入到芯片商提供的IDE中进行编译,_比如KEIL/IAR)
     * [SDK裁剪](#SDK裁剪)
     * [SDK的使用](#SDK的使用)
 
@@ -11,7 +11,7 @@
 ## <a name="编译方式">编译方式</a>
 用户需要编译才能调用C语言Link Kit SDK提供的函数, 目前SDK的编译有下面的两种编译方式：
 
-### <a name="对于Linux/Windows这样的高级系统而言, 可以使用make/cmake进行SDK的编译">对于Linux/Windows这样的高级系统而言, 可以使用make/cmake进行SDK的编译</a>
+### <a name="对于Linux/Windows这样的高级系统而言,_可以使用make/cmake进行SDK的编译">对于Linux/Windows这样的高级系统而言,_可以使用make/cmake进行SDK的编译</a>
 
 这种编译方式将会生成libiot_hal.a和libiot_sdk.a，用户在编译应用程序时需要链接这两个库文件。如果使用MQTT+TLS连接物联网平台，或者使能了设备本地控制或者WiFi配网，还需要链接libiot_tls.a.
 
@@ -34,7 +34,7 @@
 
 + 在Windows上以VS Code 2015编译, 产生适用于 Windows 平台的SDK
 
-### <a name="对于某些嵌入式系统而言, 无法使用make/cmake进行编译, 可以将SDK的源程序加入到芯片商提供的IDE中进行编译, 比如KEIL/IAR">对于某些嵌入式系统而言, 无法使用make/cmake进行编译, 可以将SDK的源程序加入到芯片商提供的IDE中进行编译, 比如KEIL/IAR</a>
+### <a name="对于某些嵌入式系统而言,_无法使用make/cmake进行编译,_可以将SDK的源程序加入到芯片商提供的IDE中进行编译,_比如KEIL/IAR">对于某些嵌入式系统而言,_无法使用make/cmake进行编译,_可以将SDK的源程序加入到芯片商提供的IDE中进行编译,_比如KEIL/IAR</a>
 
 ## <a name="SDK裁剪">SDK裁剪</a>
 
